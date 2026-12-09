@@ -340,6 +340,7 @@
 .follow-icons { display: flex; gap: 7px; }
 .membership-link { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px; color: #fff; background: #191919; text-decoration: none; font-size: 8px; font-weight: 730; letter-spacing: .8px; }
 .membership-link:hover { background: var(--accent); }
+.membership-link { border: 0; font-family: inherit; cursor: pointer; }
 
 .content-columns { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 24px; align-items: start; margin-top: 32px; }
 .primary-content { min-width: 0; }

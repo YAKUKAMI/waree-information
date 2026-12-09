@@ -518,6 +518,12 @@ function App() {
   const live = useLiveNews()
   const { sections } = live
   useEffect(() => { void community.recordVisit() }, [])
+  const { user, openLogin } = useAuth()
+  // The member popover lives in the header, which only sticks to the screen on phones: go to the top first.
+  const openMembership = () => {
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    openLogin(user ? 'signin' : 'signup')
+  }
   return (
     <NewsContext.Provider value={live}>
     <div className="site-shell">
@@ -547,7 +553,7 @@ function App() {
           <div className="follow-strip">
             <span>FOLLOW US</span>
             <div className="follow-icons"><a href="#footer" aria-label="Facebook">f</a><a href="#footer" aria-label="X">𝕏</a><a href="#footer" aria-label="Instagram">◎</a><a href="#footer" aria-label="YouTube">▶</a><a href="#footer" aria-label="LINE">LINE</a></div>
-            <a href="#footer" className="membership-link">MEMBERSHIP <ArrowUpRight size={13} /></a>
+            <button type="button" className="membership-link" onClick={openMembership}>MEMBERSHIP <ArrowUpRight size={13} /></button>
           </div>
 
           <PromoCarousel initialIndex={1} />
