@@ -404,20 +404,6 @@
 .media-duration { position: absolute; right: 8px; bottom: 8px; padding: 4px 5px; color: #fff; background: rgb(0 0 0 / 65%); font-size: 8px; }
 .media-label { display: block; margin-top: 8px; color: #7d7d7d; font-size: 8px; font-weight: 760; letter-spacing: .65px; }
 .media-card > strong { display: block; margin-top: 4px; font-size: 12px; line-height: 1.35; }
-.podcast-strip { display: grid; grid-template-columns: 110px minmax(0, 1fr) 36px; gap: 14px; align-items: center; margin-top: 22px; padding: 15px; color: #fff; background: #161616; }
-.podcast-mark { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 63px; border-right: 1px solid #454545; line-height: .95; }
-.podcast-mark span { font-size: 8px; font-weight: 760; letter-spacing: 1px; }
-.podcast-mark strong { font-size: 13px; letter-spacing: .4px; }
-.podcast-mark em { margin-top: 5px; color: #e25b61; font-size: 8px; font-style: normal; font-weight: 750; letter-spacing: 1.2px; }
-.podcast-strip .section-overline { color: #aaa; }
-.podcast-strip h3 { margin: 5px 0 0; color: #fff; font-size: 13px; font-weight: 570; line-height: 1.35; }
-.podcast-status { display: block; margin-top: 7px; color: #aaa; font-size: 7px; letter-spacing: .9px; }
-.podcast-progress { display: block; width: 100%; height: 2px; margin-top: 6px; overflow: hidden; background: #3d3d3d; }
-.podcast-progress > span { display: block; width: 21%; height: 100%; background: var(--accent); }
-.podcast-progress.is-playing > span { animation: podcast-progress 8s linear infinite; }
-@keyframes podcast-progress { from { transform: translateX(-100%); } to { transform: translateX(480%); } }
-.podcast-strip > button { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #777; border-radius: 50%; color: #fff; background: transparent; cursor: pointer; }
-.podcast-strip > button:hover { background: var(--accent); border-color: var(--accent); }
 
 .opinion-section { margin: 0 0 34px; padding: 17px 22px 22px; background: #f0f0ef; scroll-margin-top: 24px; }
 .opinion-section > .section-heading { margin-top: 0; }
@@ -557,9 +543,6 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .media-card-1 { grid-column: 1 / -1; }
   .media-card-1 .media-image { aspect-ratio: 1.65 / 1; }
   .media-card > strong { font-size: 11px; }
-  .podcast-strip { grid-template-columns: 80px minmax(0, 1fr) 34px; gap: 9px; padding: 12px 10px; }
-  .podcast-mark strong { font-size: 10px; }
-  .podcast-strip h3 { font-size: 11px; }
   .opinion-section { margin-inline: -16px; padding: 15px 16px 19px; }
   .opinion-grid { grid-template-columns: 1fr 1fr; gap: 12px 10px; }
   .opinion-grid .story-card:first-child { grid-column: 1 / -1; }
@@ -692,11 +675,6 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .featured-section, .opinion-section { padding-block: 24px 28px; }
   .media-label, .media-duration { font-size: 12px; }
   .media-card > strong { font-size: 17px; line-height: 1.4; }
-  .podcast-strip { grid-template-columns: 88px minmax(0, 1fr) 48px; gap: 12px; padding: 16px 14px; }
-  .podcast-mark span, .podcast-mark em, .podcast-status { font-size: 11px; }
-  .podcast-mark strong { font-size: 13px; }
-  .podcast-strip h3 { font-size: 16px; }
-  .podcast-strip button { width: 48px; height: 48px; }
   .events-callout { flex-direction: column; gap: 16px; padding: 22px; margin-bottom: 36px; }
   .events-callout h2 { font-size: 20px; }
   .events-callout p { max-width: none; font-size: 15px; }

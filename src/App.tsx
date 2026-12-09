@@ -14,7 +14,6 @@ import {
   Eye,
   Menu,
   Newspaper,
-  Pause,
   Play,
   Search,
   UserRound,
@@ -439,7 +438,6 @@ function EditorsPanel() {
 }
 
 function MediaSection() {
-  const [previewPlaying, setPreviewPlaying] = useState(false)
   const { news: newsStories, pop: popStories, life: lifeStories, videos } = useNews().sections
   // Real clips from news channels first; placeholder cards only while there are fewer than three.
   const placeholders = [
@@ -459,18 +457,6 @@ function MediaSection() {
             <strong>{story.title}</strong>
           </motion.a>
         ))}
-      </div>
-      <div className="podcast-strip" id="podcast">
-        <div className="podcast-mark"><span>THE</span><strong>STANDARD</strong><em>PODCAST</em></div>
-        <div>
-          <span className="section-overline">WATER / AUDIO</span>
-          <h3>รอเพิ่มเสียงหรือบทสัมภาษณ์เกี่ยวกับน้ำ</h3>
-          <span className="podcast-status" aria-live="polite">{previewPlaying ? 'PREVIEW PLACEHOLDER ACTIVE' : 'WAITING FOR WATER AUDIO'}</span>
-          <span className={`podcast-progress ${previewPlaying ? 'is-playing' : ''}`} aria-hidden="true"><span /></span>
-        </div>
-        <button type="button" aria-label={previewPlaying ? 'ปิดสถานะเสียงตัวอย่างที่รอเพิ่ม' : 'ดูสถานะเสียงเกี่ยวกับน้ำที่รอเพิ่ม'} aria-pressed={previewPlaying} onClick={() => setPreviewPlaying((playing) => !playing)}>
-          {previewPlaying ? <Pause size={15} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
-        </button>
       </div>
     </section>
   )
