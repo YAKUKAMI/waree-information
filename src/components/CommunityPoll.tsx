@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Shuffle } from 'lucide-react'
 
-// A mock poll: answers stay on this page and are not sent anywhere, so no vote counts are shown.
+// Trial poll: answers are not recorded yet, so no vote counts are shown. Real collection is on the community-votes branch.
 const QUESTIONS = [
   {
     question: 'เรื่องน้ำเรื่องไหนที่อยากให้รัฐเร่งแก้ก่อน',
@@ -38,7 +38,7 @@ export default function CommunityPoll() {
   return (
     <div className="events-callout community-poll" id="events">
       <div>
-        <span className="section-overline">WATER / COMMUNITY · โพลจำลอง</span>
+        <span className="section-overline">WATER / COMMUNITY · ช่วงทดลอง</span>
         <h2>{question}</h2>
         <div className="poll-options" role={choice ? undefined : 'group'} aria-label="ตัวเลือก">
           {options.map((option) => choice ? (
@@ -49,7 +49,7 @@ export default function CommunityPoll() {
             <button type="button" className="poll-option" key={option} onClick={() => setChoice(option)}>{option}</button>
           ))}
         </div>
-        <p aria-live="polite">{choice ? 'ขอบคุณที่ร่วมตอบ คำตอบนี้อยู่ในหน้านี้เท่านั้น ไม่ได้ส่งให้หน่วยงานใด' : 'เลือก 1 ข้อ โพลนี้เป็นโพลจำลอง ไม่นับและไม่ส่งผลไปที่ใด'}</p>
+        <p aria-live="polite">{choice ? 'ขอบคุณที่ร่วมตอบ' : 'เลือก 1 ข้อ'} · เร็วๆ นี้ผลโหวตจะถูกรวบรวมและส่งต่อไปยังหน่วยงานที่เกี่ยวข้อง (ช่วงนี้ยังไม่บันทึกผล)</p>
       </div>
       <button type="button" onClick={() => { setIndex(pickOther(index)); setChoice(null) }}>
         สุ่มคำถามใหม่ <Shuffle size={15} />
