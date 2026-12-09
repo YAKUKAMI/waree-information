@@ -213,13 +213,15 @@ function PromoCarousel({ initialIndex = 0 }: { initialIndex?: number }) {
                 <p>{slide.detail}</p>
                 <a {...(slide.url ? { href: slide.url, target: '_blank', rel: 'noopener noreferrer' } : { href: '#news' })}>{slide.label}<ArrowRight size={15} /></a>
               </motion.div>
-              <div className="promo-art" aria-hidden="true">
-                <span className="art-orbit orbit-one" />
-                <span className="art-orbit orbit-two" />
-                <span className="art-disc" />
-                <span className="art-card card-one" />
-                <span className="art-card card-two" />
-              </div>
+              {slide.image ? <PromoPhoto src={slide.image} /> : (
+                <div className="promo-art" aria-hidden="true">
+                  <span className="art-orbit orbit-one" />
+                  <span className="art-orbit orbit-two" />
+                  <span className="art-disc" />
+                  <span className="art-card card-one" />
+                  <span className="art-card card-two" />
+                </div>
+              )}
             </div>
           </SwiperSlide>
         ))}
@@ -231,6 +233,13 @@ function PromoCarousel({ initialIndex = 0 }: { initialIndex?: number }) {
       </div>
     </section>
   )
+}
+
+/** The banner story's own picture, hot-linked from the outlet; if it fails, the gradient stays on its own. */
+function PromoPhoto({ src }: { src: string }) {
+  const [failed, setFailed] = useState(false)
+  if (failed) return null
+  return <img className="promo-photo" src={src} alt="" loading="lazy" referrerPolicy="no-referrer" decoding="async" onError={() => setFailed(true)} />
 }
 
 function storySource(story: Story) {

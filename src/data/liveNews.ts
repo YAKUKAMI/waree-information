@@ -32,7 +32,7 @@ export type NewsVideo = { id: string; title: string; url: string; channel: strin
 
 export type NewsFeed = { updatedAt: string; sources: string[]; items: NewsItem[]; videos?: NewsVideo[] }
 
-export type Banner = (typeof banners)[number] & { url?: string }
+export type Banner = (typeof banners)[number] & { url?: string; image?: string }
 
 export type Sections = {
   lead: Story
@@ -166,6 +166,7 @@ export function buildSections(items: NewsItem[], videos: NewsVideo[] = []): Sect
       detail: timeAgo(item.publishedAt),
       label: 'อ่านต่อที่ต้นทาง',
       url: item.url,
+      image: item.image ?? undefined,
     }
   })
 
