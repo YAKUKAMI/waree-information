@@ -164,10 +164,17 @@ await mapLimit((config.sources ?? []).filter((s) => s.enabled !== false), 4, asy
     const items = asArray(xml?.rss?.channel?.item ?? xml?.feed?.entry)
     let kept = 0
     for (const item of items) {
-      const title = stripHtml(text(item.title))
+      // Aggregator feeds (e.g. Google News search) name the real outlet in the RSS <source> element
+      // and append " - Outlet" to the headline.
+      const outlet = stripHtml(text(item.source)) || source.name
+      if ((config.excludeSources ?? []).some((name) => outlet.toLowerCase().includes(name.toLowerCase()))) continue
+      let title = stripHtml(text(item.title))
+      if (outlet !== source.name && title.endsWith(` - ${outlet}`)) title = title.slice(0, -outlet.length - 3).trim()
       const link = text(item.link) || item.link?.['@href'] || text(item.guid)
       if (!title || !link) continue
-      const summary = shorten(stripHtml(text(item.description) || text(item['content:encoded']) || text(item.summary)))
+      let summary = shorten(stripHtml(text(item.description) || text(item['content:encoded']) || text(item.summary)))
+      // An aggregator's description only repeats the headline and outlet name.
+      if (outlet !== source.name && summary.startsWith(title)) summary = ''
       const haystack = `${title} ${summary}`
       if (!containsAny(haystack, config.keywords)) continue
       if (containsAny(title, config.excludeKeywords ?? [])) continue
@@ -176,8 +183,8 @@ await mapLimit((config.sources ?? []).filter((s) => s.enabled !== false), 4, asy
         title,
         summary,
         url: link.trim(),
-        source: source.name,
-        sourceUrl: new URL(source.url).origin,
+        source: outlet,
+        sourceUrl: absolutize(item.source?.['@url'], source.url) ?? new URL(source.url).origin,
         category: categorize(haystack),
         image: imageFromItem(item, link),
         publishedAt: Number.isNaN(published.getTime()) ? new Date().toISOString() : published.toISOString(),
@@ -233,7 +240,8 @@ const items = unique.slice(0, config.maxItems ?? 150)
 // ---------- 4. find images on article pages for stories that still have none ----------
 
 if (config.fetchArticleImages !== false) {
-  const missing = items.filter((s) => !s.image && !s.imageChecked).slice(0, config.maxArticlePagesPerRun ?? 40)
+  // Google News links land on a Google page whose og:image is Google's logo, not the story's picture.
+  const missing = items.filter((s) => !s.image && !s.imageChecked && !s.url.includes('news.google.com/')).slice(0, config.maxArticlePagesPerRun ?? 40)
   let found = 0
   await mapLimit(missing, 4, async (story) => {
     try {

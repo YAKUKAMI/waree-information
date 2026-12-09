@@ -2,8 +2,18 @@
   "sources": [
     { "name": "มติชน", "url": "https://www.matichon.co.th/feed", "enabled": true },
     { "name": "ประชาชาติธุรกิจ", "url": "https://www.prachachat.net/feed", "enabled": true },
-    { "name": "ข่าวสด", "url": "https://www.khaosod.co.th/feed", "enabled": true }
+    { "name": "ข่าวสด", "url": "https://www.khaosod.co.th/feed", "enabled": true },
+    { "name": "ไทยรัฐ", "url": "https://www.thairath.co.th/rss/news", "enabled": true },
+    { "name": "THE STANDARD", "url": "https://thestandard.co/feed/", "enabled": true },
+    { "name": "ประชาไท", "url": "https://prachatai.com/rss.xml", "enabled": true },
+    { "name": "ไทยโพสต์", "url": "https://www.thaipost.net/feed/", "enabled": true },
+    { "name": "Google News: มลพิษทางน้ำ", "url": "https://news.google.com/rss/search?q=น้ำเสีย+OR+ปนเปื้อน+OR+สารหนู+OR+ปลาตาย+when:14d&hl=th&gl=TH&ceid=TH:th", "enabled": true },
+    { "name": "Google News: น้ำท่วม", "url": "https://news.google.com/rss/search?q=น้ำท่วม+OR+อุทกภัย+OR+น้ำป่า+when:14d&hl=th&gl=TH&ceid=TH:th", "enabled": true },
+    { "name": "Google News: ภัยแล้ง", "url": "https://news.google.com/rss/search?q=ภัยแล้ง+OR+ขาดแคลนน้ำ+OR+น้ำเค็ม+when:14d&hl=th&gl=TH&ceid=TH:th", "enabled": true },
+    { "name": "Google News: น้ำประปา", "url": "https://news.google.com/rss/search?q=น้ำประปา+OR+การประปา+OR+น้ำดื่ม+when:14d&hl=th&gl=TH&ceid=TH:th", "enabled": true },
+    { "name": "Google News: แหล่งน้ำ", "url": "https://news.google.com/rss/search?q=เขื่อน+OR+อ่างเก็บน้ำ+OR+ระดับน้ำ+OR+กรมชลประทาน+when:14d&hl=th&gl=TH&ceid=TH:th", "enabled": true }
   ],
+  "excludeSources": ["Facebook", "YouTube", "TikTok", "Instagram", "X.com", "Vietnam.vn", "NHK"],
   "keywords": [
     "น้ำเสีย", "น้ำท่วม", "ท่วมขัง", "อุทกภัย", "น้ำป่า", "น้ำหลาก", "ภัยแล้ง", "แล้งจัด", "ขาดแคลนน้ำ",
     "คุณภาพน้ำ", "น้ำประปา", "การประปา", "น้ำบาดาล", "น้ำดื่ม", "น้ำเค็ม", "ปนเปื้อน",
