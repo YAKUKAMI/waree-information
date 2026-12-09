@@ -26,6 +26,7 @@ import MemberPanel from './components/MemberPanel'
 import PollPanel from './components/PollPanel'
 import CommunityPoll from './components/CommunityPoll'
 import AboutMenu from './components/AboutMenu'
+import SocialIcons from './components/SocialIcons'
 import './App.css'
 
 const RiskMap = lazy(() => import('./components/RiskMap'))
@@ -83,13 +84,7 @@ function SiteHeader() {
         >
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
-        <div className="social-links" aria-label="ช่องทางโซเชียลมีเดีย">
-          <a href="#footer" aria-label="Facebook">f</a>
-          <a href="#footer" aria-label="X">𝕏</a>
-          <a href="#footer" aria-label="Instagram">◎</a>
-          <a href="#footer" aria-label="YouTube">▶</a>
-          <a href="#footer" aria-label="LINE">LINE</a>
-        </div>
+        <SocialIcons className="social-links" />
         <Brand />
         <div className="header-tools">
           <button
@@ -552,7 +547,7 @@ function App() {
 
           <div className="follow-strip">
             <span>FOLLOW US</span>
-            <div className="follow-icons"><a href="#footer" aria-label="Facebook">f</a><a href="#footer" aria-label="X">𝕏</a><a href="#footer" aria-label="Instagram">◎</a><a href="#footer" aria-label="YouTube">▶</a><a href="#footer" aria-label="LINE">LINE</a></div>
+            <SocialIcons className="follow-icons" />
             <button type="button" className="membership-link" onClick={openMembership}>MEMBERSHIP <ArrowUpRight size={13} /></button>
           </div>
 
