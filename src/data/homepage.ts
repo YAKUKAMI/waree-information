@@ -22,15 +22,10 @@ export const SOURCE_PLACEHOLDER = 'รอระบุแหล่งข่าว
 
 export const navItems = [
   { label: 'HOME', href: '#home' },
+  { label: 'MAP', href: '#risk-map' },
   { label: 'NEWS', href: '#news' },
-  { label: 'GLOBAL', href: '#news' },
-  { label: 'WEALTH', href: '#wealth' },
-  { label: 'POP', href: '#pop' },
-  { label: 'LIFE', href: '#life' },
-  { label: 'THE SECRET SAUCE', href: '#video' },
-  { label: 'OPINION', href: '#opinion' },
-  { label: 'EVENTS', href: '#events' },
-  { label: 'CAREERS', href: '#events' },
+  { label: 'VIDEO', href: '#video' },
+  { label: 'POLL', href: '#poll' },
 ]
 
 export const leadStory: Story = {

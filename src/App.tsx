@@ -163,7 +163,6 @@ function SiteHeader() {
             {item.label}
           </a>
         ))}
-        <a href="#footer" className="nav-about">ABOUT</a>
       </nav>
       <AnimatePresence>
         {mobileSearchOpen && (

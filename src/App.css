@@ -171,8 +171,8 @@
 .primary-nav {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 4px;
+  justify-content: center;
+  gap: clamp(16px, 5vw, 64px);
   min-height: 44px;
   border-top: 1px solid #ddd;
   border-bottom: 1px solid #555;
