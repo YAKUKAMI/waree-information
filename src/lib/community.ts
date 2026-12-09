@@ -18,6 +18,9 @@ export type Poll = {
   example?: boolean
 }
 
+/** Community poll totals: questionId → optionId → votes. */
+export type CommunityTally = Record<string, Record<string, number>>
+
 export interface CommunityBackend {
   mode: 'supabase' | 'demo'
   currentUser(): Promise<User | null>
@@ -29,6 +32,10 @@ export interface CommunityBackend {
   listPolls(): Promise<Poll[]>
   createPoll(user: User, question: string, options: string[]): Promise<string>
   vote(pollId: string, optionId: string): Promise<void>
+  communityResults(): Promise<CommunityTally>
+  /** The signed-in user's community votes: questionId → optionId. */
+  myCommunityVotes(): Promise<Record<string, string>>
+  communityVote(questionId: string, optionId: string): Promise<void>
 }
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string | undefined
@@ -155,6 +162,30 @@ class SupabaseBackend implements CommunityBackend {
     const { error } = await (await this.client).from('poll_votes').insert({ poll_id: pollId, option_id: optionId })
     if (error) throw new Error(thaiAuthError(error.message))
   }
+
+  async communityResults() {
+    const { data, error } = await (await this.client).rpc('community_results')
+    if (error) throw new Error(error.message)
+    const tally: CommunityTally = {}
+    for (const row of (data ?? []) as { question_id: string; option_id: string; votes: number }[]) {
+      (tally[row.question_id] ??= {})[row.option_id] = Number(row.votes)
+    }
+    return tally
+  }
+
+  async myCommunityVotes() {
+    const c = await this.client
+    const { data: session } = await c.auth.getSession()
+    if (!session.session) return {}
+    const { data, error } = await c.from('community_votes').select('question_id, option_id')
+    if (error) throw new Error(error.message)
+    return Object.fromEntries((data ?? []).map((v) => [v.question_id, v.option_id]))
+  }
+
+  async communityVote(questionId: string, optionId: string) {
+    const { error } = await (await this.client).from('community_votes').insert({ question_id: questionId, option_id: optionId })
+    if (error) throw new Error(thaiAuthError(error.message))
+  }
 }
 
 // ---------------- Demo (this browser only) ----------------
@@ -167,6 +198,7 @@ type DemoStore = {
 
 const DEMO_KEY = 'waree.demo.community'
 const DEMO_SESSION = 'waree.demo.session'
+const DEMO_COMMUNITY_KEY = 'waree.demo.community-votes'
 
 const storage = {
   get(key: string) { try { return window.localStorage.getItem(key) } catch { return null } },
@@ -284,6 +316,37 @@ class DemoBackend implements CommunityBackend {
     if (store.votes[pollId][me.id]) throw new Error('คุณโหวตโพลนี้ไปแล้ว')
     store.votes[pollId][me.id] = optionId
     this.save(store)
+  }
+
+  // community poll votes in this browser: userId → questionId → optionId
+  private communityStore(): Record<string, Record<string, string>> {
+    try { return JSON.parse(storage.get(DEMO_COMMUNITY_KEY) ?? '{}') } catch { return {} }
+  }
+
+  async communityResults() {
+    const tally: CommunityTally = {}
+    for (const votes of Object.values(this.communityStore())) {
+      for (const [question, option] of Object.entries(votes)) {
+        const counts = (tally[question] ??= {})
+        counts[option] = (counts[option] ?? 0) + 1
+      }
+    }
+    return tally
+  }
+
+  async myCommunityVotes() {
+    const me = this.sessionUser()
+    return me ? this.communityStore()[me.id] ?? {} : {}
+  }
+
+  async communityVote(questionId: string, optionId: string) {
+    const me = this.sessionUser()
+    if (!me) throw new Error('กรุณาเข้าสู่ระบบก่อนโหวต')
+    const store = this.communityStore()
+    store[me.id] ??= {}
+    if (store[me.id][questionId]) throw new Error('คุณโหวตคำถามนี้ไปแล้ว')
+    store[me.id][questionId] = optionId
+    storage.set(DEMO_COMMUNITY_KEY, JSON.stringify(store))
   }
 }
 

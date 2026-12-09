@@ -115,3 +115,43 @@ revoke all on function public.poll_results() from public, anon, authenticated, s
 revoke all on function public.create_poll(text, text[], text) from public, anon, authenticated, service_role;
 grant execute on function public.poll_results() to anon, authenticated;
 grant execute on function public.create_poll(text, text[], text) to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Community poll ("what should the state do about water"): fixed questions defined in
+-- src/components/CommunityPoll.tsx. One vote per signed-in account per question.
+-- Everyone sees totals through community_results(); who voted for what stays private.
+
+create table if not exists public.community_votes (
+  question_id text not null check (question_id ~ '^[a-z][a-z-]{0,39}$'),
+  option_id text not null check (option_id in ('a', 'b', 'c', 'd')),
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (question_id, user_id)
+);
+
+alter table public.community_votes enable row level security;
+
+drop policy if exists "own community votes readable" on public.community_votes;
+create policy "own community votes readable" on public.community_votes for select to authenticated using (user_id = auth.uid());
+
+drop policy if exists "community vote once" on public.community_votes;
+create policy "community vote once" on public.community_votes for insert to authenticated with check (user_id = auth.uid());
+
+revoke all on public.community_votes from public, anon, authenticated;
+grant select (question_id, option_id, user_id) on public.community_votes to authenticated;
+grant insert (question_id, option_id) on public.community_votes to authenticated;
+
+create or replace function public.community_results()
+returns table (question_id text, option_id text, votes bigint)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select v.question_id, v.option_id, count(*)
+  from public.community_votes v
+  group by v.question_id, v.option_id
+$$;
+
+revoke all on function public.community_results() from public, anon, authenticated, service_role;
+grant execute on function public.community_results() to anon, authenticated;
