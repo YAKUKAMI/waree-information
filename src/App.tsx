@@ -21,6 +21,7 @@ import {
 import { navItems, type Story, SOURCE_PLACEHOLDER } from './data/homepage'
 import { NewsContext, timeAgo, useLiveNews, useNews } from './data/liveNews'
 import { useAuth } from './lib/auth'
+import { community } from './lib/community'
 import MemberPanel from './components/MemberPanel'
 import PollPanel from './components/PollPanel'
 import CommunityPoll from './components/CommunityPoll'
@@ -515,6 +516,7 @@ function OpinionSection() {
 function App() {
   const live = useLiveNews()
   const { sections } = live
+  useEffect(() => { void community.recordVisit() }, [])
   return (
     <NewsContext.Provider value={live}>
     <div className="site-shell">

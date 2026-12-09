@@ -29,6 +29,8 @@ export interface CommunityBackend {
   listPolls(): Promise<Poll[]>
   createPoll(user: User, question: string, options: string[]): Promise<string>
   vote(pollId: string, optionId: string): Promise<void>
+  /** Count this browser once per day for the owner's visitor totals; never throws. */
+  recordVisit(): Promise<void>
 }
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string | undefined
@@ -154,6 +156,14 @@ class SupabaseBackend implements CommunityBackend {
   async vote(pollId: string, optionId: string) {
     const { error } = await (await this.client).from('poll_votes').insert({ poll_id: pollId, option_id: optionId })
     if (error) throw new Error(thaiAuthError(error.message))
+  }
+
+  async recordVisit() {
+    try {
+      await (await this.client).rpc('record_visit', { visitor: visitorId() })
+    } catch {
+      /* counting visits must never break the page */
+    }
   }
 }
 
@@ -285,6 +295,8 @@ class DemoBackend implements CommunityBackend {
     store.votes[pollId][me.id] = optionId
     this.save(store)
   }
+
+  async recordVisit() { /* demo mode has no owner dashboard */ }
 }
 
 export const community: CommunityBackend = SUPABASE_URL && SUPABASE_KEY

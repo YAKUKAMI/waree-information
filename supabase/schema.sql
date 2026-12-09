@@ -115,3 +115,46 @@ revoke all on function public.poll_results() from public, anon, authenticated, s
 revoke all on function public.create_poll(text, text[], text) from public, anon, authenticated, service_role;
 grant execute on function public.poll_results() to anon, authenticated;
 grant execute on function public.create_poll(text, text[], text) to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Visitor counts for the site owner. One row per browser per day (Bangkok time), keyed by
+-- the random id the site keeps in localStorage; no IP address or personal data is stored.
+-- Read them in the Supabase dashboard: Table Editor → daily_visits / site_totals.
+-- Nobody can read these through the public API. Anyone can call record_visit(), so the
+-- numbers are a rough guide, not an audited count.
+
+create table if not exists public.site_visits (
+  day date not null default ((now() at time zone 'Asia/Bangkok')::date),
+  visitor_id uuid not null,
+  first_seen timestamptz not null default now(),
+  primary key (day, visitor_id)
+);
+
+alter table public.site_visits enable row level security;
+revoke all on public.site_visits from public, anon, authenticated;
+
+create or replace function public.record_visit(visitor uuid)
+returns void
+language sql
+security definer
+set search_path = ''
+as $$
+  insert into public.site_visits (visitor_id) values (visitor) on conflict do nothing
+$$;
+
+revoke all on function public.record_visit(uuid) from public, anon, authenticated, service_role;
+grant execute on function public.record_visit(uuid) to anon, authenticated;
+
+create or replace view public.daily_visits with (security_invoker = true) as
+  select day, count(*) as visitors
+  from public.site_visits
+  group by day
+  order by day desc;
+
+create or replace view public.site_totals with (security_invoker = true) as
+  select
+    (select count(distinct visitor_id) from public.site_visits) as unique_visitors,
+    (select count(*) from public.site_visits where day = (now() at time zone 'Asia/Bangkok')::date) as visitors_today,
+    (select count(*) from auth.users) as members;
+
+revoke all on public.daily_visits, public.site_totals from public, anon, authenticated;
