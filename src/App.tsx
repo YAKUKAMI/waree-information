@@ -6,7 +6,6 @@ import type { Swiper as SwiperInstance } from 'swiper'
 import 'swiper/css'
 import wareeLogo from './assets/waree-information-logo.jpg'
 import {
-  ArrowDownRight,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
@@ -24,6 +23,7 @@ import { NewsContext, timeAgo, useLiveNews, useNews } from './data/liveNews'
 import { useAuth } from './lib/auth'
 import MemberPanel from './components/MemberPanel'
 import PollPanel from './components/PollPanel'
+import CommunityPoll from './components/CommunityPoll'
 import './App.css'
 
 const RiskMap = lazy(() => import('./components/RiskMap'))
@@ -542,10 +542,7 @@ function App() {
             <MediaSection />
           </div>
           <OpinionSection />
-          <div className="events-callout" id="events">
-            <div><span className="section-overline">WATER / COMMUNITY</span><h2>รอเพิ่มกิจกรรมเกี่ยวกับน้ำ</h2><p>เพิ่มข้อมูลกิจกรรมและการมีส่วนร่วมของชุมชนที่นี่</p></div>
-            <a href="#footer">รออัปเดต <ArrowDownRight size={17} /></a>
-          </div>
+          <CommunityPoll />
         </main>
         <footer className="site-footer" id="footer">
           <div className="footer-main"><Brand /><p>ศูนย์รวมข่าวสารและข้อมูลสถานการณ์น้ำ</p><div className="footer-links"><a href="#news">News</a><a href="#wealth">Wealth</a><a href="#pop">Pop</a><a href="#video">Video</a><a href="#opinion">Opinion</a></div></div>

@@ -414,8 +414,11 @@
 .events-callout { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 0 0 34px; padding: 24px 28px; border: 1px solid #e0e0e0; background: #fafafa; scroll-margin-top: 20px; }
 .events-callout h2 { margin: 6px 0 4px; font-size: 20px; letter-spacing: -.3px; }
 .events-callout p { color: #777; font-size: 11px; }
-.events-callout > a { display: inline-flex; align-items: center; gap: 7px; padding: 11px 14px; color: #fff; background: #171717; text-decoration: none; font-size: 10px; font-weight: 700; white-space: nowrap; }
-.events-callout > a:hover { background: var(--accent); }
+.events-callout > a, .events-callout > button { display: inline-flex; align-items: center; gap: 7px; padding: 11px 14px; color: #fff; background: #171717; text-decoration: none; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.events-callout > a:hover, .events-callout > button:hover { background: var(--accent); }
+.events-callout > button { border: 0; font-family: inherit; cursor: pointer; }
+.community-poll > div { flex: 1; min-width: 0; }
+.community-poll .poll-options { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
 
 .site-footer { margin: 0 -34px; padding: 34px; color: #fff; background: #111; }
 .footer-main { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr) 2fr; align-items: center; gap: 28px; padding-bottom: 26px; }
@@ -550,7 +553,7 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .events-callout { align-items: flex-start; margin-bottom: 24px; padding: 17px; }
   .events-callout h2 { font-size: 16px; }
   .events-callout p { max-width: 235px; font-size: 10px; }
-  .events-callout > a { padding: 9px; font-size: 8px; }
+  .events-callout > a, .events-callout > button { padding: 9px; font-size: 8px; }
   .site-footer { margin-inline: -16px; padding: 26px 16px 18px; }
   .footer-main { grid-template-columns: 1fr; gap: 13px; padding-bottom: 19px; }
   .footer-main > p { font-size: 9px; }
@@ -678,7 +681,8 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .events-callout { flex-direction: column; gap: 16px; padding: 22px; margin-bottom: 36px; }
   .events-callout h2 { font-size: 20px; }
   .events-callout p { max-width: none; font-size: 15px; }
-  .events-callout > a { min-height: 48px; padding: 12px 18px; font-size: 14px; display: inline-flex; align-items: center; }
+  .events-callout > a, .events-callout > button { min-height: 48px; padding: 12px 18px; font-size: 14px; display: inline-flex; align-items: center; }
+  .community-poll .poll-options { grid-template-columns: minmax(0, 1fr); }
 
   /* Footer */
   .site-footer { padding: 32px 18px 28px; }
