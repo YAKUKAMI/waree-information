@@ -653,7 +653,7 @@ function App() {
           <CommunityPoll />
         </main>}
         <footer className="site-footer" id="footer">
-          <div className="footer-main"><Brand /><p>ศูนย์รวมข่าวสารและข้อมูลสถานการณ์น้ำ</p><div className="footer-links"><a href="#news">News</a><a href="#wealth">Wealth</a><a href="#pop">Pop</a><a href="#video">Video</a><a href="#opinion">Opinion</a></div></div>
+          <div className="footer-main"><Brand /><p>ศูนย์รวมข่าวสารและข้อมูลสถานการณ์น้ำ</p><div className="footer-links"><a href="#risk-map">Map</a><a href="#news">News</a><a href="#video">Video</a><a href="#poll">Poll</a></div></div>
           <div className="footer-bottom"><span>© 2026 · WAREE information</span><span>WATER NEWS &amp; INFORMATION</span><a href="#home">BACK TO TOP <ArrowRight size={13} /></a></div>
         </footer>
       </div>
