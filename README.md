@@ -96,4 +96,8 @@ order by question_id, option_id;
 
 กด **Export → CSV** ใต้ผลลัพธ์เพื่อดาวน์โหลด ความหมายของ `question_id` และ `option_id` (a–d) ดูได้จาก `QUESTIONS` ในไฟล์ `CommunityPoll.tsx` ถ้าจะแก้ถ้อยคำคำถาม ให้เพิ่มคำถามใหม่ด้วย `id` ใหม่ แทนการแก้คำถามเดิม เพื่อไม่ให้ผลโหวตเก่าเปลี่ยนความหมาย
 
+### เมนู ABOUT และข้อความติดต่อ
+
+เมนู ABOUT มี เกี่ยวกับเว็บ, ติดต่อโฆษณา, ติดต่อทั่วไป, ร้องเรียน (อยู่ใน `src/components/AboutMenu.tsx`) ฟอร์มติดต่อบันทึกลงตาราง `contact_messages` คนทั่วไปส่งได้แต่อ่านไม่ได้ อ่านข้อความได้ที่ Supabase → Table Editor → `contact_messages` (คอลัมน์ `topic`: `ads` = โฆษณา, `general` = ทั่วไป, `complaint` = ร้องเรียน)
+
 anon key เปิดเผยในหน้าเว็บได้ ความปลอดภัยมาจาก Row Level Security ใน `schema.sql` ข้อมูลที่ไม่มีใครดูได้คือใครโหวตอะไร ทุกคนเห็นแค่ผลรวม ถ้าต้องซ่อนโพลที่ไม่เหมาะสม ให้ตั้ง `is_hidden = true` ในตาราง `polls` ผ่านหน้า Table Editor ของ Supabase

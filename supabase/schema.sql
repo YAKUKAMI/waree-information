@@ -197,3 +197,26 @@ $$;
 
 revoke all on function public.community_results() from public, anon, authenticated, service_role;
 grant execute on function public.community_results() to anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Contact form (ABOUT menu: ads / general / complaint). Anyone can send a message;
+-- nobody can read messages through the public API. Read them in the dashboard:
+-- Table Editor → contact_messages.
+
+create table if not exists public.contact_messages (
+  id uuid primary key default gen_random_uuid(),
+  topic text not null check (topic in ('ads', 'general', 'complaint')),
+  name text not null check (char_length(btrim(name)) between 1 and 80),
+  contact text not null check (char_length(btrim(contact)) between 3 and 120),
+  message text not null check (char_length(btrim(message)) between 5 and 2000),
+  user_id uuid default auth.uid(),
+  created_at timestamptz not null default now()
+);
+
+alter table public.contact_messages enable row level security;
+
+drop policy if exists "anyone can send a contact message" on public.contact_messages;
+create policy "anyone can send a contact message" on public.contact_messages for insert to anon, authenticated with check (true);
+
+revoke all on public.contact_messages from public, anon, authenticated;
+grant insert (topic, name, contact, message) on public.contact_messages to anon, authenticated;

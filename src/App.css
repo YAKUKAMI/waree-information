@@ -949,3 +949,46 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 900px) {
   .content-aside .poll-panel { display: block; align-self: start; margin-top: 3px; }
 }
+
+/* ===== ABOUT menu (dropdown in the primary nav) + about / contact dialog ===== */
+.about-menu { position: relative; display: inline-flex; }
+.about-toggle {
+  position: relative; display: inline-flex; align-items: center; gap: 4px; min-height: 42px; padding: 0 9px;
+  border: 0; background: none; color: #141414; font: inherit; font-size: 10px; font-weight: 760; letter-spacing: .42px; white-space: nowrap; cursor: pointer;
+}
+.about-toggle svg { transition: transform 180ms ease; }
+.about-menu.is-open .about-toggle { color: #fff; background: var(--ink); }
+.about-menu.is-open .about-toggle svg { transform: rotate(180deg); }
+.about-dropdown { position: absolute; z-index: 40; top: 100%; right: 0; min-width: 210px; margin: 0; padding: 4px 16px; list-style: none; border: 1px solid #ddd; background: #fff; box-shadow: 0 14px 30px rgb(0 0 0 / 12%); }
+.about-dropdown li + li { border-top: 1px solid #e4e4e4; }
+.about-dropdown button { display: block; width: 100%; padding: 12px 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; text-align: left; cursor: pointer; }
+.about-dropdown button:hover { color: var(--accent); }
+
+.about-dialog { width: min(92vw, 520px); max-height: 88vh; padding: 26px 24px 22px; border: 0; color: var(--ink); background: #fff; box-shadow: 0 24px 60px rgb(0 0 0 / 30%); }
+.about-dialog::backdrop { background: rgb(0 0 0 / 45%); }
+.about-dialog h2 { margin: 6px 0 12px; font-size: 22px; letter-spacing: -.3px; }
+.about-dialog p, .about-dialog li { color: #444; font-size: 13px; line-height: 1.65; }
+.about-dialog ul { margin: 0 0 12px; padding-left: 18px; }
+.about-dialog .about-note { margin-top: 10px; color: #888; font-size: 11px; }
+.about-dialog-close { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #f2f2f2; color: var(--ink); cursor: pointer; }
+.contact-form select, .contact-form textarea {
+  width: 100%; min-height: 34px; padding: 7px 9px; border: 1px solid #ddd; background: #fafafa; color: var(--ink); font: inherit; font-size: 12px; outline: 0;
+}
+.contact-form textarea { resize: vertical; }
+.contact-form select:focus, .contact-form textarea:focus { border-color: var(--ink); background: #fff; }
+.contact-form button[type="submit"] { width: 100%; min-height: 40px; margin-top: 4px; border: 0; background: var(--ink); color: #fff; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.contact-form button[type="submit"]:hover { background: var(--accent); }
+.contact-form button[type="submit"]:disabled { opacity: .55; cursor: wait; }
+
+@media (max-width: 680px) {
+  .primary-nav { gap: 0; }
+  .about-menu { display: block; width: 100%; }
+  .about-toggle { width: 100%; justify-content: space-between; min-height: 56px; padding: 0 22px; font-size: 16px; letter-spacing: .4px; border-bottom: 1px solid #eee; }
+  .about-dropdown { position: static; min-width: 0; padding: 0 22px 0 38px; border: 0; box-shadow: none; }
+  .about-dropdown button { min-height: 48px; font-size: 15px; }
+  .about-dialog { padding: 24px 18px 18px; }
+  .about-dialog h2 { font-size: 20px; }
+  .about-dialog p, .about-dialog li { font-size: 15px; }
+  .contact-form select, .contact-form textarea { min-height: 46px; font-size: 16px; }
+  .contact-form button[type="submit"] { min-height: 48px; font-size: 15px; }
+}

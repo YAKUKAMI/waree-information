@@ -25,6 +25,7 @@ import { community } from './lib/community'
 import MemberPanel from './components/MemberPanel'
 import PollPanel from './components/PollPanel'
 import CommunityPoll from './components/CommunityPoll'
+import AboutMenu from './components/AboutMenu'
 import './App.css'
 
 const RiskMap = lazy(() => import('./components/RiskMap'))
@@ -163,6 +164,7 @@ function SiteHeader() {
             {item.label}
           </a>
         ))}
+        <AboutMenu onNavigate={() => setMenuOpen(false)} />
       </nav>
       <AnimatePresence>
         {mobileSearchOpen && (

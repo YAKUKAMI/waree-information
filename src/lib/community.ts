@@ -18,6 +18,19 @@ export type Poll = {
   example?: boolean
 }
 
+export type ContactTopic = 'ads' | 'general' | 'complaint'
+export type ContactMessage = { topic: ContactTopic; name: string; contact: string; message: string }
+
+export function validateContact({ name, contact, message }: ContactMessage) {
+  if (!name.trim()) return 'กรุณาใส่ชื่อ'
+  if (name.trim().length > 80) return 'ชื่อยาวเกิน 80 ตัวอักษร'
+  if (contact.trim().length < 3) return 'กรุณาใส่อีเมลหรือเบอร์โทรสำหรับติดต่อกลับ'
+  if (contact.trim().length > 120) return 'ช่องทางติดต่อยาวเกิน 120 ตัวอักษร'
+  if (message.trim().length < 5) return 'ข้อความต้องยาวอย่างน้อย 5 ตัวอักษร'
+  if (message.trim().length > 2000) return 'ข้อความยาวเกิน 2,000 ตัวอักษร'
+  return null
+}
+
 /** Community poll totals: questionId → optionId → votes. */
 export type CommunityTally = Record<string, Record<string, number>>
 
@@ -34,6 +47,8 @@ export interface CommunityBackend {
   vote(pollId: string, optionId: string): Promise<void>
   /** Count this browser once per day for the owner's visitor totals; never throws. */
   recordVisit(): Promise<void>
+  /** Send a message to the site owner (stored for the owner only). */
+  sendContact(message: ContactMessage): Promise<void>
   communityResults(): Promise<CommunityTally>
   /** The signed-in user's community votes: questionId → optionId. */
   myCommunityVotes(): Promise<Record<string, string>>
@@ -171,6 +186,15 @@ class SupabaseBackend implements CommunityBackend {
     } catch {
       /* counting visits must never break the page */
     }
+  }
+
+  async sendContact(m: ContactMessage) {
+    const problem = validateContact(m)
+    if (problem) throw new Error(problem)
+    const { error } = await (await this.client).from('contact_messages').insert({
+      topic: m.topic, name: m.name.trim(), contact: m.contact.trim(), message: m.message.trim(),
+    })
+    if (error) throw new Error('ส่งข้อความไม่สำเร็จ ลองใหม่อีกครั้งภายหลัง')
   }
 
   async communityResults() {
@@ -329,6 +353,12 @@ class DemoBackend implements CommunityBackend {
   }
 
   async recordVisit() { /* demo mode has no owner dashboard */ }
+
+  async sendContact(m: ContactMessage) {
+    const problem = validateContact(m)
+    if (problem) throw new Error(problem)
+    throw new Error('โหมดทดลองยังส่งข้อความไม่ได้')
+  }
 
   // community poll votes in this browser: userId → questionId → optionId
   private communityStore(): Record<string, Record<string, string>> {
