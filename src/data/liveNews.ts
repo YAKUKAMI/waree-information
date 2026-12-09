@@ -1,0 +1,195 @@
+import { createContext, useContext, useEffect, useState } from 'react'
+import {
+  allStories,
+  banners,
+  editorStories,
+  featuredStories,
+  latestStories,
+  leadStory,
+  lifeStories,
+  newsStories,
+  opinionStories,
+  popStories,
+  wealthStories,
+  type Story,
+} from './homepage'
+
+/** One story as written by scripts/fetch-news.mjs into public/news.json. */
+export type NewsItem = {
+  id: string
+  title: string
+  summary?: string
+  url: string
+  source: string
+  category: string
+  image: string | null
+  publishedAt: string
+  alsoReportedBy?: string[]
+}
+
+export type NewsFeed = { updatedAt: string; sources: string[]; items: NewsItem[] }
+
+export type Banner = (typeof banners)[number] & { url?: string }
+
+export type Sections = {
+  lead: Story
+  featured: Story[]
+  latest: Story[]
+  news: Story[]
+  pop: Story[]
+  life: Story[]
+  wealth: Story[]
+  editors: Story[]
+  opinion: Story[]
+  banners: Banner[]
+  all: Story[]
+  /** Section headings; the anchors (#news, #pop …) stay the same. */
+  titles: { news: string; pop: string; life: string; wealth: string }
+}
+
+export type LiveNewsState = {
+  status: 'loading' | 'live' | 'empty' | 'error'
+  updatedAt?: string
+  sources: string[]
+  sections: Sections
+}
+
+export const placeholderSections: Sections = {
+  lead: leadStory,
+  featured: featuredStories,
+  latest: latestStories,
+  news: newsStories,
+  pop: popStories,
+  life: lifeStories,
+  wealth: wealthStories,
+  editors: editorStories,
+  opinion: opinionStories,
+  banners,
+  all: allStories,
+  titles: { news: 'NEWS', pop: 'POP', life: 'LIFE', wealth: 'WEALTH' },
+}
+
+// Which fetched category fills which homepage section.
+const SECTION_CATEGORIES = {
+  news: 'มลพิษทางน้ำ',
+  pop: 'น้ำท่วม',
+  life: 'ภัยแล้ง',
+  wealth: 'แหล่งน้ำ',
+} as const
+
+export function timeAgo(iso: string, now = Date.now()) {
+  const then = new Date(iso).getTime()
+  if (Number.isNaN(then)) return ''
+  const minutes = Math.max(0, Math.round((now - then) / 60_000))
+  if (minutes < 1) return 'เมื่อสักครู่'
+  if (minutes < 60) return `${minutes} นาทีที่แล้ว`
+  const hours = Math.round(minutes / 60)
+  if (hours < 24) return `${hours} ชม.ที่แล้ว`
+  const days = Math.round(hours / 24)
+  if (days < 7) return `${days} วันที่แล้ว`
+  return new Date(iso).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' })
+}
+
+function toStory(item: NewsItem): Story {
+  const others = item.alsoReportedBy?.length ? ` · +${item.alsoReportedBy.length} สำนัก` : ''
+  return {
+    id: item.id,
+    title: item.title,
+    category: item.category,
+    image: item.image,
+    time: timeAgo(item.publishedAt),
+    views: undefined,
+    description: item.summary,
+    source: item.source + others,
+    url: item.url,
+  }
+}
+
+/** Spread fetched stories over the homepage, padding with placeholders so the layout never breaks. */
+export function buildSections(items: NewsItem[]): Sections {
+  const newest = [...items].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
+  const used = new Set<string>()
+  const take = (pool: NewsItem[], count: number, fallback: Story[]) => {
+    const picked: Story[] = []
+    for (const item of pool) {
+      if (picked.length >= count) break
+      if (used.has(item.id)) continue
+      used.add(item.id)
+      picked.push(toStory(item))
+    }
+    return [...picked, ...fallback.slice(picked.length, count)]
+  }
+  const withImageFirst = [...newest.filter((i) => i.image), ...newest.filter((i) => !i.image)]
+
+  const [lead] = take(withImageFirst, 1, [leadStory])
+  const featured = take(withImageFirst, featuredStories.length, featuredStories)
+  const bySection = (key: keyof typeof SECTION_CATEGORIES, fallback: Story[]) =>
+    take(newest.filter((i) => i.category === SECTION_CATEGORIES[key]), fallback.length, fallback)
+  const news = bySection('news', newsStories)
+  const pop = bySection('pop', popStories)
+  const life = bySection('life', lifeStories)
+  const wealth = bySection('wealth', wealthStories)
+  const multiOutlet = newest.filter((i) => i.alsoReportedBy?.length)
+  const editors = take([...multiOutlet, ...newest], editorStories.length, editorStories)
+  const opinion = take(newest, opinionStories.length, opinionStories)
+  const latest = [...newest.slice(0, 12).map(toStory), ...latestStories].slice(0, Math.max(latestStories.length, Math.min(12, newest.length)))
+
+  const bannerItems = withImageFirst.slice(0, banners.length)
+  const liveBanners: Banner[] = banners.map((placeholder, index) => {
+    const item = bannerItems[index]
+    if (!item) return placeholder
+    return {
+      ...placeholder,
+      eyebrow: `${item.source} / ${item.category}`,
+      title: item.title,
+      detail: timeAgo(item.publishedAt),
+      label: 'อ่านต่อที่ต้นทาง',
+      url: item.url,
+    }
+  })
+
+  return {
+    lead,
+    featured,
+    latest,
+    news,
+    pop,
+    life,
+    wealth,
+    editors,
+    opinion,
+    banners: liveBanners,
+    all: newest.map(toStory),
+    titles: { news: SECTION_CATEGORIES.news, pop: SECTION_CATEGORIES.pop, life: SECTION_CATEGORIES.life, wealth: SECTION_CATEGORIES.wealth },
+  }
+}
+
+const REFRESH_MS = 10 * 60_000
+
+/** Loads public/news.json, and reloads it every 10 minutes while the page is open. */
+export function useLiveNews(): LiveNewsState {
+  const [state, setState] = useState<LiveNewsState>({ status: 'loading', sources: [], sections: placeholderSections })
+  useEffect(() => {
+    let cancelled = false
+    const load = async () => {
+      try {
+        const res = await fetch(`${import.meta.env.BASE_URL}news.json?t=${Date.now()}`, { cache: 'no-store' })
+        if (!res.ok) throw new Error(String(res.status))
+        const feed = (await res.json()) as NewsFeed
+        if (cancelled) return
+        setState(feed.items?.length
+          ? { status: 'live', updatedAt: feed.updatedAt, sources: feed.sources ?? [], sections: buildSections(feed.items) }
+          : { status: 'empty', updatedAt: feed.updatedAt, sources: feed.sources ?? [], sections: placeholderSections })
+      } catch {
+        if (!cancelled) setState((prev) => (prev.status === 'live' ? prev : { status: 'error', sources: [], sections: placeholderSections }))
+      }
+    }
+    void load()
+    const timer = window.setInterval(load, REFRESH_MS)
+    return () => { cancelled = true; window.clearInterval(timer) }
+  }, [])
+  return state
+}
+
+export const NewsContext = createContext<LiveNewsState>({ status: 'loading', sources: [], sections: placeholderSections })
+export const useNews = () => useContext(NewsContext)

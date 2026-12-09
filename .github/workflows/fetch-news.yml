@@ -1,0 +1,63 @@
+name: Fetch water news and deploy
+
+on:
+  schedule:
+    - cron: '17 * * * *' # every hour at :17 (UTC); GitHub may delay scheduled runs
+  workflow_dispatch: # "Run workflow" button for a manual refresh
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: fetch-news
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Fetch news
+        if: github.event_name != 'push'
+        run: npm run fetch-news
+
+      - name: Commit news.json if it changed
+        if: github.event_name != 'push'
+        run: |
+          if ! git diff --quiet -- public/news.json; then
+            git config user.name "water-news-bot"
+            git config user.email "water-news-bot@users.noreply.github.com"
+            git add public/news.json
+            git commit -m "Update water news [skip ci]"
+            git push
+          fi
+
+      - name: Build
+        run: npm run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+          # Settings → Secrets and variables → Actions → Variables (leave unset for demo mode)
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,27 @@
+# WAREE information — notes for Claude Code
+
+Thai water-news hub: React 19 + Vite + TypeScript, deployed as a static site to GitHub Pages.
+
+## Commands
+- `npm install` then `npm run dev` (or `npm run dev:live` to fetch real news first)
+- `npm run build` (runs `tsc -b`), `npm run lint` (oxlint)
+- `npm run fetch-news` writes `public/news.json` from the RSS feeds in `scripts/news-config.json`
+
+## Layout
+- `src/App.tsx`, `src/App.css`: homepage. `src/data/liveNews.ts` loads `news.json` and fills the sections; `src/data/homepage.ts` holds placeholders.
+- `src/components/RiskMap.tsx`: Leaflet map of red risk circles from `public/risk-points.json` (lazy-loaded).
+- `src/components/PollPanel.tsx`, `src/lib/pollRotation.ts`: one poll per person, changing every 10 minutes (per-person seeded order, pick kept for the whole slot).
+- `src/lib/community.ts`: login + polls. Uses Supabase when `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` are set, otherwise a demo mode stored in localStorage. `src/lib/auth.tsx` is the auth context; `src/components/MemberPanel.tsx` is the login popover.
+- `supabase/schema.sql`: tables, RLS, `create_poll()` and `poll_results()`. Voters are never readable by others.
+- `.github/workflows/fetch-news.yml`: hourly fetch + commit `news.json` + deploy to Pages (reads repo variables `SUPABASE_URL`, `SUPABASE_ANON_KEY`).
+
+## Rules from the owner
+- Do not change the existing visual style. New UI reuses existing classes and tokens (`side-note`, `section-heading`, `section-overline`, black buttons, `--ink`, `--accent`). Above the risk map the page was checked pixel-identical to the owner's version.
+- Mobile rules live in the `max-width: 680px` blocks at the end of `App.css`; phone-portrait header is in the `orientation: portrait` block.
+- The 3 points in `risk-points.json` are examples (`"example": true`), not real test results. Never present example data as real.
+- Hub shows headline, short summary, source and a link to the original article.
+
+## Not done yet
+- Supabase project `waree` (ref `fnqecxwbkqcxuicnxlcn`) is live with `schema.sql` applied and email confirmation off; `.env.local` points to it. Still to do: GitHub repo variables `SUPABASE_URL` / `SUPABASE_ANON_KEY`, and Auth Site URL set to the Pages address.
+- Real risk-point data and sources.
+- No automated tests in the repo yet; flows were checked with Playwright outside it.

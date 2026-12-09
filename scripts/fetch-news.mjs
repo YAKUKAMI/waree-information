@@ -1,0 +1,263 @@
+#!/usr/bin/env node
+// Water news hub fetcher.
+// Reads RSS feeds listed in scripts/news-config.json, keeps water-related stories,
+// removes duplicates, finds a preview image for each story, and writes public/news.json.
+//
+//   npm run fetch-news                       # normal run
+//   NEWS_OUT=/tmp/x.json npm run fetch-news  # write somewhere else
+//   NEWS_CONFIG=path/to/config.json ...      # use another config
+//
+// Stories already in news.json are kept (up to maxAgeDays / maxItems), so the hub
+// keeps growing even though each feed only lists its newest articles.
+
+import { readFile, writeFile, mkdir } from 'node:fs/promises'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { createHash } from 'node:crypto'
+import { XMLParser } from 'fast-xml-parser'
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const configPath = process.env.NEWS_CONFIG ?? resolve(root, 'scripts/news-config.json')
+const outPath = process.env.NEWS_OUT ?? resolve(root, 'public/news.json')
+const config = JSON.parse(await readFile(configPath, 'utf8'))
+
+const USER_AGENT = 'Mozilla/5.0 (compatible; WaterNewsHub/0.1; +https://github.com/)'
+const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@', textNodeName: '#text', cdataPropName: false })
+
+// ---------- helpers ----------
+
+const asArray = (value) => (value == null ? [] : Array.isArray(value) ? value : [value])
+const text = (value) => {
+  if (value == null) return ''
+  if (typeof value === 'string' || typeof value === 'number') return String(value)
+  if (typeof value === 'object' && '#text' in value) return String(value['#text'])
+  return ''
+}
+
+const decodeEntities = (s) => s
+  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+  .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+  .replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&#039;|&apos;/g, "'")
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+
+const stripHtml = (html) => decodeEntities(String(html).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim()
+
+const shorten = (s, max = 220) => (s.length <= max ? s : `${s.slice(0, max).replace(/\s+\S*$/, '')}…`)
+
+function normalizeUrl(raw) {
+  try {
+    const u = new URL(raw)
+    u.hash = ''
+    for (const key of [...u.searchParams.keys()]) {
+      if (/^(utm_|fbclid|gclid|ref$|share)/i.test(key)) u.searchParams.delete(key)
+    }
+    u.hostname = u.hostname.replace(/^www\./, '')
+    return u.toString().replace(/\/$/, '')
+  } catch {
+    return raw
+  }
+}
+
+// Thai has no spaces between words, so compare headlines by character bigrams.
+function bigrams(s) {
+  const clean = s.toLowerCase().replace(/[\s\p{P}\p{S}]+/gu, '')
+  const set = new Set()
+  for (let i = 0; i < clean.length - 1; i++) set.add(clean.slice(i, i + 2))
+  return set
+}
+function similarity(a, b) {
+  if (!a.size || !b.size) return 0
+  let shared = 0
+  for (const g of a) if (b.has(g)) shared++
+  return (2 * shared) / (a.size + b.size)
+}
+
+const containsAny = (haystack, words) => words.some((w) => haystack.includes(w))
+
+function categorize(haystack) {
+  let best = { name: 'ข่าวน้ำ', hits: 0 }
+  for (const cat of config.categories ?? []) {
+    const hits = cat.keywords.filter((k) => haystack.includes(k)).length
+    if (hits > best.hits) best = { name: cat.name, hits }
+  }
+  return best.name
+}
+
+async function fetchText(url, accept) {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), config.requestTimeoutMs ?? 12000)
+  try {
+    const res = await fetch(url, { headers: { 'user-agent': USER_AGENT, accept }, redirect: 'follow', signal: controller.signal })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    return { body: await res.text(), finalUrl: res.url || url }
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+function absolutize(src, base) {
+  if (!src) return null
+  try {
+    const u = new URL(decodeEntities(src.trim()), base)
+    return /^https?:$/.test(u.protocol) ? u.toString() : null
+  } catch {
+    return null
+  }
+}
+
+function imageFromItem(item, base) {
+  const candidates = [
+    ...asArray(item['media:content']).map((m) => (m?.['@medium'] === 'video' ? null : m?.['@url'])),
+    ...asArray(item['media:thumbnail']).map((m) => m?.['@url']),
+    ...asArray(item['media:group']?.['media:content']).map((m) => m?.['@url']),
+    ...asArray(item.enclosure).filter((e) => String(e?.['@type'] ?? 'image').startsWith('image')).map((e) => e?.['@url']),
+  ]
+  for (const html of [text(item['content:encoded']), text(item.description)]) {
+    const m = html.match(/<img[^>]+src=["']([^"']+)["']/i)
+    if (m) candidates.push(m[1])
+  }
+  for (const c of candidates) {
+    const abs = absolutize(c, base)
+    if (abs && !/xxxxxx|placeholder|blank\.(gif|png)|spacer/i.test(abs)) return abs
+  }
+  return null
+}
+
+function imageFromHtml(html, base) {
+  const metas = [
+    /<meta[^>]+property=["']og:image(?::secure_url)?["'][^>]+content=["']([^"']+)["']/i,
+    /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image(?::secure_url)?["']/i,
+    /<meta[^>]+name=["']twitter:image(?::src)?["'][^>]+content=["']([^"']+)["']/i,
+    /<meta[^>]+content=["']([^"']+)["'][^>]+name=["']twitter:image(?::src)?["']/i,
+    /<link[^>]+rel=["']image_src["'][^>]+href=["']([^"']+)["']/i,
+  ]
+  for (const re of metas) {
+    const m = html.match(re)
+    const abs = m && absolutize(m[1], base)
+    if (abs) return abs
+  }
+  return null
+}
+
+async function mapLimit(items, limit, fn) {
+  const results = new Array(items.length)
+  let next = 0
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (next < items.length) {
+      const i = next++
+      results[i] = await fn(items[i], i)
+    }
+  })
+  await Promise.all(workers)
+  return results
+}
+
+// ---------- 1. read feeds ----------
+
+const report = []
+const fresh = []
+
+await mapLimit((config.sources ?? []).filter((s) => s.enabled !== false), 4, async (source) => {
+  try {
+    const { body } = await fetchText(source.url, 'application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.5')
+    const xml = parser.parse(body)
+    const items = asArray(xml?.rss?.channel?.item ?? xml?.feed?.entry)
+    let kept = 0
+    for (const item of items) {
+      const title = stripHtml(text(item.title))
+      const link = text(item.link) || item.link?.['@href'] || text(item.guid)
+      if (!title || !link) continue
+      const summary = shorten(stripHtml(text(item.description) || text(item['content:encoded']) || text(item.summary)))
+      const haystack = `${title} ${summary}`
+      if (!containsAny(haystack, config.keywords)) continue
+      if (containsAny(title, config.excludeKeywords ?? [])) continue
+      const published = new Date(text(item.pubDate) || text(item.published) || text(item.updated) || Date.now())
+      fresh.push({
+        title,
+        summary,
+        url: link.trim(),
+        source: source.name,
+        sourceUrl: new URL(source.url).origin,
+        category: categorize(haystack),
+        image: imageFromItem(item, link),
+        publishedAt: Number.isNaN(published.getTime()) ? new Date().toISOString() : published.toISOString(),
+      })
+      kept++
+    }
+    report.push(`✓ ${source.name}: ${items.length} items, ${kept} about water`)
+  } catch (error) {
+    report.push(`✗ ${source.name}: ${error.message}`)
+  }
+})
+
+// ---------- 2. merge with previous run ----------
+
+let previous = []
+try {
+  previous = JSON.parse(await readFile(outPath, 'utf8')).items ?? []
+} catch {
+  /* first run */
+}
+
+const byUrl = new Map()
+for (const story of [...previous, ...fresh]) {
+  const key = normalizeUrl(story.url)
+  const old = byUrl.get(key)
+  // keep the first-seen time, but take newer text and any image we did not have before
+  byUrl.set(key, old ? { ...old, ...story, image: story.image ?? old.image, firstSeenAt: old.firstSeenAt } : { ...story, firstSeenAt: story.firstSeenAt ?? new Date().toISOString() })
+}
+
+// ---------- 3. drop near-duplicate headlines across outlets ----------
+
+const cutoff = Date.now() - (config.maxAgeDays ?? 30) * 86_400_000
+const sorted = [...byUrl.values()]
+  .filter((s) => new Date(s.publishedAt).getTime() >= cutoff)
+  .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
+
+const unique = []
+const grams = []
+for (const story of sorted) {
+  const g = bigrams(story.title)
+  const dupIndex = grams.findIndex((other) => similarity(g, other) >= 0.72)
+  if (dupIndex >= 0) {
+    const kept = unique[dupIndex]
+    kept.alsoReportedBy = [...new Set([...(kept.alsoReportedBy ?? []), story.source])].filter((n) => n !== kept.source)
+    if (!kept.image && story.image) kept.image = story.image
+    continue
+  }
+  unique.push(story)
+  grams.push(g)
+}
+const items = unique.slice(0, config.maxItems ?? 150)
+
+// ---------- 4. find images on article pages for stories that still have none ----------
+
+if (config.fetchArticleImages !== false) {
+  const missing = items.filter((s) => !s.image && !s.imageChecked).slice(0, config.maxArticlePagesPerRun ?? 40)
+  let found = 0
+  await mapLimit(missing, 4, async (story) => {
+    try {
+      const { body, finalUrl } = await fetchText(story.url, 'text/html,application/xhtml+xml')
+      story.image = imageFromHtml(body, finalUrl)
+      if (story.image) found++
+    } catch {
+      /* page unavailable: keep the placeholder */
+    }
+    story.imageChecked = true
+  })
+  if (missing.length) report.push(`  article pages checked for images: ${missing.length}, found ${found}`)
+}
+
+for (const story of items) {
+  story.id = createHash('sha1').update(normalizeUrl(story.url)).digest('hex').slice(0, 12)
+}
+
+// ---------- 5. write ----------
+
+await mkdir(dirname(outPath), { recursive: true })
+const output = { updatedAt: new Date().toISOString(), sources: (config.sources ?? []).filter((s) => s.enabled !== false).map((s) => s.name), items }
+await writeFile(outPath, `${JSON.stringify(output, null, 2)}\n`)
+
+console.log(report.join('\n'))
+console.log(`→ ${items.length} water stories (${fresh.length} matched this run) written to ${outPath}`)
+if (report.every((line) => line.startsWith('✗'))) process.exitCode = 1

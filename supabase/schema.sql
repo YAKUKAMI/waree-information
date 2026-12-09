@@ -1,0 +1,117 @@
+-- WAREE information: login + community polls
+-- Run once in Supabase: Dashboard → SQL Editor → New query → paste → Run.
+-- Everyone can read polls and vote totals. Only signed-in users can create polls and vote,
+-- one vote per account per poll. Who voted for what is never readable by other users.
+
+create table if not exists public.polls (
+  id uuid primary key default gen_random_uuid(),
+  question text not null check (char_length(btrim(question)) between 5 and 200),
+  created_by uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  created_by_name text not null default 'สมาชิก' check (char_length(created_by_name) between 1 and 40),
+  created_at timestamptz not null default now(),
+  is_hidden boolean not null default false
+);
+
+create table if not exists public.poll_options (
+  id uuid primary key default gen_random_uuid(),
+  poll_id uuid not null references public.polls (id) on delete cascade,
+  label text not null check (char_length(btrim(label)) between 1 and 80),
+  position smallint not null,
+  unique (poll_id, id),
+  unique (poll_id, position)
+);
+
+create table if not exists public.poll_votes (
+  poll_id uuid not null,
+  option_id uuid not null,
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (poll_id, user_id),
+  foreign key (poll_id, option_id) references public.poll_options (poll_id, id) on delete cascade
+);
+
+create index if not exists poll_options_poll_idx on public.poll_options (poll_id);
+create index if not exists poll_votes_option_idx on public.poll_votes (option_id);
+create index if not exists polls_creator_time_idx on public.polls (created_by, created_at);
+
+alter table public.polls enable row level security;
+alter table public.poll_options enable row level security;
+alter table public.poll_votes enable row level security;
+
+-- polls: readable by everyone; created only through create_poll() below
+drop policy if exists "polls readable" on public.polls;
+create policy "polls readable" on public.polls for select to anon, authenticated using (not is_hidden);
+
+drop policy if exists "options readable" on public.poll_options;
+create policy "options readable" on public.poll_options for select to anon, authenticated
+  using (exists (select 1 from public.polls p where p.id = poll_id and not p.is_hidden));
+
+-- votes: a user sees and writes only their own vote
+drop policy if exists "own votes readable" on public.poll_votes;
+create policy "own votes readable" on public.poll_votes for select to authenticated using (user_id = auth.uid());
+
+drop policy if exists "vote once" on public.poll_votes;
+create policy "vote once" on public.poll_votes for insert to authenticated
+  with check (user_id = auth.uid() and exists (select 1 from public.polls p where p.id = poll_id and not p.is_hidden));
+
+revoke all on public.polls, public.poll_options, public.poll_votes from public, anon, authenticated;
+-- Expose only the fields the client uses; keep the poll creator's auth UUID private.
+grant select (id, question, created_by_name, created_at, is_hidden) on public.polls to anon, authenticated;
+grant select (id, poll_id, label, position) on public.poll_options to anon, authenticated;
+grant select (poll_id, option_id, user_id) on public.poll_votes to authenticated;
+grant insert (poll_id, option_id) on public.poll_votes to authenticated;
+
+-- Vote totals per option, without revealing who voted.
+create or replace function public.poll_results()
+returns table (poll_id uuid, option_id uuid, votes bigint)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select o.poll_id, o.id, count(v.user_id)
+  from public.poll_options o
+  join public.polls p on p.id = o.poll_id and not p.is_hidden
+  left join public.poll_votes v on v.option_id = o.id and v.poll_id = o.poll_id
+  group by o.poll_id, o.id
+$$;
+
+-- Create a poll and its options in one step (2–6 options, at most 5 polls per user per day).
+create or replace function public.create_poll(question text, options text[], display_name text default null)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  uid uuid := auth.uid();
+  new_id uuid;
+  cleaned text[];
+  i int;
+begin
+  if uid is null then
+    raise exception 'ต้องเข้าสู่ระบบก่อนตั้งโพล' using errcode = '42501';
+  end if;
+  perform pg_catalog.pg_advisory_xact_lock(70419, pg_catalog.hashtext(uid::text));
+  select coalesce(array_agg(btrim(o)), '{}') into cleaned
+    from unnest(options) as o where btrim(o) <> '';
+  if array_length(cleaned, 1) is null or array_length(cleaned, 1) < 2 or array_length(cleaned, 1) > 6 then
+    raise exception 'โพลต้องมีตัวเลือก 2–6 ข้อ' using errcode = '22023';
+  end if;
+  if (select count(*) from public.polls where created_by = uid and created_at > now() - interval '1 day') >= 5 then
+    raise exception 'ตั้งโพลได้สูงสุด 5 โพลต่อวัน' using errcode = '54000';
+  end if;
+  insert into public.polls (question, created_by, created_by_name)
+    values (btrim(question), uid, left(coalesce(nullif(btrim(display_name), ''), 'สมาชิก'), 40))
+    returning id into new_id;
+  for i in 1 .. array_length(cleaned, 1) loop
+    insert into public.poll_options (poll_id, label, position) values (new_id, cleaned[i], i);
+  end loop;
+  return new_id;
+end
+$$;
+
+revoke all on function public.poll_results() from public, anon, authenticated, service_role;
+revoke all on function public.create_poll(text, text[], text) from public, anon, authenticated, service_role;
+grant execute on function public.poll_results() to anon, authenticated;
+grant execute on function public.create_poll(text, text[], text) to authenticated;

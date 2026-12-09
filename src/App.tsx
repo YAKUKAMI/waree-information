@@ -1,0 +1,559 @@
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { A11y, Autoplay } from 'swiper/modules'
+import { Swiper, SwiperSlide } from 'swiper/react'
+import type { Swiper as SwiperInstance } from 'swiper'
+import 'swiper/css'
+import wareeLogo from './assets/waree-information-logo.jpg'
+import {
+  ArrowDownRight,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Clock3,
+  Eye,
+  Menu,
+  Newspaper,
+  Pause,
+  Play,
+  Search,
+  UserRound,
+  X,
+} from 'lucide-react'
+import { navItems, type Story, SOURCE_PLACEHOLDER } from './data/homepage'
+import { NewsContext, timeAgo, useLiveNews, useNews } from './data/liveNews'
+import { useAuth } from './lib/auth'
+import MemberPanel from './components/MemberPanel'
+import PollPanel from './components/PollPanel'
+import './App.css'
+
+const RiskMap = lazy(() => import('./components/RiskMap'))
+
+function Brand() {
+  return (
+    <a className="brand" href="#home" aria-label="WAREE information หน้าหลัก">
+      <img className="brand-logo" src={wareeLogo} alt="" />
+    </a>
+  )
+}
+
+function SiteHeader() {
+  const [query, setQuery] = useState('')
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
+  const { user, loginOpen: memberOpen, toggleLogin } = useAuth()
+  const { sections } = useNews()
+  const allStories = sections.all
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false) }
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => { document.body.style.overflow = previous; window.removeEventListener('keydown', onKey) }
+  }, [menuOpen])
+  const results = useMemo(() => {
+    if (query.trim().length < 2) return []
+    const seen = new Set<string>()
+    return allStories.filter((story) => {
+      const term = query.trim().toLowerCase()
+      const titleMatches = story.title.toLowerCase().includes(term)
+      const categoryMatches = story.category.toLowerCase().split(/[\s/]+/).some((category) => category.startsWith(term))
+      const sourceMatches = (story.source ?? '').toLowerCase().includes(term)
+      const matches = titleMatches || categoryMatches || sourceMatches
+      if (!matches || seen.has(story.id)) return false
+      seen.add(story.id)
+      return true
+    }).slice(0, 5)
+  }, [query, allStories])
+
+  return (
+    <header className="site-header" id="home">
+      <div className="utility-row">
+        <button
+          className="icon-button menu-toggle"
+          type="button"
+          aria-label={menuOpen ? 'ปิดเมนู' : 'เปิดเมนู'}
+          aria-expanded={menuOpen}
+          onClick={() => {
+            setMenuOpen((open) => !open)
+            setMobileSearchOpen(false)
+          }}
+        >
+          {menuOpen ? <X size={21} /> : <Menu size={21} />}
+        </button>
+        <div className="social-links" aria-label="ช่องทางโซเชียลมีเดีย">
+          <a href="#footer" aria-label="Facebook">f</a>
+          <a href="#footer" aria-label="X">𝕏</a>
+          <a href="#footer" aria-label="Instagram">◎</a>
+          <a href="#footer" aria-label="YouTube">▶</a>
+          <a href="#footer" aria-label="LINE">LINE</a>
+        </div>
+        <Brand />
+        <div className="header-tools">
+          <button
+            className="icon-button mobile-search-toggle"
+            type="button"
+            aria-label={mobileSearchOpen ? 'ปิดการค้นหา' : 'ค้นหาข่าว'}
+            aria-expanded={mobileSearchOpen}
+            onClick={() => {
+              setMobileSearchOpen((open) => !open)
+              setMenuOpen(false)
+            }}
+          >
+            <Search size={17} />
+          </button>
+          <div className="search-wrap">
+            <label className="search-box">
+              <span className="sr-only">ค้นหาข่าว</span>
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search stories"
+              />
+              <Search size={17} aria-hidden="true" />
+            </label>
+            <AnimatePresence>
+              {results.length > 0 && (
+                <motion.div
+                  className="search-results"
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.18 }}
+                  role="listbox"
+                  aria-label="ผลการค้นหาในข้อมูลตัวอย่าง"
+                >
+                  <span className="search-results-label">LOCAL RESULTS</span>
+                  {results.map((story) => (
+                    <a {...storyLinkProps(story)} key={story.id} onClick={() => setQuery('')}>
+                      <span>{story.title}<small className="search-source">{storySource(story)}</small></span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+          {!user && (
+            <button className="text-button signup-link" type="button" onClick={() => toggleLogin('signup')}>
+              SIGN UP
+            </button>
+          )}
+          <button className="login-link" type="button" aria-expanded={memberOpen} onClick={() => toggleLogin('signin')}>
+            <UserRound size={16} aria-hidden="true" />
+            <span>{user ? user.name : 'LOG IN'}</span>
+          </button>
+          <button className="icon-button account-button" type="button" aria-label={user ? `บัญชี ${user.name}` : 'เข้าสู่ระบบ'} aria-expanded={memberOpen} onClick={() => toggleLogin('signin')}>
+            <UserRound size={20} />
+          </button>
+          <AnimatePresence>
+            {memberOpen && (
+              <motion.div className="member-popover" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
+                <MemberPanel />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+      <nav className={`primary-nav ${menuOpen ? 'is-open' : ''}`} aria-label="เมนูหลัก">
+        {navItems.map((item, index) => (
+          <a className={index === 0 ? 'is-active' : ''} href={item.href} key={item.label} onClick={() => setMenuOpen(false)}>
+            {item.label}
+          </a>
+        ))}
+        <a href="#footer" className="nav-about">ABOUT</a>
+      </nav>
+      <AnimatePresence>
+        {mobileSearchOpen && (
+          <motion.div className="mobile-search-panel" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
+            <label className="search-box">
+              <span className="sr-only">ค้นหาในข้อมูลตัวอย่าง</span>
+              <input autoFocus type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ค้นหาข่าว" />
+              <Search size={17} aria-hidden="true" />
+            </label>
+            {results.length > 0 && <div className="mobile-search-results">{results.map((story) => <a {...storyLinkProps(story)} key={`mobile-${story.id}`} onClick={() => setMobileSearchOpen(false)}>{story.title}<ArrowUpRight size={13} /></a>)}</div>}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  )
+}
+
+function PromoCarousel({ initialIndex = 0 }: { initialIndex?: number }) {
+  const [active, setActive] = useState(initialIndex)
+  const reduceMotion = useReducedMotion()
+  const swiperRef = useRef<SwiperInstance | null>(null)
+  const { banners } = useNews().sections
+
+  return (
+    <section className="promo-carousel" aria-label="แนะนำเรื่องเด่น">
+      <Swiper
+        className="promo-swiper"
+        modules={[Autoplay, A11y]}
+        initialSlide={initialIndex}
+        loop
+        speed={650}
+        autoplay={reduceMotion ? false : { delay: 6500, disableOnInteraction: false, pauseOnMouseEnter: true }}
+        onSwiper={(swiper) => { swiperRef.current = swiper }}
+        onSlideChange={(swiper) => setActive(swiper.realIndex)}
+        a11y={{ enabled: true }}
+      >
+        {banners.map((slide) => (
+          <SwiperSlide key={`${slide.title}-${slide.eyebrow}`}>
+            <div className={`promo-banner promo-${slide.background}`}>
+              <motion.div
+                className="promo-content"
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35 }}
+              >
+                <span className="promo-eyebrow">{slide.eyebrow}</span>
+                <h2>{slide.title.split('\n').map((line) => <span key={line}>{line}</span>)}</h2>
+                <p>{slide.detail}</p>
+                <a {...(slide.url ? { href: slide.url, target: '_blank', rel: 'noopener noreferrer' } : { href: '#news' })}>{slide.label}<ArrowRight size={15} /></a>
+              </motion.div>
+              <div className="promo-art" aria-hidden="true">
+                <span className="art-orbit orbit-one" />
+                <span className="art-orbit orbit-two" />
+                <span className="art-disc" />
+                <span className="art-card card-one" />
+                <span className="art-card card-two" />
+              </div>
+            </div>
+          </SwiperSlide>
+        ))}
+      </Swiper>
+      <div className="promo-controls">
+        <button type="button" aria-label="แบนเนอร์ก่อนหน้า" onClick={() => swiperRef.current?.slidePrev()}><ArrowLeft size={16} /></button>
+        <span>{String(active + 1).padStart(2, '0')} <i>/</i> {String(banners.length).padStart(2, '0')}</span>
+        <button type="button" aria-label="แบนเนอร์ถัดไป" onClick={() => swiperRef.current?.slideNext()}><ArrowRight size={16} /></button>
+      </div>
+    </section>
+  )
+}
+
+function storySource(story: Story) {
+  return story.source ?? SOURCE_PLACEHOLDER
+}
+
+/** Hub stories open the original article on the source's site in a new tab. */
+function storyLinkProps(story: Story, fallback = '#news') {
+  return story.url
+    ? { href: story.url, target: '_blank', rel: 'noopener noreferrer' }
+    : { href: fallback }
+}
+
+function SourceBadge({ story }: { story: Story }) {
+  return <span className={`source-badge ${story.source ? '' : 'is-pending'}`}><Newspaper size={12} aria-hidden="true" />{storySource(story)}</span>
+}
+
+function StoryMeta({ story }: { story: Story }) {
+  return (
+    <div className="story-meta">
+      <SourceBadge story={story} />
+      <span>{story.category}</span>
+      {story.time && <span className="meta-time"><Clock3 size={12} />{story.time}</span>}
+    </div>
+  )
+}
+
+function StoryVisual({
+  story,
+  className = '',
+  loading = 'lazy',
+  fetchPriority,
+}: {
+  story: Story
+  className?: string
+  loading?: 'eager' | 'lazy'
+  fetchPriority?: 'high' | 'low' | 'auto'
+}) {
+  if (!story.image) {
+    return (
+      <div className={`story-image-placeholder ${className}`} aria-hidden="true">
+        <span>รอเพิ่มรูป<br />ที่เกี่ยวกับน้ำ</span>
+      </div>
+    )
+  }
+
+  return <RemoteImage className={className} src={story.image} loading={loading} fetchPriority={fetchPriority} />
+}
+
+/** News-site images are hot-linked; if one fails to load, show the placeholder instead. */
+function RemoteImage({ src, className, loading, fetchPriority }: { src: string; className: string; loading: 'eager' | 'lazy'; fetchPriority?: 'high' | 'low' | 'auto' }) {
+  const [failed, setFailed] = useState(false)
+  if (failed) {
+    return <div className={`story-image-placeholder ${className}`} aria-hidden="true"><span>ไม่มีรูป</span></div>
+  }
+  return <img className={className} src={src} alt="" loading={loading} fetchPriority={fetchPriority} referrerPolicy="no-referrer" decoding="async" onError={() => setFailed(true)} />
+}
+
+function StoryCard({ story, size = 'normal', rank }: { story: Story; size?: 'normal' | 'large' | 'compact'; rank?: number }) {
+  const reduceMotion = useReducedMotion()
+  return (
+    <motion.article
+      className={`story-card story-${size}`}
+      initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.35, delay: rank ? Math.min(rank * 0.04, 0.2) : 0 }}
+      whileHover={reduceMotion ? undefined : { y: -4 }}
+    >
+      <a {...storyLinkProps(story)} className="story-link">
+        <div className="story-image-wrap">
+          <StoryVisual story={story} loading="lazy" />
+          {size === 'large' && <span className="image-mark">{storySource(story)}</span>}
+        </div>
+        <div className="story-copy">
+          <StoryMeta story={story} />
+          <h3>{story.title}</h3>
+          {story.description && <p>{story.description}</p>}
+          <div className="story-stats">
+            {story.views !== undefined ? <span><Eye size={12} /> {story.views}</span> : <span />}
+            <span className="read-more">อ่านต่อที่ต้นทาง <ArrowUpRight size={12} /></span>
+          </div>
+        </div>
+      </a>
+    </motion.article>
+  )
+}
+
+function LeadStory({ story }: { story: Story }) {
+  const reduceMotion = useReducedMotion()
+  return (
+    <motion.article
+      className="lead-story"
+      initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.55, ease: 'easeOut' }}
+    >
+      <a {...storyLinkProps(story)} className="lead-link">
+        <div className="lead-image-wrap">
+          <StoryVisual story={story} loading="eager" fetchPriority="high" />
+          <span className="lead-image-brand">{storySource(story)}</span>
+        </div>
+        <div className="lead-copy">
+          <StoryMeta story={story} />
+          <h1>{story.title}</h1>
+          <p>{story.description}</p>
+          <div className="story-stats">{story.views !== undefined ? <span><Eye size={13} /> {story.views}</span> : <span />}<span className="read-more">อ่านต่อที่ {storySource(story)} <ArrowUpRight size={13} /></span></div>
+        </div>
+      </a>
+    </motion.article>
+  )
+}
+
+function LatestList() {
+  const [expanded, setExpanded] = useState(false)
+  const { status, updatedAt, sections } = useNews()
+  const latestStories = sections.latest
+  const visibleStories = expanded ? latestStories : latestStories.slice(0, 5)
+  return (
+    <section className="latest-panel" aria-labelledby="latest-heading">
+      <div className="section-kicker"><span className="live-dot" /> {status === 'live' ? 'LIVE WATER NEWS' : status === 'loading' ? 'LOADING…' : 'WAITING FOR WATER NEWS'}</div>
+      <div className="latest-heading-row"><h2 id="latest-heading">LATEST</h2><span>{status === 'live' && updatedAt ? `อัปเดต ${timeAgo(updatedAt)}` : 'รอเพิ่มข่าวเกี่ยวกับน้ำ'}</span></div>
+      <div className="latest-list">
+        {visibleStories.map((story, index) => (
+          <a className="latest-item" {...storyLinkProps(story)} key={`${story.id}-latest`}>
+            <span className="latest-number">{String(index + 1).padStart(2, '0')}</span>
+            <StoryVisual story={story} loading="lazy" />
+            <span className="latest-copy"><span>{storySource(story)} · {story.category}</span><strong>{story.title}</strong><small>{story.time}</small></span>
+          </a>
+        ))}
+      </div>
+      {latestStories.length > 5 && <button className="more-link latest-more" type="button" onClick={() => setExpanded((value) => !value)}>
+        {expanded ? 'แสดงน้อยลง' : 'ดูข่าวทั้งหมด'} <ArrowRight size={14} />
+      </button>}
+    </section>
+  )
+}
+
+function SponsorCard() {
+  return (
+    <a href="#wealth" className="sponsor-card">
+      <span className="sponsor-label">WATER / FEATURED TOPIC</span>
+      <div className="sponsor-art" aria-hidden="true"><span /><span /><span /></div>
+      <strong>รอเพิ่มบทความ<br />เกี่ยวกับน้ำ</strong>
+      <span className="sponsor-cta">WAITING FOR CONTENT <ArrowUpRight size={12} /></span>
+    </a>
+  )
+}
+
+function SectionHeading({ title, subtitle }: { title: string; subtitle?: string }) {
+  return (
+    <div className="section-heading">
+      <div><span className="section-overline">WAREE information / {title}</span><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>
+      <a href="#footer" className="more-link">VIEW ALL <ArrowUpRight size={14} /></a>
+    </div>
+  )
+}
+
+function EditorialSection({ id, title, stories, featured = false }: { id: string; title: string; stories: Story[]; featured?: boolean }) {
+  const primary = stories[0]
+  const secondary = stories.slice(1)
+  return (
+    <section className={`editorial-section ${featured ? 'featured-section' : ''}`} id={id}>
+      <SectionHeading title={title} subtitle={id === 'news' ? (title === 'NEWS' ? 'รอเพิ่มข่าวเกี่ยวกับน้ำจากแหล่งอ้างอิงที่ตรวจสอบได้' : 'รวมข่าวจากหลายสำนัก กดเพื่ออ่านต่อที่ต้นทาง') : undefined} />
+      <div className="editorial-grid">
+        <StoryCard story={primary} size="large" />
+        <div className="editorial-side-grid">
+          {secondary.map((story, index) => <StoryCard story={story} size="compact" rank={index} key={story.id} />)}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function CompactStoryRow({ story }: { story: Story }) {
+  return (
+    <a className="compact-story-row" {...storyLinkProps(story)}>
+      <StoryVisual story={story} loading="lazy" />
+      <span><small>{storySource(story)} · {story.category}</small><strong>{story.title}</strong><em>{story.views !== undefined ? <><Eye size={11} /> {story.views}</> : story.time}</em></span>
+      <ArrowUpRight className="compact-arrow" size={15} />
+    </a>
+  )
+}
+
+function EditorsPanel() {
+  return (
+    <aside className="editors-panel">
+      <SectionHeading title={useNews().status === 'live' ? 'หลายสำนักรายงาน' : "EDITOR'S PICKS"} />
+      <div className="editor-pick-list">{useNews().sections.editors.map((story) => <CompactStoryRow story={story} key={story.id} />)}</div>
+    </aside>
+  )
+}
+
+function MediaSection() {
+  const [previewPlaying, setPreviewPlaying] = useState(false)
+  const { news: newsStories, pop: popStories, life: lifeStories } = useNews().sections
+  return (
+    <section className="media-section" id="video">
+      <SectionHeading title="VIDEO" subtitle="รอเพิ่มวิดีโอและภาพประกอบเกี่ยวกับน้ำ" />
+      <div className="media-feature-grid">
+        {[
+          { story: newsStories[0], label: 'WATER NEWS', duration: '--:--' },
+          { story: popStories[0], label: 'WATER SAFETY', duration: '--:--' },
+          { story: lifeStories[1], label: 'COMMUNITY', duration: '--:--' },
+        ].map(({ story, label, duration }, index) => (
+          <motion.a className={`media-card media-card-${index + 1}`} {...storyLinkProps(story, '#video')} key={story.id} whileHover={{ y: -4 }}>
+            <div className="media-image"><StoryVisual story={story} loading="lazy" /><span className="play-button"><Play size={17} fill="currentColor" /></span><span className="media-duration">{duration}</span></div>
+            <span className="media-label">{storySource(story)} · {label}</span>
+            <strong>{story.title}</strong>
+          </motion.a>
+        ))}
+      </div>
+      <div className="podcast-strip" id="podcast">
+        <div className="podcast-mark"><span>THE</span><strong>STANDARD</strong><em>PODCAST</em></div>
+        <div>
+          <span className="section-overline">WATER / AUDIO</span>
+          <h3>รอเพิ่มเสียงหรือบทสัมภาษณ์เกี่ยวกับน้ำ</h3>
+          <span className="podcast-status" aria-live="polite">{previewPlaying ? 'PREVIEW PLACEHOLDER ACTIVE' : 'WAITING FOR WATER AUDIO'}</span>
+          <span className={`podcast-progress ${previewPlaying ? 'is-playing' : ''}`} aria-hidden="true"><span /></span>
+        </div>
+        <button type="button" aria-label={previewPlaying ? 'ปิดสถานะเสียงตัวอย่างที่รอเพิ่ม' : 'ดูสถานะเสียงเกี่ยวกับน้ำที่รอเพิ่ม'} aria-pressed={previewPlaying} onClick={() => setPreviewPlaying((playing) => !playing)}>
+          {previewPlaying ? <Pause size={15} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
+        </button>
+      </div>
+    </section>
+  )
+}
+
+function FeatureBand() {
+  return (
+    <section className="feature-band" id="events">
+      <div className="feature-band-copy">
+        <span className="section-overline">WATER / SPECIAL REPORT</span>
+        <h2>รอเพิ่มเรื่องราว<br />เกี่ยวกับน้ำ</h2>
+        <p>รอเพิ่มข่าวที่ตรวจสอบแล้ว พร้อมแหล่งข้อมูลอ้างอิง</p>
+        <a href="#opinion" className="light-link">รอเพิ่มเนื้อหา <ArrowRight size={15} /></a>
+      </div>
+      <div className="feature-band-portrait" aria-hidden="true"><span className="portrait-ring" /><span className="portrait-monogram">W</span></div>
+    </section>
+  )
+}
+
+function OpinionSection() {
+  return (
+    <section className="opinion-section" id="opinion">
+      <SectionHeading title="OPINION" subtitle="รอเพิ่มความคิดเห็นจากชุมชนเรื่องน้ำ" />
+      <div className="opinion-grid">{useNews().sections.opinion.map((story, index) => <StoryCard key={story.id} story={story} size={index === 0 ? 'large' : 'normal'} rank={index} />)}</div>
+    </section>
+  )
+}
+
+function App() {
+  const live = useLiveNews()
+  const { sections } = live
+  return (
+    <NewsContext.Provider value={live}>
+    <div className="site-shell">
+      <div className="site-container">
+        <SiteHeader />
+        <main>
+          <div className="hero-promo-row"><PromoCarousel /></div>
+          <section className="top-news-layout" aria-label="ข่าวเด่น">
+            <div className="top-news-main">
+              <LeadStory story={sections.lead} />
+              <div className="featured-grid">
+                {sections.featured.map((story, index) => <StoryCard story={story} key={story.id} rank={index} />)}
+              </div>
+            </div>
+            <aside className="top-news-aside">
+              <SponsorCard />
+              <LatestList />
+            </aside>
+          </section>
+
+          <div className="follow-strip">
+            <span>FOLLOW US</span>
+            <div className="follow-icons"><a href="#footer" aria-label="Facebook">f</a><a href="#footer" aria-label="X">𝕏</a><a href="#footer" aria-label="Instagram">◎</a><a href="#footer" aria-label="YouTube">▶</a><a href="#footer" aria-label="LINE">LINE</a></div>
+            <a href="#footer" className="membership-link">MEMBERSHIP <ArrowUpRight size={13} /></a>
+          </div>
+
+          <section className="editorial-section risk-section" id="risk-map">
+            <SectionHeading title="แผนที่จุดเสี่ยง" subtitle="วงสีแดงคือรัศมีพื้นที่เสี่ยงด้านคุณภาพน้ำ กดที่วงหรือรายการเพื่อดูรายละเอียด" />
+            <Suspense fallback={<div className="risk-map-layout"><div className="risk-map-frame"><div className="risk-map-canvas" /></div></div>}>
+              <RiskMap />
+            </Suspense>
+          </section>
+
+          <PromoCarousel initialIndex={1} />
+          <div className="content-columns">
+            <div className="primary-content">
+              <EditorialSection id="news" title={sections.titles.news} stories={sections.news} />
+              <EditorialSection id="pop" title={sections.titles.pop} stories={sections.pop} />
+              <EditorialSection id="life" title={sections.titles.life} stories={sections.life} />
+            </div>
+            <aside className="content-aside">
+              <EditorsPanel />
+              <PollPanel />
+              <div className="side-note"><span className="section-overline">WATER / UPDATES</span><h3>รอเพิ่มข่าวคุณภาพน้ำ</h3><p>รอรวบรวมข่าวจากหน่วยงานและชุมชน</p><a href="#news">รออัปเดตข่าว <ArrowRight size={13} /></a></div>
+            </aside>
+          </div>
+
+          <FeatureBand />
+          <EditorialSection id="wealth" title={sections.titles.wealth} stories={sections.wealth} featured />
+          <div className="bottom-columns">
+            <EditorsPanel />
+            <MediaSection />
+          </div>
+          <OpinionSection />
+          <div className="events-callout" id="events">
+            <div><span className="section-overline">WATER / COMMUNITY</span><h2>รอเพิ่มกิจกรรมเกี่ยวกับน้ำ</h2><p>เพิ่มข้อมูลกิจกรรมและการมีส่วนร่วมของชุมชนที่นี่</p></div>
+            <a href="#footer">รออัปเดต <ArrowDownRight size={17} /></a>
+          </div>
+        </main>
+        <footer className="site-footer" id="footer">
+          <div className="footer-main"><Brand /><p>ศูนย์รวมข่าวสารและข้อมูลสถานการณ์น้ำ</p><div className="footer-links"><a href="#news">News</a><a href="#wealth">Wealth</a><a href="#pop">Pop</a><a href="#video">Video</a><a href="#opinion">Opinion</a></div></div>
+          <div className="footer-bottom"><span>© 2026 · WAREE information</span><span>WATER NEWS &amp; INFORMATION</span><a href="#home">BACK TO TOP <ArrowRight size={13} /></a></div>
+        </footer>
+      </div>
+      <a className="back-to-top" href="#home" aria-label="กลับขึ้นด้านบน"><ArrowRight size={16} /></a>
+    </div>
+    </NewsContext.Provider>
+  )
+}
+
+export default App
