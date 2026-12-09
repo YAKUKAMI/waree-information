@@ -81,4 +81,19 @@ Workflow ใน `.github/workflows/fetch-news.yml` จะดึงข่าว�
    ```
 6. บน GitHub: Settings → Secrets and variables → Actions → แท็บ Variables เพิ่ม `SUPABASE_URL` และ `SUPABASE_ANON_KEY` แล้วรัน workflow ใหม่
 
+### โพลชุมชน (ส่งต่อหน่วยงาน)
+
+กล่อง WATER / COMMUNITY ท้ายหน้าเป็นโพลคำถามที่ประชาชนอยากให้รัฐทำเรื่องน้ำ คำถามอยู่ใน `src/components/CommunityPoll.tsx` สมาชิกที่เข้าสู่ระบบโหวตได้คนละ 1 ครั้งต่อคำถาม ผลเก็บในตาราง `community_votes` (อยู่ใน `supabase/schema.sql`)
+
+หน้าเว็บบอกผู้โหวตว่า **ผลจะถูกรวบรวมและส่งต่อไปยังหน่วยงานที่เกี่ยวข้อง** เจ้าของเว็บต้องรวบรวมและส่งเอง ดึงผลรวมได้ที่ Supabase → SQL Editor:
+
+```sql
+select question_id, option_id, count(*) as votes
+from public.community_votes
+group by question_id, option_id
+order by question_id, option_id;
+```
+
+กด **Export → CSV** ใต้ผลลัพธ์เพื่อดาวน์โหลด ความหมายของ `question_id` และ `option_id` (a–d) ดูได้จาก `QUESTIONS` ในไฟล์ `CommunityPoll.tsx` ถ้าจะแก้ถ้อยคำคำถาม ให้เพิ่มคำถามใหม่ด้วย `id` ใหม่ แทนการแก้คำถามเดิม เพื่อไม่ให้ผลโหวตเก่าเปลี่ยนความหมาย
+
 anon key เปิดเผยในหน้าเว็บได้ ความปลอดภัยมาจาก Row Level Security ใน `schema.sql` ข้อมูลที่ไม่มีใครดูได้คือใครโหวตอะไร ทุกคนเห็นแค่ผลรวม ถ้าต้องซ่อนโพลที่ไม่เหมาะสม ให้ตั้ง `is_hidden = true` ในตาราง `polls` ผ่านหน้า Table Editor ของ Supabase
