@@ -18,10 +18,10 @@ Thai water-news hub: React 19 + Vite + TypeScript, deployed as a static site to 
 ## Rules from the owner
 - Do not change the existing visual style. New UI reuses existing classes and tokens (`side-note`, `section-heading`, `section-overline`, black buttons, `--ink`, `--accent`). Above the risk map the page was checked pixel-identical to the owner's version.
 - Mobile rules live in the `max-width: 680px` blocks at the end of `App.css`; phone-portrait header is in the `orientation: portrait` block.
-- The 3 points in `risk-points.json` are examples (`"example": true`), not real test results. Never present example data as real.
+- Every point in `risk-points.json` must cite a source (`source` + `sourceUrl`) and its `detail` may only state what that source reports; points without a source are removed. Coordinates are approximate areas, not sampling sites. Mark any test data `"example": true` and never present it as real.
 - Hub shows headline, short summary, source and a link to the original article.
 
 ## Not done yet
 - Supabase project `waree` (ref `fnqecxwbkqcxuicnxlcn`) is live with `schema.sql` applied and email confirmation off; `.env.local` points to it. Still to do: GitHub repo variables `SUPABASE_URL` / `SUPABASE_ANON_KEY`, and Auth Site URL set to the Pages address.
-- Real risk-point data and sources.
+- Risk points come from news reports; official monitoring data (e.g. Pollution Control Department) is not wired in yet.
 - No automated tests in the repo yet; flows were checked with Playwright outside it.

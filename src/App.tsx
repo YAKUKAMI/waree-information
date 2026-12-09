@@ -522,6 +522,12 @@ function App() {
         <SiteHeader />
         <main>
           <div className="hero-promo-row"><PromoCarousel /></div>
+          <section className="editorial-section risk-section" id="risk-map">
+            <SectionHeading title="แผนที่จุดเสี่ยง" subtitle="วงสีแดงคือรัศมีพื้นที่เสี่ยงด้านคุณภาพน้ำ กดที่วงหรือรายการเพื่อดูรายละเอียด" />
+            <Suspense fallback={<div className="risk-map-layout"><div className="risk-map-frame"><div className="risk-map-canvas" /></div></div>}>
+              <RiskMap />
+            </Suspense>
+          </section>
           <section className="top-news-layout" aria-label="ข่าวเด่น">
             <div className="top-news-main">
               <LeadStory story={sections.lead} />
@@ -540,13 +546,6 @@ function App() {
             <div className="follow-icons"><a href="#footer" aria-label="Facebook">f</a><a href="#footer" aria-label="X">𝕏</a><a href="#footer" aria-label="Instagram">◎</a><a href="#footer" aria-label="YouTube">▶</a><a href="#footer" aria-label="LINE">LINE</a></div>
             <a href="#footer" className="membership-link">MEMBERSHIP <ArrowUpRight size={13} /></a>
           </div>
-
-          <section className="editorial-section risk-section" id="risk-map">
-            <SectionHeading title="แผนที่จุดเสี่ยง" subtitle="วงสีแดงคือรัศมีพื้นที่เสี่ยงด้านคุณภาพน้ำ กดที่วงหรือรายการเพื่อดูรายละเอียด" />
-            <Suspense fallback={<div className="risk-map-layout"><div className="risk-map-frame"><div className="risk-map-canvas" /></div></div>}>
-              <RiskMap />
-            </Suspense>
-          </section>
 
           <PromoCarousel initialIndex={1} />
           <div className="content-columns">
