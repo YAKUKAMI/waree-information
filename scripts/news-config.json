@@ -29,6 +29,13 @@
     { "name": "กรุงเทพธุรกิจ", "channelId": "UCHsjO2mXPLJz836J56aK86g" }
   ],
   "maxVideos": 12,
+  "podcastSources": [
+    { "name": "Thai PBS Podcast", "url": "https://podcast.thaipbs.or.th/podcast-rss.php" },
+    { "name": "101 Podcast", "url": "https://feeds.soundcloud.com/users/soundcloud:users:342250558/sounds.rss" },
+    { "name": "Morning Wealth · THE STANDARD", "url": "https://anchor.fm/s/3f79955c/podcast/rss" }
+  ],
+  "maxPodcasts": 6,
+  "podcastMaxAgeDays": 180,
   "excludeSources": ["Facebook", "YouTube", "TikTok", "Instagram", "X.com", "Vietnam.vn", "NHK"],
   "keywords": [
     "น้ำเสีย", "น้ำท่วม", "ท่วมขัง", "อุทกภัย", "น้ำป่า", "น้ำหลาก", "ภัยแล้ง", "แล้งจัด", "ขาดแคลนน้ำ",

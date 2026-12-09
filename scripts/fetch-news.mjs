@@ -301,12 +301,58 @@ const videos = [...new Map([...previousVideos, ...freshVideos].map((v) => [v.id,
   .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
   .slice(0, config.maxVideos ?? 12)
 
-// ---------- 6. write ----------
+// ---------- 6. water episodes from news podcasts ----------
+// Episodes are kept across runs; podcasts publish less often than news, so they have their own age limit.
+
+const freshPodcasts = []
+await mapLimit(config.podcastSources ?? [], 3, async (show) => {
+  try {
+    const { body } = await fetchText(show.url, 'application/rss+xml, application/xml')
+    const channel = parser.parse(body)?.rss?.channel
+    const episodes = asArray(channel?.item)
+    let kept = 0
+    for (const item of episodes) {
+      const title = stripHtml(text(item.title))
+      const audio = item.enclosure?.['@url']
+      if (!audio || !containsAny(title, config.keywords) || containsAny(title, config.excludeKeywords ?? [])) continue
+      const published = new Date(text(item.pubDate))
+      if (Number.isNaN(published.getTime())) continue
+      freshPodcasts.push({
+        id: createHash('sha1').update(text(item.guid) || audio).digest('hex').slice(0, 12),
+        title,
+        show: show.name,
+        url: text(item.link) || text(channel?.link) || audio,
+        audio,
+        image: item['itunes:image']?.['@href'] ?? channel?.['itunes:image']?.['@href'] ?? null,
+        duration: text(item['itunes:duration']) || null,
+        publishedAt: published.toISOString(),
+      })
+      kept++
+    }
+    report.push(`✓ Podcast ${show.name}: ${episodes.length} episodes, ${kept} about water`)
+  } catch (error) {
+    report.push(`✗ Podcast ${show.name}: ${error.message}`)
+  }
+})
+
+let previousPodcasts = []
+try {
+  previousPodcasts = JSON.parse(await readFile(outPath, 'utf8')).podcasts ?? []
+} catch {
+  /* first run */
+}
+const podcastCutoff = Date.now() - (config.podcastMaxAgeDays ?? 180) * 86_400_000
+const podcasts = [...new Map([...previousPodcasts, ...freshPodcasts].map((e) => [e.id, e])).values()]
+  .filter((e) => new Date(e.publishedAt).getTime() >= podcastCutoff)
+  .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
+  .slice(0, config.maxPodcasts ?? 6)
+
+// ---------- 7. write ----------
 
 await mkdir(dirname(outPath), { recursive: true })
-const output = { updatedAt: new Date().toISOString(), sources: (config.sources ?? []).filter((s) => s.enabled !== false).map((s) => s.name), items, videos }
+const output = { updatedAt: new Date().toISOString(), sources: (config.sources ?? []).filter((s) => s.enabled !== false).map((s) => s.name), items, videos, podcasts }
 await writeFile(outPath, `${JSON.stringify(output, null, 2)}\n`)
 
 console.log(report.join('\n'))
-console.log(`→ ${items.length} water stories (${fresh.length} matched this run) and ${videos.length} clips written to ${outPath}`)
+console.log(`→ ${items.length} water stories (${fresh.length} matched this run) , ${videos.length} clips and ${podcasts.length} podcast episodes written to ${outPath}`)
 if (report.every((line) => line.startsWith('✗'))) process.exitCode = 1

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T13:56:06.858Z",
+  "updatedAt": "2026-12-09T14:47:11.617Z",
   "sources": [
     "มติชน",
     "ประชาชาติธุรกิจ",
@@ -15,6 +15,33 @@
     "Google News: แหล่งน้ำ"
   ],
   "items": [
+    {
+      "title": "เอกภพ ตอบ รัดเกล้า รัฐบาลไม่ได้บริหารจัดการน้ำล้มเหลว ยัน กรมชลประทาน-สทนช. เตรียมการล่วงหน้า",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1oWXpnWEtNcF8wRFozY01uSG5ncndncnh6d2lMUEFxUERhTUQ2WmVLTzhveENiNDY4Z3BPV25rbFBVa25mUHpXTzVYa2dfRFVNZVVCek5KQQ?oc=5",
+      "source": "แนวหน้า",
+      "sourceUrl": "https://www.naewna.com/",
+      "category": "แหล่งน้ำ",
+      "image": null,
+      "publishedAt": "2026-12-09T14:35:29.000Z",
+      "firstSeenAt": "2026-12-09T14:47:08.128Z",
+      "alsoReportedBy": [
+        "ch7.com"
+      ],
+      "id": "c8c7a231c992"
+    },
+    {
+      "title": "\"ศาสตรา\" ย้อน \"รัดเกล้า\" อัปเดตข้อมูลน้ำท่วมหาดใหญ่ รัฐจัดงบ 475 ล.",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1mQVVGVzhsUzdRb0c4OUZrYXBaTmxXRDFkbW1iT1NVVEIyUFN2bnd6aTd6aHhIelFWc1MxT1M1VTZOenNEaEszZUdWS1NCWUU0Y1hjcEI3U091c1k?oc=5",
+      "source": "เนชั่นทีวี สถานีข่าว 24 ชั่วโมง",
+      "sourceUrl": "https://www.nationtv.tv/",
+      "category": "น้ำท่วม",
+      "image": null,
+      "publishedAt": "2026-12-09T14:06:00.000Z",
+      "firstSeenAt": "2026-12-09T14:47:08.127Z",
+      "id": "48e926110d04"
+    },
     {
       "title": "นอภ.วังเหนือ สั่งเร่งตรวจสอบ นายทุนจีน ซื้อที่ดิน ต้นแม่น้ำวัง ร่อนทอง ขุดดิน-ขุดทราย ชาวบ้านกลัวสารพิษ",
       "summary": "ลำปาง นอภ.วังเหนือ แจงเหตุ นายทุนจีน ซื้อที่ดิน ต้นแม่น้ำวัง ร่อนทอง ขุดดิน-ขุดทราย ชาวบ้านกลัวสารพิษ สั่งเร่งตรวจสอบข้อเท็จจริง แจ้งผล ตรวจลำน้ำสาขาแม่น้ำวัง ไม่พบโลหะหนักอันตราย 9 ธ.ค. 69 – ผู้สื่อข่าวรายงานว่า…",
@@ -41,18 +68,6 @@
         "ข่าวสด"
       ],
       "id": "e77bb10123a8"
-    },
-    {
-      "title": "รัฐบาลไม่ได้บริหารจัดการน้ำล้มเหลว ยัน “กรมชลประทาน - สทนช.” เตรียมการล่วงหน้า พร่องน้ำเจ้าพระยาตื้นจนได้กลิ่นตม | CH7ON ช่อง 7HD",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE85ajVJZDNVWFlyd0lGd2QxOUFJTXItdkxobFZ6cmU2eHA0UmJkUGh0Y3V3YzlaVzAtRXNfeHZlZE82bFhzTDlJSmlYdw?oc=5",
-      "source": "ch7.com",
-      "sourceUrl": "https://www.ch7.com/",
-      "category": "แหล่งน้ำ",
-      "image": null,
-      "publishedAt": "2026-12-09T12:38:42.000Z",
-      "firstSeenAt": "2026-12-09T13:45:43.992Z",
-      "id": "28beed5b3f0b"
     },
     {
       "title": "เอกภพ ลั่น รัฐบาล ไม่ได้บริหารจัดการน้ำ ล้มเหลว พร่อง น้ำเจ้าพระยา ตื้นจนได้กลิ่นตม",
@@ -104,6 +119,18 @@
         "เดลินิวส์"
       ],
       "id": "14d288b0742b"
+    },
+    {
+      "title": "ที่บ้านมีเทียนสีแสดเยอะหรือคะ? “ลลิดา” สวนกลับ “ภัทรพงษ์” ปมสารหนู \"แม่น้ำกก–สาย–รวก\"",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1YWVh1enlTZXdqSU1GaU5EbmJ5aHpBZ25NXzJpeXVnNk5VZkphV21BTkVRUUgxdWVBbXdoSHJvNzJXMGVYenlab1V1MERmMU12QmVGV1ZCU3hwbTQ?oc=5",
+      "source": "เนชั่นทีวี สถานีข่าว 24 ชั่วโมง",
+      "sourceUrl": "https://www.nationtv.tv/",
+      "category": "มลพิษทางน้ำ",
+      "image": null,
+      "publishedAt": "2026-12-09T11:52:00.000Z",
+      "firstSeenAt": "2026-12-09T14:47:08.127Z",
+      "id": "06cb7d302811"
     },
     {
       "title": "จับตาเมกะเอลนีโญปี 2570 ไทยเสี่ยงร้อนจัด ฝนน้อย ภัยแล้ง",
@@ -417,7 +444,7 @@
       "title": "สธ.เชียงราย คัดกรองสุขภาพ ร.ร.น้ำบาดาลมีสารหนู พบ ครู-น.ร.ยังไม่ได้รับพิษ เร่งหาแหล่งน้ำใหม่",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBrWXRYdlFQZE00cGtkNjZUTWNSWVM5NkpncWVadVdYeExObzVsckR3SEFtekF2RUU4N0FwRktQMTQ1eVR1MzhCMzNnczh5TGF4LUl2TlM0bDVMQQ?oc=5",
-      "source": "Matichon Online",
+      "source": "มติชนออนไลน์",
       "sourceUrl": "https://www.matichon.co.th/",
       "category": "มลพิษทางน้ำ",
       "image": null,
@@ -1073,7 +1100,7 @@
       "title": "ชาวบ้าน ร้อง น้ำประปาขุ่นดำ เหม็น อาบแล้วขึ้นผื่นคัน นายอำเภอสั่งเร่งตรวจแหล่งน้ำ หวั่นปนเปื้อน",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBxQXRvUzN4cE9VSEdycFVzQmJoNmJxbjlQRlp4T2pHS0pHMmxHeXRoREdUdVZ5MG84ell6Q1ZsU0Ryb21iTmxkUVFqRFpsNGdmdW5tUEJjal9tdw?oc=5",
-      "source": "Matichon Online",
+      "source": "มติชนออนไลน์",
       "sourceUrl": "https://www.matichon.co.th/",
       "category": "มลพิษทางน้ำ",
       "image": null,
@@ -1153,6 +1180,18 @@
       "publishedAt": "2026-12-08T04:13:31.000Z",
       "firstSeenAt": "2026-12-09T13:45:43.991Z",
       "id": "a756d88f716b"
+    },
+    {
+      "title": "ธันวาคมยังร้อน ลุ้นลมหนาวกลางเดือน เตือน 6 จังหวัดภาคใต้ เฝ้าระวังน้ำท่วม",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5fWEVhNDBqbDR1VGQ5dWUtTXpDQUlzUmFQVTM2TEQwcDdSZkJ3RmJhcTNSLXlaLTRmbjNINnFJV1oybG9MbVJEbURBUjY2ZU1HQUY4?oc=5",
+      "source": "TNN Thailand",
+      "sourceUrl": "https://www.tnnthailand.com/",
+      "category": "น้ำท่วม",
+      "image": null,
+      "publishedAt": "2026-12-08T03:00:00.000Z",
+      "firstSeenAt": "2026-12-09T14:47:08.127Z",
+      "id": "c8c96c6f3813"
     },
     {
       "title": "กรมประมง เตรียมจับจระเข้ที่พบในแม่น้ำตรังตรวจพิสูจน์พันธุกรรม (DNA) หากเป็นสายพันธุ์ผสมต้องจับออกจากพื้นที่ไม่ให้เกิดการปนเปื้อนทางพันธุกรรม",
@@ -1825,45 +1864,17 @@
       "publishedAt": "2026-12-05T10:35:12.000Z",
       "firstSeenAt": "2026-12-09T13:45:43.991Z",
       "id": "fc4c20ac9d06"
-    },
-    {
-      "title": "ผู้ว่าฯ สตูล เปิดป้ายป่าชายเลนชุมชนบ้านท่าน้ำเค็มใต้ ชูพลังชุมชนอนุรักษ์ผืนป่ากว่า 1,680 ไร่",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9GUXQ3Wmcwd0hpdm1RRW5kbmNUenFWck8ya0k5d0hZOHMxRXNPaFhhaHcxU1BvSjNFQldsTEpCRzBaWElkVE9wOWsycEdFQkk?oc=5",
-      "source": "สยามรัฐ",
-      "sourceUrl": "https://siamrath.co.th/",
-      "category": "ภัยแล้ง",
-      "image": null,
-      "publishedAt": "2026-12-05T10:08:43.000Z",
-      "firstSeenAt": "2026-12-09T13:45:43.991Z",
-      "id": "18742c7782bf"
-    },
-    {
-      "title": "กรมชลฯ ยันน้ำแม่น้ำกก-สาย ปลอดภัย พร้อมส่งน้ำเกษตรฤดูกาลนี้",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9MVlVxeGdzSV9rVFVIREQ0LThjXzRUTDdlc2pfRXZiVWRrVnBnTTNJQm1HcmZpeEszMVZxSF8zZTlvNnJ1N1RjSU9xTzgwUURqaWpHUEJPNmdQSEdzbXRCNGdqbXl5QQ?oc=5",
-      "source": "bangkokbiznews",
-      "sourceUrl": "https://www.bangkokbiznews.com/",
-      "category": "แหล่งน้ำ",
-      "image": null,
-      "publishedAt": "2026-12-05T08:00:00.000Z",
-      "firstSeenAt": "2026-12-09T13:45:43.992Z",
-      "id": "c4876d7e7574"
-    },
-    {
-      "title": "‘หญ้าฝรั่น’ เครื่องเทศแพงสุดในโลก ผลผลิตลงฮวบ เจอภัยแล้ง- เม่นกัดทำลาย",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9sTVQ4bUU5Qk4ycFE1eGR2SUR3a3A1OXpabnZUVk94Ykc3LTZDWV9zUzhXMlp6X1RMSno1dXhzSm9oQUdLdFF6aF9vVHhFeTRWc2Z4SnZCRHMwUlFYZlJObW1MRQ?oc=5",
-      "source": "bangkokbiznews",
-      "sourceUrl": "https://www.bangkokbiznews.com/",
-      "category": "ภัยแล้ง",
-      "image": null,
-      "publishedAt": "2026-12-05T07:52:50.000Z",
-      "firstSeenAt": "2026-12-09T13:45:43.991Z",
-      "id": "f598137112c1"
     }
   ],
   "videos": [
+    {
+      "id": "zb2yeBEVd3Y",
+      "title": "เดือดสภ.คลองหลวง! ปรี่ชกหนุ่มเล่นปืนลั่นเจาะสาวดับ สะพรึงลอยลากศพ | ทุบโต๊ะข่าว | 09/12/69",
+      "url": "https://www.youtube.com/watch?v=zb2yeBEVd3Y",
+      "channel": "อมรินทร์ทีวี",
+      "thumbnail": "https://i.ytimg.com/vi/zb2yeBEVd3Y/hqdefault.jpg",
+      "publishedAt": "2026-12-09T13:51:37.000Z"
+    },
     {
       "id": "2x7IgEqXus8",
       "title": "ชาวสุรินทร์ผวา ปลาตายเกลื่อนคลอง น้ำดำเน่าเหม็น | ข่าวเย็นประเด็นร้อน",
@@ -1919,6 +1930,68 @@
       "channel": "ThaiPBS ศูนย์ข่าวภาคใต้",
       "thumbnail": "https://i.ytimg.com/vi/B0G0baYJ38g/hqdefault.jpg",
       "publishedAt": "2026-12-06T12:08:26.000Z"
+    }
+  ],
+  "podcasts": [
+    {
+      "id": "e67cdc2ccac8",
+      "title": "Eureka ท่องโลกวิทยาการ : แม่น้ำในบรรยากาศ",
+      "show": "Thai PBS Podcast",
+      "url": "https://podcast.thaipbs.or.th/",
+      "audio": "https://audio.thaipbspodcast.com/tracks/197/96be673adafcdbc79d5d5177a08e9541.mp3",
+      "image": "https://podcast.thaipbs.or.th/uploads/imgs/tracks/31433.jpg",
+      "duration": "25:11",
+      "publishedAt": "2026-12-08T02:00:00.000Z"
+    },
+    {
+      "id": "8fb01750f9c1",
+      "title": "เมื่อสารพิษไหลผ่าน แต่ความรับผิดชอบยังไม่มาถึง รัฐบาลจะหยุดวิกฤตนี้ได้อย่างไร | 101 In Focus EP.357",
+      "show": "101 Podcast",
+      "url": "https://soundcloud.com/the101world/101-in-focus-ep-357",
+      "audio": "https://feeds.soundcloud.com/stream/2449858896-the101world-101-in-focus-ep-357.mp3",
+      "image": "https://i1.sndcdn.com/artworks-GXyLh2mbjGsA0fwM-Nm0Fsg-t3000x3000.jpg",
+      "duration": "00:16:47",
+      "publishedAt": "2026-12-04T06:33:36.000Z"
+    },
+    {
+      "id": "123883c37196",
+      "title": "ตอบโจทย์ EP. 236: โจทย์ใหญ่ \"เมียนมา\" ไม่ยอมรับ \"สารหนู\" เกินมาตรฐาน!",
+      "show": "Thai PBS Podcast",
+      "url": "https://podcast.thaipbs.or.th/",
+      "audio": "https://audio.thaipbspodcast.com/tracks/195/29d65d3aef8aca5996cdd855dc4c7023.mp3",
+      "image": "https://podcast.thaipbs.or.th/uploads/imgs/tracks/31405.png",
+      "duration": "44:10",
+      "publishedAt": "2026-11-30T13:30:00.000Z"
+    },
+    {
+      "id": "a9b0b37dcb33",
+      "title": "ภูมิคุ้มกัน : ฟ้องเฟซบุ๊กเป็นคดีผู้บริโภค / อาหารปนเปื้อนสารพิษ คนต้นน้ำกกเรียกร้องแก้ปัญหาด่วน / ความเหงา และโรคซึมเศร้า ส่งผลสุขภาพกายใจแย่ลง",
+      "show": "Thai PBS Podcast",
+      "url": "https://podcast.thaipbs.or.th/",
+      "audio": "https://audio.thaipbspodcast.com/tracks/25/c1bb0a0cb95986b62d664e63a725460d.mp3",
+      "image": "https://podcast.thaipbs.or.th/uploads/imgs/tracks/31385.jpg",
+      "duration": "53:43",
+      "publishedAt": "2026-11-26T11:00:00.000Z"
+    },
+    {
+      "id": "1cea8a443abd",
+      "title": "ภูมิคุ้มกัน : ภาคประชาชนเสนอรัฐเร่งเจรจากับเมียนมา จีน แก้ปัญหาสารพิษแม่น้ำสาย กก โขง สาละวิน / สารเคมีชั่วนิรันดร์ (PFAS) ในสินค้าอุปโภคบริโภค",
+      "show": "Thai PBS Podcast",
+      "url": "https://podcast.thaipbs.or.th/",
+      "audio": "https://audio.thaipbspodcast.com/tracks/25/c1a9d652951a647cab88bb369a4b2292.mp3",
+      "image": "https://podcast.thaipbs.or.th/uploads/imgs/tracks/31380.jpg",
+      "duration": "58:39",
+      "publishedAt": "2026-11-24T11:00:00.000Z"
+    },
+    {
+      "id": "9042181937e4",
+      "title": "ภูมิคุ้มกัน : ซื้อ Mac Book แต่เชื่อมต่อ Wi-Fi 6E ไม่ได้ตามโฆษณา ผู้บริโภคมีสิทธิเรียกร้องอะไรได้บ้าง / สารส้มกรองสารหนูในน้ำออกได้หรือไม่",
+      "show": "Thai PBS Podcast",
+      "url": "https://podcast.thaipbs.or.th/",
+      "audio": "https://audio.thaipbspodcast.com/tracks/25/83c92db39ba206c20309b550b3c9ecc0.mp3",
+      "image": "https://podcast.thaipbs.or.th/uploads/imgs/tracks/31354.jpg",
+      "duration": "48:50",
+      "publishedAt": "2026-11-19T11:00:00.000Z"
     }
   ]
 }

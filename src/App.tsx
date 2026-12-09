@@ -472,6 +472,24 @@ function MediaSection() {
 }
 
 function FeatureBand() {
+  const { podcast } = useNews().sections
+  if (podcast) {
+    return (
+      <section className="feature-band feature-podcast" id="events">
+        <div className="feature-band-copy">
+          <span className="section-overline">WATER / PODCAST · {podcast.show}</span>
+          <h2>{podcast.title}</h2>
+          <p>{timeAgo(podcast.publishedAt)}{podcast.duration ? ` · ${podcast.duration}` : ''}</p>
+          <audio className="feature-audio" controls preload="none" src={podcast.audio} aria-label={`ฟัง ${podcast.title}`} />
+          <a href={podcast.url} target="_blank" rel="noopener noreferrer" className="light-link">ฟังที่ต้นทาง <ArrowUpRight size={15} /></a>
+        </div>
+        <div className="feature-band-portrait" aria-hidden="true">
+          <span className="portrait-ring" />
+          {podcast.image ? <img className="portrait-cover" src={podcast.image} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <span className="portrait-monogram">W</span>}
+        </div>
+      </section>
+    )
+  }
   return (
     <section className="feature-band" id="events">
       <div className="feature-band-copy">

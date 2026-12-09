@@ -30,7 +30,10 @@ export type NewsItem = {
 /** A water clip from a news channel on YouTube, written by scripts/fetch-news.mjs. */
 export type NewsVideo = { id: string; title: string; url: string; channel: string; thumbnail: string; publishedAt: string }
 
-export type NewsFeed = { updatedAt: string; sources: string[]; items: NewsItem[]; videos?: NewsVideo[] }
+/** A water episode from a news podcast, written by scripts/fetch-news.mjs. */
+export type NewsPodcast = { id: string; title: string; show: string; url: string; audio: string; image: string | null; duration: string | null; publishedAt: string }
+
+export type NewsFeed = { updatedAt: string; sources: string[]; items: NewsItem[]; videos?: NewsVideo[]; podcasts?: NewsPodcast[] }
 
 export type Banner = (typeof banners)[number] & { url?: string; image?: string }
 
@@ -47,6 +50,8 @@ export type Sections = {
   /** A text-only story for the "featured topic" card; null keeps its placeholder. */
   topic: Story | null
   videos: Story[]
+  /** Newest water podcast episode for the special-report band; null keeps its placeholder. */
+  podcast: NewsPodcast | null
   banners: Banner[]
   all: Story[]
   /** Section headings; the anchors (#news, #pop …) stay the same. */
@@ -72,6 +77,7 @@ export const placeholderSections: Sections = {
   opinion: opinionStories,
   topic: null,
   videos: [],
+  podcast: null,
   banners,
   all: allStories,
   titles: { news: 'NEWS', pop: 'POP', life: 'LIFE', wealth: 'WEALTH' },
@@ -126,7 +132,7 @@ function videoToStory(video: NewsVideo): Story {
 }
 
 /** Spread fetched stories over the homepage, padding with placeholders so the layout never breaks. */
-export function buildSections(items: NewsItem[], videos: NewsVideo[] = []): Sections {
+export function buildSections(items: NewsItem[], videos: NewsVideo[] = [], podcasts: NewsPodcast[] = []): Sections {
   const newest = [...items].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
   const used = new Set<string>()
   const take = (pool: NewsItem[], count: number, fallback: Story[]) => {
@@ -182,6 +188,7 @@ export function buildSections(items: NewsItem[], videos: NewsVideo[] = []): Sect
     opinion,
     topic,
     videos: videos.map(videoToStory),
+    podcast: podcasts[0] ?? null,
     banners: liveBanners,
     all: newest.map(toStory),
     titles: { news: SECTION_CATEGORIES.news, pop: SECTION_CATEGORIES.pop, life: SECTION_CATEGORIES.life, wealth: SECTION_CATEGORIES.wealth },
@@ -202,7 +209,7 @@ export function useLiveNews(): LiveNewsState {
         const feed = (await res.json()) as NewsFeed
         if (cancelled) return
         setState(feed.items?.length
-          ? { status: 'live', updatedAt: feed.updatedAt, sources: feed.sources ?? [], sections: buildSections(feed.items, feed.videos) }
+          ? { status: 'live', updatedAt: feed.updatedAt, sources: feed.sources ?? [], sections: buildSections(feed.items, feed.videos, feed.podcasts) }
           : { status: 'empty', updatedAt: feed.updatedAt, sources: feed.sources ?? [], sections: placeholderSections })
       } catch {
         if (!cancelled) setState((prev) => (prev.status === 'live' ? prev : { status: 'error', sources: [], sections: placeholderSections }))
