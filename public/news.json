@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T13:46:31.046Z",
+  "updatedAt": "2026-12-09T13:56:06.858Z",
   "sources": [
     "มติชน",
     "ประชาชาติธุรกิจ",
@@ -115,7 +115,8 @@
       "image": null,
       "publishedAt": "2026-12-09T11:44:03.000Z",
       "firstSeenAt": "2026-12-09T13:45:43.991Z",
-      "id": "1a56b1a38435"
+      "id": "1a56b1a38435",
+      "alsoReportedBy": []
     },
     {
       "title": "“สุริยะ” งัด 8 มาตรการคุมเข้มสินค้าเกษตรนำเข้าจากเมียนมา สกัดสารหนู-ไซยาไนด์ในสินค้าเกษตร",
@@ -399,6 +400,18 @@
       "publishedAt": "2026-12-09T08:06:33.000Z",
       "firstSeenAt": "2026-12-09T13:45:43.991Z",
       "id": "4b546055c46f"
+    },
+    {
+      "title": "โลกวิกฤต 2,100 ล้านคน ยังขาดน้ำดื่มปลอดภัย UN เร่งหาทางออก",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1ZM2txOUMyNzNRQmFjUEpFMUxEa2JLN2R0R2NidmNZTFBXMkVkMHJOd29oWWpINzZhQTREMmNFNHVCM2ZtcV9Ma1NqSDcyUHNiUFJj?oc=5",
+      "source": "TNN Thailand",
+      "sourceUrl": "https://www.tnnthailand.com/",
+      "category": "น้ำประปา-น้ำดื่ม",
+      "image": null,
+      "publishedAt": "2026-12-09T08:00:00.000Z",
+      "firstSeenAt": "2026-12-09T13:56:06.125Z",
+      "id": "77212991f935"
     },
     {
       "title": "สธ.เชียงราย คัดกรองสุขภาพ ร.ร.น้ำบาดาลมีสารหนู พบ ครู-น.ร.ยังไม่ได้รับพิษ เร่งหาแหล่งน้ำใหม่",
@@ -853,6 +866,21 @@
       "id": "03b951225d94"
     },
     {
+      "title": "โพสต์ทั้งหมด | นครพนมผนึกกำลัง! สุ่มตรวจน้ำดื่ม-ข้าว-ผักผลไม้บ้านท่าค้อ ลุยหาโลหะหนัก 4 ชนิด",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE8zc2pwRUFyTGxQQzBnWThzRkxSQk1NZDRGOUdvNlp1NzM2andGSW9iMWpEaUtpQlVfU09KTUxBRThJZ1dIbTEyb2dTcnlVak00QkVKWi00aFUwNVh6OTdVZHhDa0E?oc=5",
+      "source": "LINE TODAY",
+      "sourceUrl": "https://today.line.me/",
+      "category": "น้ำประปา-น้ำดื่ม",
+      "image": null,
+      "publishedAt": "2026-12-08T12:59:26.000Z",
+      "firstSeenAt": "2026-12-09T13:56:06.125Z",
+      "alsoReportedBy": [
+        "77 ข่าวเด็ด"
+      ],
+      "id": "7de8561058a0"
+    },
+    {
       "title": "\"เงินเยียวยาน้ำท่วม 2569\" อัปเดตวันนี้ ปภ.-ออมสิน โอนเพิ่มอีก 12,340 ครัวเรือน",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBjQVJER0xrUkZmWjQ0czZabXdoUGdyeXJGdVVDOEl6X01rOEQzQ3hYR3FvbTRYSjVmMFE1bld5ckFNOUNIRk1QQldTNm5ZVUNmUEwwWDh5Smk?oc=5",
@@ -899,18 +927,6 @@
       "publishedAt": "2026-12-08T10:14:55.000Z",
       "firstSeenAt": "2026-12-09T13:45:43.991Z",
       "id": "47e51c584e51"
-    },
-    {
-      "title": "นครพนมผนึกกำลัง! สุ่มตรวจน้ำดื่ม-ข้าว-ผักผลไม้บ้านท่าค้อ ลุยหาโลหะหนัก 4 ชนิด",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBnVmVIdnRSWTFhVlptYjl3QjVqNmVpZk8wSjhKbExBOXNDaUszcDRvOUhiN2FZQ1VpQVN6ekQ2WmhYbFE0ckNubWNfby01OE9IVlJYNER2Tmo2UDZtclVPLWtuNA?oc=5",
-      "source": "77 ข่าวเด็ด",
-      "sourceUrl": "https://77kaoded.news/",
-      "category": "น้ำประปา-น้ำดื่ม",
-      "image": null,
-      "publishedAt": "2026-12-08T09:57:55.000Z",
-      "firstSeenAt": "2026-12-09T13:45:43.990Z",
-      "id": "753370842023"
     },
     {
       "title": "‘เจเศรษฐ์’ เกาะติดปมน้ำปนเปื้อน ‘เชียงราย’ พร้อมส่งรถน้ำดื่มสนับสนุนในพื้นที่",
@@ -1845,18 +1861,64 @@
       "publishedAt": "2026-12-05T07:52:50.000Z",
       "firstSeenAt": "2026-12-09T13:45:43.991Z",
       "id": "f598137112c1"
+    }
+  ],
+  "videos": [
+    {
+      "id": "2x7IgEqXus8",
+      "title": "ชาวสุรินทร์ผวา ปลาตายเกลื่อนคลอง น้ำดำเน่าเหม็น | ข่าวเย็นประเด็นร้อน",
+      "url": "https://www.youtube.com/watch?v=2x7IgEqXus8",
+      "channel": "Ch7HD News",
+      "thumbnail": "https://i.ytimg.com/vi/2x7IgEqXus8/hqdefault.jpg",
+      "publishedAt": "2026-12-09T11:06:45.000Z"
     },
     {
-      "title": "กาฬสินธุ์ ปูพรมล่า 'ปลาหมอคางดำ' เขื่อนลำปาว พบเพิ่มอีก 4 ตัว ยอดสะสมพุ่ง 732 ตัว",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9WQUtRbmdmZXhuNDBnZDFQT1Y3ZjNSVVNvWjZtZFhJSVI1dEotZm5JaDJMV3lzSWdfaVB5RV80VFVxRnVybzViQkVaX2NWc2Y0N0ZSdDRGOHBhQQ?oc=5",
-      "source": "แนวหน้า",
-      "sourceUrl": "https://www.naewna.com/",
-      "category": "แหล่งน้ำ",
-      "image": null,
-      "publishedAt": "2026-12-05T07:45:05.000Z",
-      "firstSeenAt": "2026-12-09T13:45:43.991Z",
-      "id": "6e0fffe13713"
+      "id": "qVdVPAaHnXU",
+      "title": "🟠สด! ชี้แจง \"สารพิษ\" แม่น้ำกก-แม่น้ำสาย จับตารองโฆษกฯ-อธิบดี คพ.แถลงข่าว | ไลฟ์วันนี้ | 9 ธ.ค.69",
+      "url": "https://www.youtube.com/watch?v=qVdVPAaHnXU",
+      "channel": "Thai PBS News",
+      "thumbnail": "https://i.ytimg.com/vi/qVdVPAaHnXU/hqdefault.jpg",
+      "publishedAt": "2026-12-09T07:54:56.000Z"
+    },
+    {
+      "id": "AeT3XduQMZo",
+      "title": "ชาวนาแม่สายรอคำตอบรัฐ สารพิษแม่น้ำสาย กระทบทำนาปรัง",
+      "url": "https://www.youtube.com/watch?v=AeT3XduQMZo",
+      "channel": "ThaiPBS North",
+      "thumbnail": "https://i.ytimg.com/vi/AeT3XduQMZo/hqdefault.jpg",
+      "publishedAt": "2026-12-09T06:15:31.000Z"
+    },
+    {
+      "id": "eM7RQqSVIY8",
+      "title": "คลองแก้น้ำท่วม ไม่ตรงปก จ.พัทลุง",
+      "url": "https://www.youtube.com/watch?v=eM7RQqSVIY8",
+      "channel": "ThaiPBS ศูนย์ข่าวภาคใต้",
+      "thumbnail": "https://i.ytimg.com/vi/eM7RQqSVIY8/hqdefault.jpg",
+      "publishedAt": "2026-12-09T05:57:13.000Z"
+    },
+    {
+      "id": "44hu_k6ZXuY",
+      "title": "น้ำทะเลหนุนอุปสรรคจับจระเข้น้ำเค็มแม่น้ำตรัง",
+      "url": "https://www.youtube.com/watch?v=44hu_k6ZXuY",
+      "channel": "ThaiPBS ศูนย์ข่าวภาคใต้",
+      "thumbnail": "https://i.ytimg.com/vi/44hu_k6ZXuY/hqdefault.jpg",
+      "publishedAt": "2026-12-08T00:19:08.000Z"
+    },
+    {
+      "id": "nFb7R4-HGOY",
+      "title": "ระดมเจ้าหน้าที่จับจระเข้แม่น้ำตรัง",
+      "url": "https://www.youtube.com/watch?v=nFb7R4-HGOY",
+      "channel": "ThaiPBS ศูนย์ข่าวภาคใต้",
+      "thumbnail": "https://i.ytimg.com/vi/nFb7R4-HGOY/hqdefault.jpg",
+      "publishedAt": "2026-12-07T00:34:59.000Z"
+    },
+    {
+      "id": "B0G0baYJ38g",
+      "title": "เร่งแก้ปัญหาโซลาฟาร์ม ทำพื้นที่เกษตรน้ำท่วม",
+      "url": "https://www.youtube.com/watch?v=B0G0baYJ38g",
+      "channel": "ThaiPBS ศูนย์ข่าวภาคใต้",
+      "thumbnail": "https://i.ytimg.com/vi/B0G0baYJ38g/hqdefault.jpg",
+      "publishedAt": "2026-12-06T12:08:26.000Z"
     }
   ]
 }

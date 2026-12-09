@@ -13,6 +13,22 @@
     { "name": "Google News: น้ำประปา", "url": "https://news.google.com/rss/search?q=น้ำประปา+OR+การประปา+OR+น้ำดื่ม+when:14d&hl=th&gl=TH&ceid=TH:th", "enabled": true },
     { "name": "Google News: แหล่งน้ำ", "url": "https://news.google.com/rss/search?q=เขื่อน+OR+อ่างเก็บน้ำ+OR+ระดับน้ำ+OR+กรมชลประทาน+when:14d&hl=th&gl=TH&ceid=TH:th", "enabled": true }
   ],
+  "videoSources": [
+    { "name": "Thai PBS News", "channelId": "UCOFvLl4bKwCIZg0r4EBQLug" },
+    { "name": "Thai PBS", "channelId": "UC5TOFhyb_LxL2VG_Zenhpzw" },
+    { "name": "ThaiPBS North", "channelId": "UCMvyZwAl_xV4IHsPBxT1Obg" },
+    { "name": "ThaiPBS ศูนย์ข่าวภาคใต้", "channelId": "UC7dkIErU0rya_vqWIE5NlJw" },
+    { "name": "PPTV HD 36", "channelId": "UC7FCQJFK1sfwD_uobB45Xng" },
+    { "name": "Ch7HD News", "channelId": "UC2OtDM92rLjt4mm43ED1Q-w" },
+    { "name": "อมรินทร์ทีวี", "channelId": "UCzMoibQRslh_1bTuW0YXc6A" },
+    { "name": "Khaosod TV", "channelId": "UCaulUvRz6sRlw7_nLrOvM_w" },
+    { "name": "Matichon TV", "channelId": "UC3S5gtXjd522gCtjOkYRUwg" },
+    { "name": "สำนักข่าวไทย TNAMCOT", "channelId": "UC3SaG2jCoWuI50eC41OJ53Q" },
+    { "name": "ข่าวช่องวัน", "channelId": "UCqZ3is1Z4ck-I0ObYFw8OEQ" },
+    { "name": "CH8NEWS", "channelId": "UCTrQBSnPmR-iV4tkZa2Bqvw" },
+    { "name": "กรุงเทพธุรกิจ", "channelId": "UCHsjO2mXPLJz836J56aK86g" }
+  ],
+  "maxVideos": 12,
   "excludeSources": ["Facebook", "YouTube", "TikTok", "Instagram", "X.com", "Vietnam.vn", "NHK"],
   "keywords": [
     "น้ำเสีย", "น้ำท่วม", "ท่วมขัง", "อุทกภัย", "น้ำป่า", "น้ำหลาก", "ภัยแล้ง", "แล้งจัด", "ขาดแคลนน้ำ",

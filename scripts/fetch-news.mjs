@@ -260,12 +260,53 @@ for (const story of items) {
   story.id = createHash('sha1').update(normalizeUrl(story.url)).digest('hex').slice(0, 12)
 }
 
-// ---------- 5. write ----------
+// ---------- 5. water clips from news channels on YouTube ----------
+// Each channel's public feed lists its newest ~15 uploads; clips are kept across runs like stories.
+
+const freshVideos = []
+await mapLimit(config.videoSources ?? [], 4, async (channel) => {
+  try {
+    const { body } = await fetchText(`https://www.youtube.com/feeds/videos.xml?channel_id=${channel.channelId}`, 'application/atom+xml, application/xml')
+    const entries = asArray(parser.parse(body)?.feed?.entry)
+    let kept = 0
+    for (const entry of entries) {
+      const title = stripHtml(text(entry.title))
+      const videoId = text(entry['yt:videoId'])
+      // titles only: video descriptions list every story of a whole bulletin
+      if (!videoId || !containsAny(title, config.keywords) || containsAny(title, config.excludeKeywords ?? [])) continue
+      freshVideos.push({
+        id: videoId,
+        title,
+        url: `https://www.youtube.com/watch?v=${videoId}`,
+        channel: channel.name,
+        thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+        publishedAt: new Date(text(entry.published)).toISOString(),
+      })
+      kept++
+    }
+    report.push(`✓ YouTube ${channel.name}: ${entries.length} clips, ${kept} about water`)
+  } catch (error) {
+    report.push(`✗ YouTube ${channel.name}: ${error.message}`)
+  }
+})
+
+let previousVideos = []
+try {
+  previousVideos = JSON.parse(await readFile(outPath, 'utf8')).videos ?? []
+} catch {
+  /* first run */
+}
+const videos = [...new Map([...previousVideos, ...freshVideos].map((v) => [v.id, v])).values()]
+  .filter((v) => new Date(v.publishedAt).getTime() >= cutoff)
+  .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
+  .slice(0, config.maxVideos ?? 12)
+
+// ---------- 6. write ----------
 
 await mkdir(dirname(outPath), { recursive: true })
-const output = { updatedAt: new Date().toISOString(), sources: (config.sources ?? []).filter((s) => s.enabled !== false).map((s) => s.name), items }
+const output = { updatedAt: new Date().toISOString(), sources: (config.sources ?? []).filter((s) => s.enabled !== false).map((s) => s.name), items, videos }
 await writeFile(outPath, `${JSON.stringify(output, null, 2)}\n`)
 
 console.log(report.join('\n'))
-console.log(`→ ${items.length} water stories (${fresh.length} matched this run) written to ${outPath}`)
+console.log(`→ ${items.length} water stories (${fresh.length} matched this run) and ${videos.length} clips written to ${outPath}`)
 if (report.every((line) => line.startsWith('✗'))) process.exitCode = 1

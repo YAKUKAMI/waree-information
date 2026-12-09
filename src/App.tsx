@@ -294,7 +294,7 @@ function StoryCard({ story, size = 'normal', rank }: { story: Story; size?: 'nor
   const reduceMotion = useReducedMotion()
   return (
     <motion.article
-      className={`story-card story-${size}`}
+      className={`story-card story-${size}${story.image ? '' : ' is-text'}`}
       initial={reduceMotion ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
@@ -302,10 +302,12 @@ function StoryCard({ story, size = 'normal', rank }: { story: Story; size?: 'nor
       whileHover={reduceMotion ? undefined : { y: -4 }}
     >
       <a {...storyLinkProps(story)} className="story-link">
-        <div className="story-image-wrap">
-          <StoryVisual story={story} loading="lazy" />
-          {size === 'large' && <span className="image-mark">{storySource(story)}</span>}
-        </div>
+        {story.image && (
+          <div className="story-image-wrap">
+            <StoryVisual story={story} loading="lazy" />
+            {size === 'large' && <span className="image-mark">{storySource(story)}</span>}
+          </div>
+        )}
         <div className="story-copy">
           <StoryMeta story={story} />
           <h3>{story.title}</h3>
@@ -356,9 +358,9 @@ function LatestList() {
       <div className="latest-heading-row"><h2 id="latest-heading">LATEST</h2><span>{status === 'live' && updatedAt ? `อัปเดต ${timeAgo(updatedAt)}` : 'รอเพิ่มข่าวเกี่ยวกับน้ำ'}</span></div>
       <div className="latest-list">
         {visibleStories.map((story, index) => (
-          <a className="latest-item" {...storyLinkProps(story)} key={`${story.id}-latest`}>
+          <a className={`latest-item${story.image ? '' : ' is-text'}`} {...storyLinkProps(story)} key={`${story.id}-latest`}>
             <span className="latest-number">{String(index + 1).padStart(2, '0')}</span>
-            <StoryVisual story={story} loading="lazy" />
+            {story.image && <StoryVisual story={story} loading="lazy" />}
             <span className="latest-copy"><span>{storySource(story)} · {story.category}</span><strong>{story.title}</strong><small>{story.time}</small></span>
           </a>
         ))}
@@ -371,6 +373,17 @@ function LatestList() {
 }
 
 function SponsorCard() {
+  const topic = useNews().sections.topic
+  if (topic) {
+    return (
+      <a {...storyLinkProps(topic)} className="sponsor-card has-story">
+        <span className="sponsor-label">WATER / FEATURED TOPIC · {storySource(topic)}</span>
+        <div className="sponsor-art" aria-hidden="true"><span /><span /><span /></div>
+        <strong>{topic.title}</strong>
+        <span className="sponsor-cta">อ่านต่อที่ต้นทาง <ArrowUpRight size={12} /></span>
+      </a>
+    )
+  }
   return (
     <a href="#wealth" className="sponsor-card">
       <span className="sponsor-label">WATER / FEATURED TOPIC</span>
@@ -408,8 +421,8 @@ function EditorialSection({ id, title, stories, featured = false }: { id: string
 
 function CompactStoryRow({ story }: { story: Story }) {
   return (
-    <a className="compact-story-row" {...storyLinkProps(story)}>
-      <StoryVisual story={story} loading="lazy" />
+    <a className={`compact-story-row${story.image ? '' : ' is-text'}`} {...storyLinkProps(story)}>
+      {story.image && <StoryVisual story={story} loading="lazy" />}
       <span><small>{storySource(story)} · {story.category}</small><strong>{story.title}</strong><em>{story.views !== undefined ? <><Eye size={11} /> {story.views}</> : story.time}</em></span>
       <ArrowUpRight className="compact-arrow" size={15} />
     </a>
@@ -427,18 +440,21 @@ function EditorsPanel() {
 
 function MediaSection() {
   const [previewPlaying, setPreviewPlaying] = useState(false)
-  const { news: newsStories, pop: popStories, life: lifeStories } = useNews().sections
+  const { news: newsStories, pop: popStories, life: lifeStories, videos } = useNews().sections
+  // Real clips from news channels first; placeholder cards only while there are fewer than three.
+  const placeholders = [
+    { story: newsStories[0], label: 'WATER NEWS', duration: '--:--' },
+    { story: popStories[0], label: 'WATER SAFETY', duration: '--:--' },
+    { story: lifeStories[1], label: 'COMMUNITY', duration: '--:--' },
+  ]
+  const cards = placeholders.map((placeholder, index) => (videos[index] ? { story: videos[index], label: 'YOUTUBE', duration: null } : placeholder))
   return (
     <section className="media-section" id="video">
-      <SectionHeading title="VIDEO" subtitle="รอเพิ่มวิดีโอและภาพประกอบเกี่ยวกับน้ำ" />
+      <SectionHeading title="VIDEO" subtitle={videos.length ? 'คลิปข่าวเรื่องน้ำจากช่องข่าวบน YouTube' : 'รอเพิ่มวิดีโอและภาพประกอบเกี่ยวกับน้ำ'} />
       <div className="media-feature-grid">
-        {[
-          { story: newsStories[0], label: 'WATER NEWS', duration: '--:--' },
-          { story: popStories[0], label: 'WATER SAFETY', duration: '--:--' },
-          { story: lifeStories[1], label: 'COMMUNITY', duration: '--:--' },
-        ].map(({ story, label, duration }, index) => (
+        {cards.map(({ story, label, duration }, index) => (
           <motion.a className={`media-card media-card-${index + 1}`} {...storyLinkProps(story, '#video')} key={story.id} whileHover={{ y: -4 }}>
-            <div className="media-image"><StoryVisual story={story} loading="lazy" /><span className="play-button"><Play size={17} fill="currentColor" /></span><span className="media-duration">{duration}</span></div>
+            <div className="media-image"><StoryVisual story={story} loading="lazy" /><span className="play-button"><Play size={17} fill="currentColor" /></span>{duration && <span className="media-duration">{duration}</span>}</div>
             <span className="media-label">{storySource(story)} · {label}</span>
             <strong>{story.title}</strong>
           </motion.a>
