@@ -996,3 +996,29 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .contact-form select, .contact-form textarea { min-height: 46px; font-size: 16px; }
   .contact-form button[type="submit"] { min-height: 48px; font-size: 15px; }
 }
+
+/* ===== All-news page (#all-news) ===== */
+.all-news { min-height: 60vh; padding-top: 4px; }
+.all-news-back { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; color: var(--ink); font-size: 11px; font-weight: 700; text-decoration: none; }
+.all-news-back:hover { color: var(--accent); }
+.all-news-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.all-news-tabs a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 6px 12px; border: 1px solid #d9d9d9; color: var(--ink); font-size: 12px; font-weight: 700; text-decoration: none; }
+.all-news-tabs a span { color: #8a8a8a; font-weight: 600; font-variant-numeric: tabular-nums; }
+.all-news-tabs a:hover { border-color: var(--ink); }
+.all-news-tabs a[aria-current="page"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+.all-news-tabs a[aria-current="page"] span { color: #bbb; }
+.all-news-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 18px; align-items: start; }
+.all-news-grid + .all-news-grid { margin-top: 28px; }
+.all-news-empty { color: #777; font-size: 13px; }
+.all-news-more { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 44px; margin: 26px 0 8px; border: 0; background: var(--ink); color: #fff; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.all-news-more:hover { background: var(--accent); }
+@media (max-width: 900px) {
+  .all-news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .all-news-grid { grid-template-columns: minmax(0, 1fr); }
+  .all-news-back { min-height: 44px; font-size: 14px; }
+  .all-news-tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 0 16px 4px; }
+  .all-news-tabs a { flex: none; min-height: 40px; font-size: 14px; }
+  .all-news-more { min-height: 48px; font-size: 15px; }
+}

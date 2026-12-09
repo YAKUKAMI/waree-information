@@ -6,6 +6,7 @@ import type { Swiper as SwiperInstance } from 'swiper'
 import 'swiper/css'
 import wareeLogo from './assets/waree-information-logo.jpg'
 import {
+  ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
@@ -399,11 +400,17 @@ function SponsorCard() {
   )
 }
 
-function SectionHeading({ title, subtitle }: { title: string; subtitle?: string }) {
+/** `#all-news` opens the all-stories page; `#all-news/<category>` opens one category tab. */
+const ALL_NEWS = '#all-news'
+const allNewsHref = (category?: string) => (category ? `${ALL_NEWS}/${encodeURIComponent(category)}` : ALL_NEWS)
+const VIDEO_TAB = 'วิดีโอ'
+const CATEGORY_ORDER = ['มลพิษทางน้ำ', 'น้ำท่วม', 'ภัยแล้ง', 'น้ำประปา-น้ำดื่ม', 'แหล่งน้ำ']
+
+function SectionHeading({ title, subtitle, viewAll = ALL_NEWS }: { title: string; subtitle?: string; viewAll?: string | null }) {
   return (
     <div className="section-heading">
       <div><span className="section-overline">WAREE information / {title}</span><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>
-      <a href="#footer" className="more-link">VIEW ALL <ArrowUpRight size={14} /></a>
+      {viewAll && <a href={viewAll} className="more-link">VIEW ALL <ArrowUpRight size={14} /></a>}
     </div>
   )
 }
@@ -413,7 +420,7 @@ function EditorialSection({ id, title, stories, featured = false }: { id: string
   const secondary = stories.slice(1)
   return (
     <section className={`editorial-section ${featured ? 'featured-section' : ''}`} id={id}>
-      <SectionHeading title={title} subtitle={id === 'news' ? (title === 'NEWS' ? 'รอเพิ่มข่าวเกี่ยวกับน้ำจากแหล่งอ้างอิงที่ตรวจสอบได้' : 'รวมข่าวจากหลายสำนัก กดเพื่ออ่านต่อที่ต้นทาง') : undefined} />
+      <SectionHeading title={title} viewAll={allNewsHref(title)} subtitle={id === 'news' ? (title === 'NEWS' ? 'รอเพิ่มข่าวเกี่ยวกับน้ำจากแหล่งอ้างอิงที่ตรวจสอบได้' : 'รวมข่าวจากหลายสำนัก กดเพื่ออ่านต่อที่ต้นทาง') : undefined} />
       <div className="editorial-grid">
         <StoryCard story={primary} size="large" />
         <div className="editorial-side-grid">
@@ -454,7 +461,7 @@ function MediaSection() {
   const cards = placeholders.map((placeholder, index) => (videos[index] ? { story: videos[index], label: 'YOUTUBE', duration: null } : placeholder))
   return (
     <section className="media-section" id="video">
-      <SectionHeading title="VIDEO" subtitle={videos.length ? 'คลิปข่าวเรื่องน้ำจากช่องข่าวบน YouTube' : 'รอเพิ่มวิดีโอและภาพประกอบเกี่ยวกับน้ำ'} />
+      <SectionHeading title="VIDEO" viewAll={allNewsHref(VIDEO_TAB)} subtitle={videos.length ? 'คลิปข่าวเรื่องน้ำจากช่องข่าวบน YouTube' : 'รอเพิ่มวิดีโอและภาพประกอบเกี่ยวกับน้ำ'} />
       <div className="media-feature-grid">
         {cards.map(({ story, label, duration }, index) => (
           <motion.a className={`media-card media-card-${index + 1}`} {...storyLinkProps(story, '#video')} key={story.id} whileHover={{ y: -4 }}>
@@ -509,10 +516,81 @@ function OpinionSection() {
   )
 }
 
+const PAGE_SIZE = 24
+
+/** All fetched stories, one tab per category plus the YouTube clips. */
+function AllNewsPage({ category }: { category: string | null }) {
+  const { status, sections } = useNews()
+  const [shown, setShown] = useState(PAGE_SIZE)
+  const counts = new Map<string, number>()
+  for (const story of sections.all) counts.set(story.category, (counts.get(story.category) ?? 0) + 1)
+  const tabs = [...CATEGORY_ORDER.filter((c) => counts.has(c)), ...[...counts.keys()].filter((c) => !CATEGORY_ORDER.includes(c))]
+  const stories = category === VIDEO_TAB ? sections.videos : category ? sections.all.filter((s) => s.category === category) : sections.all
+  const title = category ?? 'ข่าวทั้งหมด'
+  const visible = stories.slice(0, shown)
+
+  return (
+    <section className="editorial-section all-news" aria-labelledby="all-news-title">
+      <a href="#home" className="all-news-back"><ArrowLeft size={14} /> กลับหน้าแรก</a>
+      <div className="section-heading">
+        <div>
+          <span className="section-overline">WAREE information / ALL NEWS</span>
+          <h2 id="all-news-title">{title}</h2>
+          <p>{status === 'live' ? `${stories.length} รายการ · รวมจากหลายสำนัก กดเพื่ออ่านต่อที่ต้นทาง` : 'กำลังโหลดข่าว…'}</p>
+        </div>
+      </div>
+      <nav className="all-news-tabs" aria-label="หมวดข่าว">
+        <a href={allNewsHref()} aria-current={category === null ? 'page' : undefined} onClick={() => setShown(PAGE_SIZE)}>ทั้งหมด <span>{sections.all.length}</span></a>
+        {tabs.map((tab) => (
+          <a href={allNewsHref(tab)} aria-current={category === tab ? 'page' : undefined} key={tab} onClick={() => setShown(PAGE_SIZE)}>{tab} <span>{counts.get(tab)}</span></a>
+        ))}
+        {sections.videos.length > 0 && (
+          <a href={allNewsHref(VIDEO_TAB)} aria-current={category === VIDEO_TAB ? 'page' : undefined} onClick={() => setShown(PAGE_SIZE)}>{VIDEO_TAB} <span>{sections.videos.length}</span></a>
+        )}
+      </nav>
+      {status === 'live' && stories.length === 0 && <p className="all-news-empty">ยังไม่มีข่าวในหมวดนี้</p>}
+      {/* pictures first, then text-only stories, so a short text card never sits beside a tall picture card */}
+      {[visible.filter((s) => s.image), visible.filter((s) => !s.image)].map((group, g) => group.length > 0 && (
+        <div className="all-news-grid" key={g}>
+          {group.map((story, index) => <StoryCard story={story} key={story.id} rank={index % PAGE_SIZE} />)}
+        </div>
+      ))}
+      {stories.length > shown && (
+        <button type="button" className="all-news-more" onClick={() => setShown((n) => n + PAGE_SIZE)}>
+          ดูเพิ่ม ({stories.length - shown} รายการ) <ArrowDown size={14} />
+        </button>
+      )}
+    </section>
+  )
+}
+
+/** Category from `#all-news[/<category>]`, or undefined when the hash is anything else (the homepage). */
+function readAllNewsRoute(): string | null | undefined {
+  const hash = window.location.hash
+  if (hash === ALL_NEWS) return null
+  if (hash.startsWith(`${ALL_NEWS}/`)) {
+    try { return decodeURIComponent(hash.slice(ALL_NEWS.length + 1)) } catch { return null }
+  }
+  return undefined
+}
+
 function App() {
   const live = useLiveNews()
   const { sections } = live
   useEffect(() => { void community.recordVisit() }, [])
+  const [allNews, setAllNews] = useState(readAllNewsRoute)
+  useEffect(() => {
+    const onHash = () => {
+      const next = readAllNewsRoute()
+      setAllNews(next)
+      // the homepage sections are not in the DOM while the all-news page is shown, so scroll after it renders
+      // switching pages should jump, not run the page-wide smooth scroll (index.css) across the new page
+      if (next === undefined) requestAnimationFrame(() => document.querySelector(window.location.hash || '#home')?.scrollIntoView({ behavior: 'instant' }))
+      else window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
   const { user, openLogin } = useAuth()
   // The member popover lives in the header, which only sticks to the screen on phones: go to the top first.
   const openMembership = () => {
@@ -524,10 +602,10 @@ function App() {
     <div className="site-shell">
       <div className="site-container">
         <SiteHeader />
-        <main>
+        {allNews !== undefined ? <main><AllNewsPage key={allNews ?? ''} category={allNews} /></main> : <main>
           <div className="hero-promo-row"><PromoCarousel /></div>
           <section className="editorial-section risk-section" id="risk-map">
-            <SectionHeading title="แผนที่จุดเสี่ยง" subtitle="วงสีแดงคือรัศมีพื้นที่เสี่ยงด้านคุณภาพน้ำ กดที่วงหรือรายการเพื่อดูรายละเอียด" />
+            <SectionHeading title="แผนที่จุดเสี่ยง" viewAll={null} subtitle="วงสีแดงคือรัศมีพื้นที่เสี่ยงด้านคุณภาพน้ำ กดที่วงหรือรายการเพื่อดูรายละเอียด" />
             <Suspense fallback={<div className="risk-map-layout"><div className="risk-map-frame"><div className="risk-map-canvas" /></div></div>}>
               <RiskMap />
             </Suspense>
@@ -573,7 +651,7 @@ function App() {
           </div>
           <OpinionSection />
           <CommunityPoll />
-        </main>
+        </main>}
         <footer className="site-footer" id="footer">
           <div className="footer-main"><Brand /><p>ศูนย์รวมข่าวสารและข้อมูลสถานการณ์น้ำ</p><div className="footer-links"><a href="#news">News</a><a href="#wealth">Wealth</a><a href="#pop">Pop</a><a href="#video">Video</a><a href="#opinion">Opinion</a></div></div>
           <div className="footer-bottom"><span>© 2026 · WAREE information</span><span>WATER NEWS &amp; INFORMATION</span><a href="#home">BACK TO TOP <ArrowRight size={13} /></a></div>

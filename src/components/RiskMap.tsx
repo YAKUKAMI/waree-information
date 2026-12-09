@@ -198,7 +198,7 @@ export default function RiskMap() {
             <MapPin size={15} aria-hidden="true" />
           </button>
         ))}
-        <a className="more-link" href="#news">ข่าวมลพิษทางน้ำทั้งหมด <ArrowUpRight size={12} /></a>
+        <a className="more-link" href={`#all-news/${encodeURIComponent('มลพิษทางน้ำ')}`}>ข่าวมลพิษทางน้ำทั้งหมด <ArrowUpRight size={12} /></a>
       </aside>
     </div>
   )
