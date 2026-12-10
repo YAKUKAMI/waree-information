@@ -624,7 +624,9 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .mobile-search-results a { min-height: 52px; font-size: 15px; }
 
   /* Collapsed menu → full-width drawer with large rows */
+  /* white also covers the container's side padding, so full-bleed dark sections can't show beside the stuck header */
   .site-header { position: sticky; top: 0; z-index: 20; background: #fff; }
+  .site-header::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: #fff; }
   .primary-nav { top: 86px; padding: 8px 0 16px; max-height: calc(100vh - 86px); overflow-y: auto; border-inline: 0; }
   .primary-nav.is-open { position: fixed; z-index: 30; }
   .primary-nav a { min-height: 56px; padding: 0 22px; font-size: 16px; letter-spacing: .4px; align-items: center; }
