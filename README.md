@@ -32,7 +32,7 @@ npm run dev:live
 3. ไปที่ Settings → Actions → General → Workflow permissions แล้วเลือก **Read and write**
 4. เปิด Actions แล้วกด **Run workflow** ที่ “Fetch water news and deploy” เพื่อเริ่มดึงข่าวครั้งแรก
 
-Workflow ใน `.github/workflows/fetch-news.yml` จะดึงข่าวทุกชั่วโมง อัปเดต `public/news.json` และ deploy หน้าเว็บไป GitHub Pages
+Workflow ใน `.github/workflows/fetch-news.yml` จะดึงข่าวทุกชั่วโมง อัปเดต `public/news.json` และ deploy หน้าเว็บไป GitHub Pages (เปิดใช้ที่ https://wareeiformation.com)
 
 ข่าว รูปภาพ และลิงก์มาจากเว็บไซต์ต้นทาง คุณภาพและจำนวนข่าวที่ดึงได้ขึ้นอยู่กับ RSS และการเข้าถึงหน้าเว็บของแต่ละสำนัก
 

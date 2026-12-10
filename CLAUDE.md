@@ -1,6 +1,6 @@
 # WAREE information — notes for Claude Code
 
-Thai water-news hub: React 19 + Vite + TypeScript, deployed as a static site to GitHub Pages.
+Thai water-news hub: React 19 + Vite + TypeScript, deployed as a static site to GitHub Pages at https://wareeiformation.com (custom domain; `yakukami.github.io/waree-information/` redirects there).
 
 ## Commands
 - `npm install` then `npm run dev` (or `npm run dev:live` to fetch real news first)
@@ -22,7 +22,8 @@ Thai water-news hub: React 19 + Vite + TypeScript, deployed as a static site to 
 - Hub shows headline, short summary, source and a link to the original article.
 
 ## Not done yet
-- Supabase project `waree` (ref `fnqecxwbkqcxuicnxlcn`) is live with `schema.sql` applied and email confirmation off; `.env.local` points to it. Repo variables `SUPABASE_URL` / `SUPABASE_ANON_KEY` are set; Auth Site URL is the Pages address (redirect URLs: Pages + `http://localhost:5199/`).
+- Supabase project `waree` (ref `fnqecxwbkqcxuicnxlcn`) is live with `schema.sql` applied and email confirmation off; `.env.local` points to it. Repo variables `SUPABASE_URL` / `SUPABASE_ANON_KEY` are set; Auth Site URL is `https://wareeiformation.com/` (redirect URLs: that, the old github.io address, and `http://localhost:5199/`).
+- Domain `wareeiformation.com` (note: no second "n") is registered at Cloudflare Registrar; DNS there is DNS-only (grey cloud) A/AAAA records to GitHub Pages plus `www` CNAME to `yakukami.github.io`. Builds use `BASE_PATH: /` because the site is served from the domain root.
 - Google sign-in works (OAuth client "WAREE information (Supabase)" in the owner's Google Cloud project `faipa`, so Google's consent screen shows faipa's branding). Facebook sign-in is coded but hidden (`ready: false` in `MemberPanel.tsx`) until the Facebook provider is set up in Supabase.
 - Risk points come from news reports; official monitoring data (e.g. Pollution Control Department) is not wired in yet.
 - No automated tests in the repo yet; flows were checked with Playwright outside it.
