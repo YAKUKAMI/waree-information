@@ -13,12 +13,17 @@
   --accent: #087d8a;
   --muted: #777;
   --rule: #ddd;
+  /* type follows thestandard.co: Kanit headlines, Rubik for Latin labels and menus, system font for body text */
+  --font-head: "Kanit", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", Tahoma, sans-serif;
+  --font-label: "Rubik", "Kanit", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; min-height: 100vh; }
 button, input { font: inherit; }
+h1, h2, h3, h4, .latest-copy strong, .compact-story-row strong { font-family: var(--font-head); }
+.primary-nav a, .section-overline, .more-link, .footer-bottom, .footer-links a { font-family: var(--font-label); }
 button { -webkit-tap-highlight-color: transparent; }
 img { max-width: 100%; }
 #root { min-height: 100vh; }
