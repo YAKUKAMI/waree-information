@@ -602,7 +602,7 @@ function App() {
     <div className="site-shell" id="home">
       <div className="site-container">
         <SiteHeader />
-        {allNews !== undefined ? <main><AllNewsPage key={allNews ?? ''} category={allNews} /></main> : <main>
+        {allNews !== undefined ? <main><AllNewsPage category={allNews} /></main> : <main>
           <div className="hero-promo-row"><PromoCarousel /></div>
           <section className="editorial-section risk-section" id="risk-map">
             <SectionHeading title="แผนที่จุดเสี่ยง" viewAll={null} subtitle="วงสีแดงคือรัศมีพื้นที่เสี่ยงด้านคุณภาพน้ำ กดที่วงหรือรายการเพื่อดูรายละเอียด" />
