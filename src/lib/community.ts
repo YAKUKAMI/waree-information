@@ -6,6 +6,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 export type User = { id: string; name: string; email?: string }
+export type OAuthProvider = 'google' | 'facebook'
 export type PollOption = { id: string; label: string; votes: number }
 export type Poll = {
   id: string
@@ -41,6 +42,8 @@ export interface CommunityBackend {
   signIn(email: string, password: string): Promise<void>
   /** Returns true when the user must confirm their email before signing in. */
   signUp(name: string, email: string, password: string): Promise<boolean>
+  /** Leaves the page for the provider's sign-in and comes back signed in (Supabase only). */
+  signInWithProvider(provider: OAuthProvider): Promise<void>
   signOut(): Promise<void>
   listPolls(): Promise<Poll[]>
   createPoll(user: User, question: string, options: string[]): Promise<string>
@@ -90,12 +93,12 @@ class SupabaseBackend implements CommunityBackend {
 
   constructor(url: string, key: string) {
     // loaded on demand so the main page stays small
-    this.client = import('@supabase/supabase-js').then(({ createClient }) => createClient(url, key))
+    this.client = import('@supabase/supabase-js').then(({ createClient }) => createClient(url, key, { auth: { flowType: 'pkce' } }))
   }
 
   private toUser(u: { id: string; email?: string; user_metadata?: Record<string, unknown> } | null | undefined): User | null {
     if (!u) return null
-    const name = String(u.user_metadata?.display_name ?? '').trim() || (u.email ?? 'สมาชิก').split('@')[0]
+    const name = String(u.user_metadata?.display_name ?? u.user_metadata?.full_name ?? u.user_metadata?.name ?? '').trim() || (u.email ?? 'สมาชิก').split('@')[0]
     return { id: u.id, name, email: u.email }
   }
 
@@ -126,6 +129,12 @@ class SupabaseBackend implements CommunityBackend {
     })
     if (error) throw new Error(thaiAuthError(error.message))
     return !data.session
+  }
+
+  async signInWithProvider(provider: OAuthProvider) {
+    // PKCE returns ?code=… rather than tokens in the #hash, which the all-news routes use
+    const { error } = await (await this.client).auth.signInWithOAuth({ provider, options: { redirectTo: window.location.origin + window.location.pathname } })
+    if (error) throw new Error('เชื่อมต่อบัญชีไม่สำเร็จ ลองใหม่อีกครั้ง')
   }
 
   async signOut() {
@@ -310,6 +319,7 @@ class DemoBackend implements CommunityBackend {
     return false
   }
 
+  async signInWithProvider(): Promise<void> { throw new Error('โหมดทดลองเข้าสู่ระบบด้วย Google/Facebook ไม่ได้') }
   async signOut() { storage.remove(DEMO_SESSION); this.emit() }
 
   async listPolls() {

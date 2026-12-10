@@ -13,6 +13,8 @@ type AuthState = {
   closeLogin: () => void
   toggleLogin: (view?: LoginView) => void
   setLoginView: (view: LoginView) => void
+  /** A Google/Facebook sign-in came back with an error (Supabase adds ?error=… to the URL). */
+  oauthFailed: boolean
 }
 
 const AuthContext = createContext<AuthState | null>(null)
@@ -22,6 +24,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false)
   const [loginOpen, setLoginOpen] = useState(false)
   const [loginView, setLoginView] = useState<LoginView>('signin')
+  const [oauthFailed] = useState(() => new URLSearchParams(window.location.search).has('error_description'))
 
   useEffect(() => {
     let alive = true
@@ -29,6 +32,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const off = community.onAuthChange((u) => { setUser(u); setReady(true) })
     return () => { alive = false; off() }
   }, [])
+
+  useEffect(() => {
+    if (!oauthFailed) return
+    window.history.replaceState(null, '', window.location.pathname + window.location.hash)
+    setLoginOpen(true)
+  }, [oauthFailed])
 
   const openLogin = useCallback((view: LoginView = 'signin') => { setLoginView(view); setLoginOpen(true) }, [])
   const closeLogin = useCallback(() => setLoginOpen(false), [])
@@ -38,8 +47,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [loginView])
 
   const value = useMemo(
-    () => ({ user, ready, mode: community.mode, loginOpen, loginView, openLogin, closeLogin, toggleLogin, setLoginView }),
-    [user, ready, loginOpen, loginView, openLogin, closeLogin, toggleLogin],
+    () => ({ user, ready, mode: community.mode, loginOpen, loginView, openLogin, closeLogin, toggleLogin, setLoginView, oauthFailed }),
+    [user, ready, loginOpen, loginView, openLogin, closeLogin, toggleLogin, oauthFailed],
   )
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

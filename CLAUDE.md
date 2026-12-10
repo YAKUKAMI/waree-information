@@ -22,6 +22,7 @@ Thai water-news hub: React 19 + Vite + TypeScript, deployed as a static site to 
 - Hub shows headline, short summary, source and a link to the original article.
 
 ## Not done yet
-- Supabase project `waree` (ref `fnqecxwbkqcxuicnxlcn`) is live with `schema.sql` applied and email confirmation off; `.env.local` points to it. Still to do: GitHub repo variables `SUPABASE_URL` / `SUPABASE_ANON_KEY`, and Auth Site URL set to the Pages address.
+- Supabase project `waree` (ref `fnqecxwbkqcxuicnxlcn`) is live with `schema.sql` applied and email confirmation off; `.env.local` points to it. Repo variables `SUPABASE_URL` / `SUPABASE_ANON_KEY` are set; Auth Site URL is the Pages address (redirect URLs: Pages + `http://localhost:5199/`).
+- Google sign-in works (OAuth client "WAREE information (Supabase)" in the owner's Google Cloud project `faipa`, so Google's consent screen shows faipa's branding). Facebook sign-in is coded but hidden (`ready: false` in `MemberPanel.tsx`) until the Facebook provider is set up in Supabase.
 - Risk points come from news reports; official monitoring data (e.g. Pollution Control Department) is not wired in yet.
 - No automated tests in the repo yet; flows were checked with Playwright outside it.
