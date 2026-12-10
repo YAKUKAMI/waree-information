@@ -865,13 +865,19 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .poll-timer { color: #858585; font-size: 9px; font-weight: 700; letter-spacing: .4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .poll-options { display: grid; gap: 6px; margin: 10px 0 8px; }
 .poll-option {
+  position: relative; display: flex; align-items: center; gap: 9px; overflow: hidden;
   width: 100%; min-height: 34px; padding: 8px 10px; border: 1px solid #d9d9d9; background: #fff;
   color: var(--ink); font-size: 12px; text-align: left; cursor: pointer;
 }
 .poll-option:hover { border-color: var(--ink); }
-.poll-result { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 34px; padding: 8px 10px; overflow: hidden; background: #fff; font-size: 12px; }
+.poll-option.is-voted { border-color: #e6e6e6; cursor: default; }
+.poll-radio { position: relative; flex: 0 0 auto; width: 16px; height: 16px; border: 2px solid #9a9a9a; border-radius: 50%; background: #fff; }
+.poll-option:hover .poll-radio { border-color: var(--ink); }
+.poll-option.is-mine .poll-radio { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 3px #fff; }
+.poll-option.is-voted:not(.is-mine) .poll-radio { border-color: #c9c9c9; }
+.poll-label { flex: 1; min-width: 0; }
 .poll-bar { position: absolute; inset: 0 auto 0 0; background: #e3e3e1; transition: width .5s ease; }
-.poll-result.is-mine .poll-bar { background: rgb(8 125 138 / 20%); }
+.poll-option.is-mine .poll-bar { background: rgb(8 125 138 / 20%); }
 .poll-label, .poll-pct { position: relative; }
 .poll-pct { font-weight: 700; font-variant-numeric: tabular-nums; }
 .side-note .poll-meta { margin: 6px 0 0; color: #8a8a8a; font-size: 10px; }
@@ -943,7 +949,8 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .leaflet-touch .leaflet-bar a { width: 40px; height: 40px; line-height: 40px; }
 
   .poll-timer { font-size: 12px; }
-  .poll-option, .poll-result { min-height: 48px; font-size: 15px; }
+  .poll-option { min-height: 48px; font-size: 15px; }
+  .poll-radio { width: 20px; height: 20px; }
   .side-note .poll-meta { font-size: 13px; }
   .member-form label span, .poll-form label span { font-size: 13px; }
   .member-form input, .poll-form textarea, .poll-form-option input { min-height: 46px; font-size: 16px; }

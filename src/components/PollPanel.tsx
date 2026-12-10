@@ -3,6 +3,7 @@ import { ArrowRight, Plus, X } from 'lucide-react'
 import { community, MAX_OPTIONS, MIN_OPTIONS, slotStorage, validatePoll, visitorId, type Poll } from '../lib/community'
 import { useAuth } from '../lib/auth'
 import { currentSlot, msUntilNextSlot, pickPoll, rememberPick, rememberedPick } from '../lib/pollRotation'
+import PollOptions from './PollOptions'
 
 const formatCountdown = (ms: number) => {
   const total = Math.max(0, Math.ceil(ms / 1000))
@@ -68,8 +69,6 @@ export default function PollPanel() {
     }
   }
 
-  const showResults = Boolean(poll?.myVote)
-
   return (
     <section className="side-note poll-panel" id="poll" aria-labelledby="poll-heading">
       <div className="poll-head">
@@ -90,22 +89,7 @@ export default function PollPanel() {
           {poll && (
             <>
               <h3 id="poll-heading">{poll.question}</h3>
-              <div className="poll-options" role={showResults ? undefined : 'group'} aria-label="ตัวเลือก">
-                {poll.options.map((option) => {
-                  const pct = poll.totalVotes ? Math.round((option.votes / poll.totalVotes) * 100) : 0
-                  return showResults ? (
-                    <div className={`poll-result ${poll.myVote === option.id ? 'is-mine' : ''}`} key={option.id}>
-                      <span className="poll-bar" style={{ width: `${pct}%` }} aria-hidden="true" />
-                      <span className="poll-label">{option.label}{poll.myVote === option.id ? ' ✓' : ''}</span>
-                      <span className="poll-pct">{pct}%</span>
-                    </div>
-                  ) : (
-                    <button type="button" className="poll-option" key={option.id} disabled={busy} onClick={() => void vote(option.id)}>
-                      {option.label}
-                    </button>
-                  )
-                })}
-              </div>
+              <PollOptions choices={poll.options} myVote={poll.myVote} busy={busy} onVote={(optionId) => void vote(optionId)} />
               {error && <p className="member-message is-error" role="alert">{error}</p>}
               <p className="poll-meta">
                 {poll.totalVotes} เสียง · ตั้งโดย {poll.createdByName}{poll.example ? ' (ตัวอย่าง)' : ''}

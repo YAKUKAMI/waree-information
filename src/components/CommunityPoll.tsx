@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Shuffle } from 'lucide-react'
 import { useAuth } from '../lib/auth'
 import { community, type CommunityTally } from '../lib/community'
+import PollOptions from './PollOptions'
 
 // Question and option ids are stored with each vote (supabase/schema.sql, community_votes):
 // keep them stable, and add a new question with a new id instead of rewording an old one.
@@ -80,20 +81,12 @@ export default function CommunityPoll() {
       <div>
         <span className="section-overline">WATER / COMMUNITY{mode === 'demo' ? ' · โหมดทดลอง' : ''}</span>
         <h2>{question}</h2>
-        <div className="poll-options" role={myVote ? undefined : 'group'} aria-label="ตัวเลือก">
-          {Object.entries(options).map(([optionId, label]) => {
-            const pct = total ? Math.round(((counts[optionId] ?? 0) / total) * 100) : 0
-            return myVote ? (
-              <div className={`poll-result ${myVote === optionId ? 'is-mine' : ''}`} key={optionId}>
-                <span className="poll-bar" style={{ width: `${pct}%` }} aria-hidden="true" />
-                <span className="poll-label">{label}{myVote === optionId ? ' ✓' : ''}</span>
-                <span className="poll-pct">{pct}%</span>
-              </div>
-            ) : (
-              <button type="button" className="poll-option" key={optionId} disabled={busy} onClick={() => void vote(optionId)}>{label}</button>
-            )
-          })}
-        </div>
+        <PollOptions
+          choices={Object.entries(options).map(([optionId, label]) => ({ id: optionId, label, votes: counts[optionId] ?? 0 }))}
+          myVote={myVote}
+          busy={busy}
+          onVote={(optionId) => void vote(optionId)}
+        />
         {error && <p className="member-message is-error" role="alert">{error}</p>}
         <p aria-live="polite">
           {total} เสียง{!user && ' · เข้าสู่ระบบเพื่อโหวต'} · {mode === 'demo'
