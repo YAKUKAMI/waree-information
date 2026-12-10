@@ -71,7 +71,7 @@ function SiteHeader() {
   }, [query, allStories])
 
   return (
-    <header className="site-header" id="home">
+    <header className="site-header">
       <div className="utility-row">
         <button
           className="icon-button menu-toggle"
@@ -599,7 +599,7 @@ function App() {
   }
   return (
     <NewsContext.Provider value={live}>
-    <div className="site-shell">
+    <div className="site-shell" id="home">
       <div className="site-container">
         <SiteHeader />
         {allNews !== undefined ? <main><AllNewsPage key={allNews ?? ''} category={allNews} /></main> : <main>
