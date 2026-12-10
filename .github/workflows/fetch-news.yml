@@ -47,7 +47,8 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          BASE_PATH: /${{ github.event.repository.name }}/
+          # served from the custom domain wareeiformation.com, so the site lives at the root
+          BASE_PATH: /
           # Settings → Secrets and variables → Actions → Variables (leave unset for demo mode)
           VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
