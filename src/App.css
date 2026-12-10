@@ -913,9 +913,9 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .risk-item:hover strong, .risk-item.is-active strong { color: #d71920; }
 .risk-item svg { color: #999; }
 .risk-dot { width: 14px; height: 14px; border: 1.5px solid #d71920; border-radius: 50%; }
-.risk-dot.level-high { background: rgb(215 25 32 / 58%); }
-.risk-dot.level-medium { background: rgb(215 25 32 / 34%); }
-.risk-dot.level-watch { background: rgb(215 25 32 / 14%); }
+.risk-dot.level-high { background: rgb(215 25 32 / 100%); }
+.risk-dot.level-medium { background: rgb(215 25 32 / 50%); }
+.risk-dot.level-watch { background: rgb(215 25 32 / 18%); }
 .risk-item-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .risk-item-copy small { color: #888; font-size: 9px; font-weight: 700; letter-spacing: .3px; }
 .risk-item-copy strong { font-size: 13px; line-height: 1.3; }

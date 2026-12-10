@@ -27,10 +27,11 @@ export type RiskPoint = {
 type RiskFile = { updatedAt?: string; points: RiskPoint[] }
 
 const RED = '#d71920'
-const LEVELS: Record<RiskLevel, { label: string; fillOpacity: number; weight: number }> = {
-  high: { label: 'เสี่ยงสูง', fillOpacity: 0.38, weight: 2 },
-  medium: { label: 'เสี่ยงปานกลาง', fillOpacity: 0.24, weight: 1.5 },
-  watch: { label: 'เฝ้าระวัง', fillOpacity: 0.12, weight: 1 },
+// same red for every level; opacity steps are wide apart so levels read differently at a glance
+const LEVELS: Record<RiskLevel, { label: string; fillOpacity: number; weight: number; dotOpacity: number }> = {
+  high: { label: 'เสี่ยงสูง', fillOpacity: 0.45, weight: 2.5, dotOpacity: 1 },
+  medium: { label: 'เสี่ยงปานกลาง', fillOpacity: 0.2, weight: 1.5, dotOpacity: 0.5 },
+  watch: { label: 'เฝ้าระวัง', fillOpacity: 0.06, weight: 1, dotOpacity: 0.18 },
 }
 const LEVEL_ORDER: RiskLevel[] = ['high', 'medium', 'watch']
 
@@ -148,7 +149,7 @@ export default function RiskMap() {
         .addTo(map)
       layersRef.current.set(point.id, circle)
       // fixed-size centre dot: keeps small areas visible and tappable when zoomed out
-      const dot = L.circleMarker([point.lat, point.lng], { radius: 6, color: '#fff', weight: 2, fillColor: RED, fillOpacity: 1 })
+      const dot = L.circleMarker([point.lat, point.lng], { radius: 6, color: '#fff', weight: 2, fillColor: RED, fillOpacity: style.dotOpacity })
         .on('click', () => { setSelected(point.id); circle.openPopup() })
         .addTo(map)
       dotsRef.current.push(dot)
@@ -176,7 +177,7 @@ export default function RiskMap() {
         <div ref={mapEl} className="risk-map-canvas" role="region" aria-label="แผนที่จุดเสี่ยงคุณภาพน้ำ" />
         <div className="risk-legend" aria-label="คำอธิบายสัญลักษณ์">
           {LEVEL_ORDER.map((level) => (
-            <span key={level}><i style={{ background: `rgb(215 25 32 / ${Math.round(LEVELS[level].fillOpacity * 100 + 20)}%)` }} />{LEVELS[level].label}</span>
+            <span key={level}><i style={{ background: `rgb(215 25 32 / ${LEVELS[level].dotOpacity * 100}%)` }} />{LEVELS[level].label}</span>
           ))}
         </div>
       </div>
