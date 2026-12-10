@@ -245,11 +245,24 @@ function PromoCarousel({ initialIndex = 0 }: { initialIndex?: number }) {
   )
 }
 
+/**
+ * Some outlets send `Cross-Origin-Resource-Policy: same-origin`, which Safari enforces on hot-linked images.
+ * On the first error, retry the same picture through the wsrv.nl image proxy; after that, give up.
+ */
+function useHotlinkedImage(src: string) {
+  const [attempt, setAttempt] = useState(0)
+  return {
+    src: attempt === 0 ? src : `https://wsrv.nl/?url=${encodeURIComponent(src)}`,
+    failed: attempt > 1,
+    onError: () => setAttempt((n) => n + 1),
+  }
+}
+
 /** The banner story's own picture, hot-linked from the outlet; if it fails, the gradient stays on its own. */
 function PromoPhoto({ src }: { src: string }) {
-  const [failed, setFailed] = useState(false)
-  if (failed) return null
-  return <img className="promo-photo" src={src} alt="" loading="lazy" referrerPolicy="no-referrer" decoding="async" onError={() => setFailed(true)} />
+  const image = useHotlinkedImage(src)
+  if (image.failed) return null
+  return <img className="promo-photo" src={image.src} alt="" loading="lazy" referrerPolicy="no-referrer" decoding="async" onError={image.onError} />
 }
 
 function storySource(story: Story) {
@@ -299,13 +312,13 @@ function StoryVisual({
   return <RemoteImage className={className} src={story.image} loading={loading} fetchPriority={fetchPriority} />
 }
 
-/** News-site images are hot-linked; if one fails to load, show the placeholder instead. */
+/** News-site images are hot-linked; if one fails even through the proxy, show the placeholder instead. */
 function RemoteImage({ src, className, loading, fetchPriority }: { src: string; className: string; loading: 'eager' | 'lazy'; fetchPriority?: 'high' | 'low' | 'auto' }) {
-  const [failed, setFailed] = useState(false)
-  if (failed) {
+  const image = useHotlinkedImage(src)
+  if (image.failed) {
     return <div className={`story-image-placeholder ${className}`} aria-hidden="true"><span>ไม่มีรูป</span></div>
   }
-  return <img className={className} src={src} alt="" loading={loading} fetchPriority={fetchPriority} referrerPolicy="no-referrer" decoding="async" onError={() => setFailed(true)} />
+  return <img className={className} src={image.src} alt="" loading={loading} fetchPriority={fetchPriority} referrerPolicy="no-referrer" decoding="async" onError={image.onError} />
 }
 
 function StoryCard({ story, size = 'normal', rank }: { story: Story; size?: 'normal' | 'large' | 'compact'; rank?: number }) {
