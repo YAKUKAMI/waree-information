@@ -98,7 +98,7 @@ export default function CommunityPoll() {
         <p aria-live="polite">
           {total} เสียง{!user && ' · เข้าสู่ระบบเพื่อโหวต'} · {mode === 'demo'
             ? 'โหมดทดลอง: ผลโหวตเก็บในเบราว์เซอร์นี้เท่านั้น'
-            : 'ผลโหวตจะถูกรวบรวมและส่งต่อไปยังหน่วยงานที่เกี่ยวข้อง'}
+            : 'ผลโหวตจะถูกรวบรวมและอาจส่งต่อไปยังหน่วยงานที่เกี่ยวข้อง'}
         </p>
       </div>
       <button type="button" onClick={() => { setIndex(pickOther(index)); setError(null) }}>
