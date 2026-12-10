@@ -504,7 +504,7 @@ function FeatureBand() {
   const { podcast } = useNews().sections
   if (podcast) {
     return (
-      <section className="feature-band feature-podcast" id="events">
+      <section className="feature-band feature-podcast" id="feature">
         <div className="feature-band-copy">
           <span className="section-overline">WATER / PODCAST · {podcast.show}</span>
           <h2>{podcast.title}</h2>
@@ -520,7 +520,7 @@ function FeatureBand() {
     )
   }
   return (
-    <section className="feature-band" id="events">
+    <section className="feature-band" id="feature">
       <div className="feature-band-copy">
         <span className="section-overline">WATER / SPECIAL REPORT</span>
         <h2>รอเพิ่มเรื่องราว<br />เกี่ยวกับน้ำ</h2>
