@@ -894,7 +894,8 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 /* ===== Risk map ===== */
 .risk-section { scroll-margin-top: 90px; }
 .risk-map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 24px; align-items: stretch; }
-.risk-map-frame { position: relative; min-height: 420px; background: #eef0f0; }
+/* isolation keeps Leaflet's and the legend's z-indexes inside the map, below header popovers */
+.risk-map-frame { position: relative; isolation: isolate; min-height: 420px; background: #eef0f0; }
 .risk-map-canvas { position: absolute; inset: 0; z-index: 0; }
 .risk-legend {
   position: absolute; left: 10px; bottom: 10px; z-index: 500; display: flex; flex-wrap: wrap; gap: 6px 12px;
