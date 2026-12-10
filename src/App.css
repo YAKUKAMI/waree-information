@@ -289,15 +289,16 @@
 .story-copy > p { margin: 0 0 8px; color: #6f6f6f; font-size: 11px; line-height: 1.5; }
 .story-copy .story-stats { padding-top: 8px; border-top: 1px solid #eee; }
 .image-mark { position: absolute; right: 8px; bottom: 8px; color: #fff; font-size: 8px; font-weight: 800; letter-spacing: 1px; text-shadow: 0 1px 5px rgb(0 0 0 / 35%); }
-.story-compact { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 12px; align-items: start; }
+.story-compact .story-link { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 12px; align-items: start; }
 .story-compact .story-image-wrap { aspect-ratio: 1.45 / 1; }
 .story-compact .story-copy { padding-top: 1px; }
 .story-compact .story-copy h3 { font-size: 12px; line-height: 1.35; margin-top: 4px; }
 .story-compact .story-meta { font-size: 8px; }
 .story-compact .story-stats { display: none; }
+.story-compact .story-copy > p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 /* Stories without a picture are shown as text-only article cards */
 .story-card.is-text .story-copy { padding-top: 10px; border-top: 2px solid var(--ink); }
-.story-compact.is-text { grid-template-columns: minmax(0, 1fr); }
+.story-compact.is-text .story-link { grid-template-columns: minmax(0, 1fr); }
 .compact-story-row.is-text { grid-template-columns: minmax(0, 1fr) 15px; }
 .latest-item.is-text { grid-template-columns: 20px minmax(0, 1fr); }
 .featured-section .story-card.is-text .story-copy { border-top-color: #fff; }
@@ -456,7 +457,7 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .primary-nav a { padding-inline: 6px; font-size: 9px; }
   .top-news-layout, .content-columns { grid-template-columns: minmax(0, 1fr) 260px; gap: 18px; }
   .latest-item { grid-template-columns: 17px 62px minmax(0, 1fr); gap: 6px; }
-  .story-compact { grid-template-columns: 86px minmax(0, 1fr); gap: 9px; }
+  .story-compact .story-link { grid-template-columns: 86px minmax(0, 1fr); gap: 9px; }
   .site-footer { margin-inline: -24px; }
 }
 
