@@ -707,8 +707,9 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .site-footer { padding: 32px 18px 28px; }
   .footer-main > p { font-size: 14px; }
   .footer-links { gap: 4px 20px; }
-  .footer-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-size: 14px; }
   .footer-bottom { font-size: 12px; }
+  .footer-bottom a { min-height: 44px; }
   .back-to-top { width: 48px; height: 48px; right: 16px; bottom: 16px; }
 
   /* Member popover */
