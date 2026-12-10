@@ -40,7 +40,7 @@ const pickOther = (current: number) => {
 }
 
 export default function CommunityPoll() {
-  const { user, mode, openLogin } = useAuth()
+  const { user, mode } = useAuth()
   const [index, setIndex] = useState(() => Math.floor(Math.random() * QUESTIONS.length))
   const [tally, setTally] = useState<CommunityTally>({})
   const [mine, setMine] = useState<Record<string, string>>({})
@@ -59,7 +59,6 @@ export default function CommunityPoll() {
   }, [reload, user])
 
   const vote = async (optionId: string) => {
-    if (!user) { openLogin('signin'); return }
     setBusy(true)
     setError(null)
     try {
@@ -89,7 +88,7 @@ export default function CommunityPoll() {
         />
         {error && <p className="member-message is-error" role="alert">{error}</p>}
         <p aria-live="polite">
-          {total} เสียง{!user && ' · เข้าสู่ระบบเพื่อโหวต'} · {mode === 'demo'
+          {total} เสียง · {mode === 'demo'
             ? 'โหมดทดลอง: ผลโหวตเก็บในเบราว์เซอร์นี้เท่านั้น'
             : 'ผลโหวตจะถูกรวบรวมและอาจส่งต่อไปยังหน่วยงานที่เกี่ยวข้อง'}
         </p>

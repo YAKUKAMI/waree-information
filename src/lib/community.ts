@@ -96,8 +96,9 @@ class SupabaseBackend implements CommunityBackend {
     this.client = import('@supabase/supabase-js').then(({ createClient }) => createClient(url, key, { auth: { flowType: 'pkce' } }))
   }
 
-  private toUser(u: { id: string; email?: string; user_metadata?: Record<string, unknown> } | null | undefined): User | null {
-    if (!u) return null
+  private toUser(u: { id: string; email?: string; is_anonymous?: boolean; user_metadata?: Record<string, unknown> } | null | undefined): User | null {
+    // anonymous sessions only exist so guests can vote; the site treats them as signed out
+    if (!u || u.is_anonymous) return null
     const name = String(u.user_metadata?.display_name ?? u.user_metadata?.full_name ?? u.user_metadata?.name ?? '').trim() || (u.email ?? 'สมาชิก').split('@')[0]
     return { id: u.id, name, email: u.email }
   }
@@ -184,8 +185,19 @@ class SupabaseBackend implements CommunityBackend {
     return String(data)
   }
 
+  /** Guests vote under a Supabase anonymous session, so each browser still gets one vote per poll. */
+  private async voter() {
+    const c = await this.client
+    const { data } = await c.auth.getSession()
+    if (!data.session) {
+      const { error } = await c.auth.signInAnonymously()
+      if (error) throw new Error('โหวตไม่สำเร็จ ลองใหม่อีกครั้ง')
+    }
+    return c
+  }
+
   async vote(pollId: string, optionId: string) {
-    const { error } = await (await this.client).from('poll_votes').insert({ poll_id: pollId, option_id: optionId })
+    const { error } = await (await this.voter()).from('poll_votes').insert({ poll_id: pollId, option_id: optionId })
     if (error) throw new Error(thaiAuthError(error.message))
   }
 
@@ -226,7 +238,7 @@ class SupabaseBackend implements CommunityBackend {
   }
 
   async communityVote(questionId: string, optionId: string) {
-    const { error } = await (await this.client).from('community_votes').insert({ question_id: questionId, option_id: optionId })
+    const { error } = await (await this.voter()).from('community_votes').insert({ question_id: questionId, option_id: optionId })
     if (error) throw new Error(thaiAuthError(error.message))
   }
 }
@@ -292,6 +304,8 @@ class DemoBackend implements CommunityBackend {
     return u ? { id: u.id, name: u.name, email: u.email } : null
   }
   private emit() { const u = this.sessionUser(); for (const l of this.listeners) l(u) }
+  /** Signed-in demo user, or this browser's visitor id for guests. */
+  private voterId() { return this.sessionUser()?.id ?? visitorId() }
 
   async currentUser() { return this.sessionUser() }
   onAuthChange(callback: (user: User | null) => void) {
@@ -324,11 +338,11 @@ class DemoBackend implements CommunityBackend {
 
   async listPolls() {
     const store = this.load()
-    const me = this.sessionUser()
+    const me = this.voterId()
     return store.polls.map((p): Poll => {
       const votes = store.votes[p.id] ?? {}
       const options = p.options.map((o) => ({ ...o, votes: Object.values(votes).filter((v) => v === o.id).length }))
-      return { ...p, options, totalVotes: Object.keys(votes).length, myVote: me ? votes[me.id] : undefined }
+      return { ...p, options, totalVotes: Object.keys(votes).length, myVote: votes[me] }
     })
   }
 
@@ -351,14 +365,13 @@ class DemoBackend implements CommunityBackend {
   }
 
   async vote(pollId: string, optionId: string) {
-    const me = this.sessionUser()
-    if (!me) throw new Error('กรุณาเข้าสู่ระบบก่อนโหวต')
+    const me = this.voterId()
     const store = this.load()
     const poll = store.polls.find((p) => p.id === pollId)
     if (!poll?.options.some((o) => o.id === optionId)) throw new Error('ไม่พบตัวเลือกนี้')
     store.votes[pollId] ??= {}
-    if (store.votes[pollId][me.id]) throw new Error('คุณโหวตโพลนี้ไปแล้ว')
-    store.votes[pollId][me.id] = optionId
+    if (store.votes[pollId][me]) throw new Error('คุณโหวตโพลนี้ไปแล้ว')
+    store.votes[pollId][me] = optionId
     this.save(store)
   }
 
@@ -387,17 +400,15 @@ class DemoBackend implements CommunityBackend {
   }
 
   async myCommunityVotes() {
-    const me = this.sessionUser()
-    return me ? this.communityStore()[me.id] ?? {} : {}
+    return this.communityStore()[this.voterId()] ?? {}
   }
 
   async communityVote(questionId: string, optionId: string) {
-    const me = this.sessionUser()
-    if (!me) throw new Error('กรุณาเข้าสู่ระบบก่อนโหวต')
+    const me = this.voterId()
     const store = this.communityStore()
-    store[me.id] ??= {}
-    if (store[me.id][questionId]) throw new Error('คุณโหวตคำถามนี้ไปแล้ว')
-    store[me.id][questionId] = optionId
+    store[me] ??= {}
+    if (store[me][questionId]) throw new Error('คุณโหวตคำถามนี้ไปแล้ว')
+    store[me][questionId] = optionId
     storage.set(DEMO_COMMUNITY_KEY, JSON.stringify(store))
   }
 }

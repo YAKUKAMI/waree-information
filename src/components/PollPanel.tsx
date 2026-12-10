@@ -55,7 +55,6 @@ export default function PollPanel() {
 
   const vote = async (optionId: string) => {
     if (!poll) return
-    if (!user) return openLogin('signin')
     setBusy(true)
     setError(null)
     try {
@@ -93,7 +92,6 @@ export default function PollPanel() {
               {error && <p className="member-message is-error" role="alert">{error}</p>}
               <p className="poll-meta">
                 {poll.totalVotes} เสียง · ตั้งโดย {poll.createdByName}{poll.example ? ' (ตัวอย่าง)' : ''}
-                {!user && ' · เข้าสู่ระบบเพื่อโหวต'}
               </p>
             </>
           )}

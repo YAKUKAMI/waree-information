@@ -89,7 +89,8 @@ declare
   cleaned text[];
   i int;
 begin
-  if uid is null then
+  -- guests vote under anonymous sessions (Auth → Allow anonymous sign-ins); only members create polls
+  if uid is null or coalesce((auth.jwt() ->> 'is_anonymous')::boolean, false) then
     raise exception 'ต้องเข้าสู่ระบบก่อนตั้งโพล' using errcode = '42501';
   end if;
   perform pg_catalog.pg_advisory_xact_lock(70419, pg_catalog.hashtext(uid::text));
@@ -155,7 +156,7 @@ create or replace view public.site_totals with (security_invoker = true) as
   select
     (select count(distinct visitor_id) from public.site_visits) as unique_visitors,
     (select count(*) from public.site_visits where day = (now() at time zone 'Asia/Bangkok')::date) as visitors_today,
-    (select count(*) from auth.users) as members;
+    (select count(*) from auth.users where not is_anonymous) as members;
 
 revoke all on public.daily_visits, public.site_totals from public, anon, authenticated;
 
