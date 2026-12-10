@@ -144,7 +144,11 @@ export default function RiskMap() {
         fillOpacity: style.fillOpacity,
         dashArray: point.example ? '6 5' : undefined,
       })
-        .bindPopup(() => popupContent(point, relatedStories(point, sections.all)), { maxWidth: 280, minWidth: 220 })
+        .bindPopup(() => popupContent(point, relatedStories(point, sections.all)), {
+          maxWidth: 280, minWidth: 220,
+          // keep the popup (and its source link) inside the map and above the legend
+          maxHeight: 200, autoPanPaddingTopLeft: [10, 10], autoPanPaddingBottomRight: [10, 56],
+        })
         .on('click', () => setSelected(point.id))
         .addTo(map)
       layersRef.current.set(point.id, circle)

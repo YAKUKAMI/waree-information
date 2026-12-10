@@ -19,6 +19,7 @@ export default function PollPanel() {
   const [creating, setCreating] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [published, setPublished] = useState<string | null>(null)
 
   const person = user?.id ?? visitorId()
 
@@ -78,7 +79,13 @@ export default function PollPanel() {
       {creating ? (
         <CreatePollForm
           onCancel={() => setCreating(false)}
-          onCreated={async () => { setCreating(false); await reload() }}
+          onCreated={async (pollId) => {
+            // show the creator their own poll for the rest of this slot
+            rememberPick(slotStorage, person, slot, pollId)
+            setCreating(false)
+            setPublished(pollId)
+            await reload()
+          }}
         />
       ) : (
         <>
@@ -87,6 +94,7 @@ export default function PollPanel() {
           {polls && !poll && <><h3 id="poll-heading">ยังไม่มีโพล</h3><p>สมาชิกตั้งโพลแรกเกี่ยวกับเรื่องน้ำได้เลย</p></>}
           {poll && (
             <>
+              {published === poll.id && <p className="member-message is-info" role="status">เผยแพร่แล้ว โพลนี้จะสุ่มขึ้นให้ผู้อ่านคนอื่นด้วย</p>}
               <h3 id="poll-heading">{poll.question}</h3>
               <PollOptions choices={poll.options} myVote={poll.myVote} busy={busy} onVote={(optionId) => void vote(optionId)} />
               {error && <p className="member-message is-error" role="alert">{error}</p>}
@@ -106,7 +114,7 @@ export default function PollPanel() {
   )
 }
 
-function CreatePollForm({ onCancel, onCreated }: { onCancel: () => void; onCreated: () => Promise<void> }) {
+function CreatePollForm({ onCancel, onCreated }: { onCancel: () => void; onCreated: (pollId: string) => Promise<void> }) {
   const { user } = useAuth()
   const [question, setQuestion] = useState('')
   const [options, setOptions] = useState(['', ''])
@@ -121,8 +129,7 @@ function CreatePollForm({ onCancel, onCreated }: { onCancel: () => void; onCreat
     setBusy(true)
     setError(null)
     try {
-      await community.createPoll(user, question, options)
-      await onCreated()
+      await onCreated(await community.createPoll(user, question, options))
     } catch (e) {
       setError(e instanceof Error ? e.message : 'ตั้งโพลไม่สำเร็จ')
     } finally {

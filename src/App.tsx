@@ -44,7 +44,7 @@ function SiteHeader() {
   const [query, setQuery] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
-  const { user, loginOpen: memberOpen, toggleLogin } = useAuth()
+  const { user, loginOpen: memberOpen, toggleLogin, closeLogin } = useAuth()
   const { sections } = useNews()
   const allStories = sections.all
   useEffect(() => {
@@ -55,6 +55,16 @@ function SiteHeader() {
     window.addEventListener('keydown', onKey)
     return () => { document.body.style.overflow = previous; window.removeEventListener('keydown', onKey) }
   }, [menuOpen])
+  useEffect(() => {
+    if (!memberOpen) return
+    // the header toggles handle their own clicks; closing here too would reopen the popover
+    const close = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !(e.target as Element).closest('.member-popover, .login-link, .account-button, .signup-link')) closeLogin()
+    }
+    document.addEventListener('mousedown', close)
+    document.addEventListener('keydown', close)
+    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', close) }
+  }, [memberOpen, closeLogin])
   const results = useMemo(() => {
     if (query.trim().length < 2) return []
     const seen = new Set<string>()
@@ -69,6 +79,7 @@ function SiteHeader() {
       return true
     }).slice(0, 5)
   }, [query, allStories])
+  const noMatch = query.trim().length >= 2 && results.length === 0
 
   return (
     <header className="site-header">
@@ -112,7 +123,7 @@ function SiteHeader() {
               <Search size={17} aria-hidden="true" />
             </label>
             <AnimatePresence>
-              {results.length > 0 && (
+              {(results.length > 0 || noMatch) && (
                 <motion.div
                   className="search-results"
                   initial={{ opacity: 0, y: -8 }}
@@ -122,7 +133,7 @@ function SiteHeader() {
                   role="listbox"
                   aria-label="ผลการค้นหาในข้อมูลตัวอย่าง"
                 >
-                  <span className="search-results-label">LOCAL RESULTS</span>
+                  <span className="search-results-label">{noMatch ? `ไม่พบข่าวที่ตรงกับ “${query.trim()}”` : 'LOCAL RESULTS'}</span>
                   {results.map((story) => (
                     <a {...storyLinkProps(story)} key={story.id} onClick={() => setQuery('')}>
                       <span>{story.title}<small className="search-source">{storySource(story)}</small></span>
@@ -170,6 +181,7 @@ function SiteHeader() {
               <input autoFocus type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ค้นหาข่าว" />
               <Search size={17} aria-hidden="true" />
             </label>
+            {noMatch && <p className="search-results-label">ไม่พบข่าวที่ตรงกับ “{query.trim()}”</p>}
             {results.length > 0 && <div className="mobile-search-results">{results.map((story) => <a {...storyLinkProps(story)} key={`mobile-${story.id}`} onClick={() => setMobileSearchOpen(false)}>{story.title}<ArrowUpRight size={13} /></a>)}</div>}
           </motion.div>
         )}
@@ -654,7 +666,7 @@ function App() {
         </main>}
         <footer className="site-footer" id="footer">
           <div className="footer-main"><Brand /><p>ศูนย์รวมข่าวสารและข้อมูลสถานการณ์น้ำ</p><div className="footer-links"><a href="#risk-map">Map</a><a href="#news">News</a><a href="#video">Video</a><a href="#poll">Poll</a></div></div>
-          <div className="footer-bottom"><span>© 2026 · WAREE information</span><span>WATER NEWS &amp; INFORMATION</span><a href="#home">BACK TO TOP <ArrowRight size={13} /></a></div>
+          <div className="footer-bottom"><span>© 2026 · WAREE information</span><span>WATER NEWS &amp; INFORMATION</span><a href={`${import.meta.env.BASE_URL}privacy.html`}>นโยบายความเป็นส่วนตัว</a><a href="#home">BACK TO TOP <ArrowRight size={13} /></a></div>
         </footer>
       </div>
       <a className="back-to-top" href="#home" aria-label="กลับขึ้นด้านบน"><ArrowRight size={16} /></a>
