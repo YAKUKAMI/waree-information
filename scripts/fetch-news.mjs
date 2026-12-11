@@ -256,6 +256,46 @@ if (config.fetchArticleImages !== false) {
   if (missing.length) report.push(`  article pages checked for images: ${missing.length}, found ${found}`)
 }
 
+// ---------- 4b. Google News stories: find the same article through Bing News, then its picture ----------
+// Google News links do not reveal the publisher's article, so search Bing News RSS for the exact headline.
+// Only a near-identical headline counts (same article), so a different story's photo is never used.
+
+const headline = (t) => t.replace(/\s+-\s+[^-]+$/, '')
+function titleSimilarity(a, b) {
+  const pairs = (t) => {
+    const s = headline(t).replace(/[^\p{L}\p{N}]/gu, ''), set = new Set()
+    for (let i = 0; i < s.length - 1; i++) set.add(s.slice(i, i + 2))
+    return set
+  }
+  const A = pairs(a), B = pairs(b)
+  let shared = 0
+  for (const x of A) if (B.has(x)) shared++
+  return shared / Math.max(1, Math.min(A.size, B.size))
+}
+
+if (config.fetchArticleImages !== false) {
+  const missing = items.filter((s) => !s.image && !s.imageChecked && s.url.includes('news.google.com/')).slice(0, config.maxArticlePagesPerRun ?? 40)
+  let found = 0
+  await mapLimit(missing, 2, async (story) => {
+    try {
+      const search = `https://www.bing.com/news/search?q=${encodeURIComponent(headline(story.title).slice(0, 100))}&format=rss`
+      const { body } = await fetchText(search, 'application/rss+xml,application/xml')
+      const results = asArray(parser.parse(body)?.rss?.channel?.item)
+      const same = results.find((r) => titleSimilarity(text(r.title), story.title) >= 0.9)
+      const article = same && new URL(text(same.link)).searchParams.get('url')
+      if (article) {
+        const page = await fetchText(article, 'text/html,application/xhtml+xml')
+        story.image = imageFromHtml(page.body, page.finalUrl)
+        if (story.image) found++
+      }
+    } catch {
+      /* search or article unavailable: keep the category illustration */
+    }
+    story.imageChecked = true
+  })
+  if (missing.length) report.push(`  Google News stories matched through Bing News for images: ${missing.length}, found ${found}`)
+}
+
 for (const story of items) {
   story.id = createHash('sha1').update(normalizeUrl(story.url)).digest('hex').slice(0, 12)
 }
