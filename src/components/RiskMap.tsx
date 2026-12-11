@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowUpRight, Maximize2, MapPin, Rotate3d, X } from 'lucide-react'
+import { ArrowUpRight, Maximize2, MapPin, Rotate3d, RotateCcw, X } from 'lucide-react'
 import { useNews } from '../data/liveNews'
 import type { Story } from '../data/homepage'
 import provinceMap from '../data/thai-provinces.json'
@@ -210,6 +210,23 @@ export default function RiskMap() {
 
   const showCountry = () => { setSelected(null); animateTo(full, () => setZoomView(null)) }
 
+  // spin back to the nearest upright position
+  const spinFrame = useRef(0)
+  useEffect(() => () => cancelAnimationFrame(spinFrame.current), [])
+  const resetAngle = () => {
+    cancelAnimationFrame(spinFrame.current)
+    const from = angle, to = Math.round(angle / 360) * 360
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const start = performance.now()
+    const step = (now: number) => {
+      const t = reduce ? 1 : Math.min(1, (now - start) / 600)
+      setAngle(from + (to - from) * (1 - (1 - t) ** 3))
+      if (t < 1) spinFrame.current = requestAnimationFrame(step)
+    }
+    spinFrame.current = requestAnimationFrame(step)
+  }
+  const rotated = Math.abs(angle - Math.round(angle / 360) * 360) > 0.5
+
   // drag sideways (mouse or finger) to spin the map; a drag is not a click
   const drag = useRef<{ x: number; angle: number; moved: boolean } | null>(null)
   const justDragged = useRef(false)
@@ -222,6 +239,7 @@ export default function RiskMap() {
         if (Math.abs(dx) < 6) return
         d.moved = true
         cancelAnimationFrame(frameRef.current)
+        cancelAnimationFrame(spinFrame.current)
         setZoomView(null)
         setSelected(null)
       }
@@ -296,7 +314,9 @@ export default function RiskMap() {
         </svg>
         {zoom < 0.99
           ? <button type="button" className="risk-reset" onClick={showCountry}><Maximize2 size={13} /> ดูทั้งประเทศ</button>
-          : <span className="risk-hint" aria-hidden="true"><Rotate3d size={13} /> ลากซ้าย–ขวาเพื่อหมุนแผนที่</span>}
+          : rotated
+            ? <button type="button" className="risk-reset" onClick={resetAngle}><RotateCcw size={13} /> กลับมุมเดิม</button>
+            : <span className="risk-hint" aria-hidden="true"><Rotate3d size={13} /> ลากซ้าย–ขวาเพื่อหมุนแผนที่</span>}
         {selectedPoint && <PointCard point={selectedPoint} related={relatedStories(selectedPoint, sections.all)} onClose={() => setSelected(null)} />}
         <div className="risk-legend" aria-label="คำอธิบายสัญลักษณ์">
           {LEVEL_ORDER.map((level) => (
