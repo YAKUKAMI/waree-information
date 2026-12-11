@@ -670,7 +670,7 @@ function App() {
         {allNews !== undefined ? <main><AllNewsPage category={allNews} /></main> : <main>
           <div className="hero-promo-row"><PromoCarousel /></div>
           <section className="editorial-section risk-section" id="risk-map">
-            <SectionHeading title="แผนที่จุดเสี่ยง" viewAll={null} subtitle="วงสีแดงคือรัศมีพื้นที่เสี่ยงด้านคุณภาพน้ำ กดที่วงหรือรายการเพื่อดูรายละเอียด" />
+            <SectionHeading title="แผนที่จุดเสี่ยง" viewAll={null} subtitle="หมุดสีแดงคือพื้นที่เสี่ยงด้านคุณภาพน้ำ กดที่หมุดหรือรายการเพื่อดูรายละเอียด" />
             <Suspense fallback={<div className="risk-map-layout"><div className="risk-map-frame"><div className="risk-map-canvas" /></div></div>}>
               <RiskMap />
             </Suspense>

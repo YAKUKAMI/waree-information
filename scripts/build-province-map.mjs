@@ -1,10 +1,12 @@
-// Turns geoBoundaries' Thailand ADM1 GeoJSON into small SVG paths for the risk map.
-// Usage: node scripts/build-province-map.mjs <geoBoundaries-THA-ADM1_simplified.geojson>
-// Source: geoBoundaries gbOpen THA ADM1 (OpenStreetMap, ODbL 1.0).
+// Turns geoBoundaries' Thailand ADM1 GeoJSON (and Natural Earth rivers) into small SVG paths for the risk map.
+// Usage: node scripts/build-province-map.mjs <geoBoundaries-THA-ADM1_simplified.geojson> <ne_10m_rivers_lake_centerlines.geojson> [osm-rivers.json]
+// Sources: geoBoundaries gbOpen THA ADM1 (OpenStreetMap, ODbL 1.0); Natural Earth rivers (public domain);
+// optional extra rivers from OpenStreetMap (ODbL), as [{ name, geometry: [[lng, lat], ...] }] — one entry per
+// OSM way, fetched from Overpass with: way["waterway"="river"]["name"="<Thai name>"](5.5,97.3,20.6,105.7);out geom;
 import fs from 'node:fs'
 
-const [input] = process.argv.slice(2)
-if (!input) throw new Error('pass the GeoJSON file path')
+const [input, riversInput, osmInput] = process.argv.slice(2)
+if (!input || !riversInput) throw new Error('pass the provinces and rivers GeoJSON file paths')
 const geo = JSON.parse(fs.readFileSync(input, 'utf8'))
 
 // Equirectangular projection centred on Thailand; must match project() in src/components/RiskMap.tsx.
@@ -49,6 +51,31 @@ const provinces = geo.features.map((f) => {
   return { name: f.properties.shapeName.replace(/ Province$/, ''), d }
 }).filter((p) => p.d)
 
-const out = { width: Math.ceil(maxX), height: Math.ceil(maxY), provinces }
+// Rivers that reach Thailand; the map clips them to the land, so parts abroad are not drawn.
+const RIVER_NAMES = { Mekong: 'แม่น้ำโขง', 'Chao Phraya': 'แม่น้ำเจ้าพระยา', Ping: 'แม่น้ำปิง', Yom: 'แม่น้ำยม', Mun: 'แม่น้ำมูล', Chi: 'แม่น้ำชี', 'Mae Klong': 'แม่น้ำแม่กลอง', Salween: 'แม่น้ำสาละวิน' }
+const inThailand = ([lng, lat]) => lng > WEST - 0.5 && lng < 106 && lat > 5.4 && lat < NORTH + 0.5
+const rivers = []
+for (const f of JSON.parse(fs.readFileSync(riversInput, 'utf8')).features) {
+  const name = RIVER_NAMES[f.properties.name]
+  if (!name) continue
+  const lines = f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates
+  const d = lines.filter((l) => l.some(inThailand)).map((l) => {
+    const pts = simplify(l.filter(inThailand).map(project), 0.5)
+    return pts.length < 2 ? '' : 'M' + pts.map(([x, y]) => `${r(x)} ${r(y)}`).join('L')
+  }).join('')
+  if (d) rivers.push({ name, d })
+}
+
+const riverPath = (line) => {
+  const pts = simplify(line.filter(inThailand).map(project), 0.5)
+  return pts.length < 2 ? '' : 'M' + pts.map(([x, y]) => `${r(x)} ${r(y)}`).join('L')
+}
+if (osmInput) {
+  const byName = new Map()
+  for (const way of JSON.parse(fs.readFileSync(osmInput, 'utf8'))) byName.set(way.name, (byName.get(way.name) ?? '') + riverPath(way.geometry))
+  for (const [name, d] of byName) if (d) rivers.push({ name, d })
+}
+
+const out = { width: Math.ceil(maxX), height: Math.ceil(maxY), provinces, rivers }
 fs.writeFileSync(new URL('../src/data/thai-provinces.json', import.meta.url), JSON.stringify(out))
-console.log(`${provinces.length} provinces, ${out.width}x${out.height}, ${(JSON.stringify(out).length / 1024).toFixed(0)} KB`)
+console.log(`${provinces.length} provinces, ${rivers.length} river lines (${[...new Set(rivers.map((v) => v.name))].join(', ')}), ${out.width}x${out.height}, ${(JSON.stringify(out).length / 1024).toFixed(0)} KB`)

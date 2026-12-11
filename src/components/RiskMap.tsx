@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowUpRight, Maximize2, MapPin, X } from 'lucide-react'
+import { ArrowUpRight, Maximize2, MapPin, Rotate3d, X } from 'lucide-react'
 import { useNews } from '../data/liveNews'
 import type { Story } from '../data/homepage'
 import provinceMap from '../data/thai-provinces.json'
@@ -29,7 +29,7 @@ type RiskFile = { updatedAt?: string; points: RiskPoint[] }
 const LEVELS: Record<RiskLevel, { label: string; dotOpacity: number; tint: number }> = {
   high: { label: 'เสี่ยงสูง', dotOpacity: 1, tint: 0.8 },
   medium: { label: 'เสี่ยงปานกลาง', dotOpacity: 0.5, tint: 0.42 },
-  watch: { label: 'เฝ้าระวัง', dotOpacity: 0.18, tint: 0.16 },
+  watch: { label: 'เฝ้าระวัง', dotOpacity: 0.18, tint: 0.2 },
 }
 const LEVEL_ORDER: RiskLevel[] = ['high', 'medium', 'watch']
 
@@ -40,16 +40,38 @@ const TILT = 0.52
 const DEPTH = 10
 const EDGE_STEP = 0.5 // edge layers this far apart (screen units) so the slab's side looks solid
 const project = (lng: number, lat: number) => ({ x: (lng - WEST) * SCALE * COS, y: (NORTH - lat) * SCALE * TILT })
-const FULL = { x: -14, y: -34, w: provinceMap.width + 28, h: provinceMap.height * TILT + DEPTH + 48 }
 const ZOOM = 3.4
 const PIN_GAP = 26 // pins closer than this on screen (in full-view units) merge into one numbered pin
+const DRAG_DEG_PER_PX = 0.4 // dragging sideways spins the slab around its centre
+const CX = provinceMap.width / 2, CY = provinceMap.height / 2
 
-type View = typeof FULL
+type View = { x: number; y: number; w: number; h: number }
+
+/** Spin an untilted map point around the country's centre, then tilt it: where it lands on screen. */
+function place(x: number, y: number, angle: number) {
+  const a = (angle * Math.PI) / 180, dx = x - CX, dy = y - CY
+  return { x: CX + dx * Math.cos(a) - dy * Math.sin(a), y: (CY + dx * Math.sin(a) + dy * Math.cos(a)) * TILT }
+}
 
 /** Provinces as polygons in projected (untilted) units, for finding which province a point is in. */
 const provinceRings = provinceMap.provinces.map((p) =>
   p.d.split('M').filter(Boolean).map((ring) => ring.replace('Z', '').split('L').map((xy) => xy.split(' ').map(Number) as [number, number])),
 )
+
+const spot = (point: RiskPoint, angle: number) => { const { x, y } = project(point.lng, point.lat); return place(x, y / TILT, angle) }
+
+const outline = provinceRings.flat(2)
+const LAND_D = provinceMap.provinces.map((p) => p.d).join('')
+
+/** The whole country, spun by `angle`, with room above for pins and below for the slab's edge. */
+function fullView(angle: number): View {
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity
+  for (const [x, y] of outline) {
+    const q = place(x, y, angle)
+    minX = Math.min(minX, q.x); maxX = Math.max(maxX, q.x); minY = Math.min(minY, q.y); maxY = Math.max(maxY, q.y)
+  }
+  return { x: minX - 24, y: minY - 34, w: maxX - minX + 48, h: maxY - minY + DEPTH + 48 }
+}
 
 function inRing(x: number, y: number, ring: [number, number][]) {
   let inside = false
@@ -65,9 +87,9 @@ function provinceOf(point: RiskPoint) {
   return provinceRings.findIndex((rings) => rings.some((ring) => inRing(x, y / TILT, ring)))
 }
 
-/** Solid mix of the land colour and red, so the slab's edge never shows through a tinted province. */
+/** Solid mix of white and red, so the slab's edge never shows through a tinted province. */
 const tinted = (amount: number) => {
-  const land = [244, 243, 239], red = [215, 25, 32]
+  const land = [255, 255, 255], red = [215, 25, 32] // mixed with white, not the green land, so light tints stay pink
   return `rgb(${land.map((c, i) => Math.round(c + (red[i] - c) * amount)).join(' ')})`
 }
 
@@ -97,8 +119,10 @@ export default function RiskMap() {
   const [data, setData] = useState<RiskFile | null>(null)
   const [error, setError] = useState(false)
   const [selected, setSelected] = useState<string | null>(null)
-  const [view, setView] = useState<View>(FULL)
-  const viewRef = useRef(view)
+  const [angle, setAngle] = useState(0)
+  const full = useMemo(() => fullView(angle), [angle])
+  const [zoomView, setZoomView] = useState<View | null>(null) // null = whole country
+  const view = zoomView ?? full
   const frameRef = useRef(0)
   const { sections } = useNews()
 
@@ -140,42 +164,42 @@ export default function RiskMap() {
     return levels
   }, [points])
 
-  const zoom = view.w / FULL.w // 1 = whole country, smaller = zoomed in
+  const zoom = view.w / full.w // 1 = whole country, smaller = zoomed in
   const pins = useMemo(() => {
     const groups: { x: number; y: number; points: RiskPoint[] }[] = []
     for (const point of points) {
-      const { x, y } = project(point.lng, point.lat)
+      const { x, y } = spot(point, angle)
       const near = groups.find((g) => Math.hypot(g.x - x, g.y - y) < PIN_GAP * zoom)
       if (near) near.points.push(point)
       else groups.push({ x, y, points: [point] })
     }
     return groups
-  }, [points, zoom])
+  }, [points, zoom, angle])
 
-  const animateTo = (target: View) => {
+  const animateTo = (target: View, done?: () => void) => {
     cancelAnimationFrame(frameRef.current)
-    const from = viewRef.current
+    const from = view
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const start = performance.now()
     const step = (now: number) => {
       const t = reduce ? 1 : Math.min(1, (now - start) / 550)
       const e = 1 - (1 - t) ** 3
       const next = { x: from.x + (target.x - from.x) * e, y: from.y + (target.y - from.y) * e, w: from.w + (target.w - from.w) * e, h: from.h + (target.h - from.h) * e }
-      viewRef.current = next
-      setView(next)
+      setZoomView(next)
       if (t < 1) frameRef.current = requestAnimationFrame(step)
+      else done?.()
     }
     frameRef.current = requestAnimationFrame(step)
   }
 
   const zoomAround = (x: number, y: number, factor = ZOOM) => {
-    const w = FULL.w / factor, h = FULL.h / factor
+    const w = full.w / factor, h = full.h / factor
     animateTo({ x: x - w / 2, y: y - h / 2, w, h })
   }
 
   const focusPoint = (point: RiskPoint) => {
     setSelected(point.id)
-    const { x, y } = project(point.lng, point.lat)
+    const { x, y } = spot(point, angle)
     zoomAround(x, y)
   }
 
@@ -184,7 +208,32 @@ export default function RiskMap() {
     else { setSelected(null); zoomAround(pin.x, pin.y, Math.min(ZOOM * 3, (1 / zoom) * ZOOM)) } // spread the merged pins
   }
 
-  const showCountry = () => { setSelected(null); animateTo(FULL) }
+  const showCountry = () => { setSelected(null); animateTo(full, () => setZoomView(null)) }
+
+  // drag sideways (mouse or finger) to spin the map; a drag is not a click
+  const drag = useRef<{ x: number; angle: number; moved: boolean } | null>(null)
+  const justDragged = useRef(false)
+  useEffect(() => {
+    const move = (e: PointerEvent) => {
+      const d = drag.current
+      if (!d) return
+      const dx = e.clientX - d.x
+      if (!d.moved) {
+        if (Math.abs(dx) < 6) return
+        d.moved = true
+        cancelAnimationFrame(frameRef.current)
+        setZoomView(null)
+        setSelected(null)
+      }
+      setAngle(d.angle + dx * DRAG_DEG_PER_PX)
+    }
+    const up = () => { if (drag.current?.moved) justDragged.current = true; drag.current = null }
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', up)
+    window.addEventListener('pointercancel', up)
+    return () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up) }
+  }, [])
+  const wasDrag = () => { const d = justDragged.current; justDragged.current = false; return d }
   const selectedPoint = points.find((p) => p.id === selected)
   const selectedProvince = selectedPoint ? provinceOf(selectedPoint) : -1
   const pinScale = zoom
@@ -194,18 +243,29 @@ export default function RiskMap() {
   return (
     <div className="risk-map-layout">
       <div className={`risk-map-frame${shown ? ' is-shown' : ''}`} ref={mapFrame}>
-        <svg className="risk-map-svg" viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`} role="group" aria-label="แผนที่จุดเสี่ยงคุณภาพน้ำ">
+        <svg className="risk-map-svg" viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`} role="group" aria-label="แผนที่จุดเสี่ยงคุณภาพน้ำ"
+          onPointerDown={(e) => { if (e.button === 0) { drag.current = { x: e.clientX, angle, moved: false }; justDragged.current = false } }}
+          // clicking anywhere but a pin goes back to the whole country
+          onClick={(e) => { if (!wasDrag() && !(e.target as Element).closest('.risk-pin') && (zoom < 0.99 || selected)) showCountry() }}>
           <defs>
             <g id="risk-land">{provinceMap.provinces.map((p) => <path d={p.d} key={p.name} />)}</g>
+            {/* a clip path cannot use a group, so the land goes in as one combined path */}
+            <clipPath id="risk-land-clip"><path d={LAND_D} /></clipPath>
           </defs>
           {/* CSS animates the outer group; the inner one keeps its tilt attribute */}
           <g className="risk-slab"><g transform={`scale(1 ${TILT})`}>
-            {Array.from({ length: DEPTH / EDGE_STEP }, (_, i) => <use href="#risk-land" className="risk-land-edge" transform={`translate(0 ${(DEPTH - i * EDGE_STEP) / TILT})`} key={i} />)}
+            {Array.from({ length: DEPTH / EDGE_STEP }, (_, i) => <use href="#risk-land" className="risk-land-edge" transform={`translate(0 ${(DEPTH - i * EDGE_STEP) / TILT}) rotate(${angle} ${CX} ${CY})`} key={i} />)}
+            <g transform={`rotate(${angle} ${CX} ${CY})`}>
             {/* the picked province is drawn last so it can lift above its neighbours */}
             {provinceMap.provinces.map((p, i) => [p, i] as const).sort(([, a], [, b]) => Number(a === selectedProvince) - Number(b === selectedProvince)).map(([p, i]) => {
               const level = provinceLevel.get(i)
               return <path d={p.d} key={p.name} className={`risk-province${i === selectedProvince ? ' is-active' : ''}`} style={level ? { fill: tinted(LEVELS[level].tint) } : undefined}><title>{p.name}</title></path>
             })}
+              {/* rivers are cut to Thailand's land so their courses abroad are not drawn */}
+              <g className="risk-rivers" clipPath="url(#risk-land-clip)">
+                {provinceMap.rivers.map((r, i) => <path d={r.d} key={i}><title>{r.name}</title></path>)}
+              </g>
+            </g>
           </g></g>
           {pins.map((pin, index) => {
             const top = pin.points[0]
@@ -217,7 +277,7 @@ export default function RiskMap() {
                 className={`risk-pin level-${top.level}${active ? ' is-active' : ''}${top.example ? ' is-example' : ''}`}
                 transform={`translate(${pin.x} ${pin.y}) scale(${pinScale})`}
                 role="button" tabIndex={0} aria-label={label}
-                onClick={() => openPin(pin)}
+                onClick={() => { if (!wasDrag()) openPin(pin) }}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPin(pin) } }}
               >
                 {top.level === 'high' && <ellipse className="risk-pin-pulse" cx="0" cy="0" rx="9" ry="3.4" />}
@@ -234,14 +294,17 @@ export default function RiskMap() {
             )
           })}
         </svg>
-        {zoom < 0.99 && <button type="button" className="risk-reset" onClick={showCountry}><Maximize2 size={13} /> ดูทั้งประเทศ</button>}
+        {zoom < 0.99
+          ? <button type="button" className="risk-reset" onClick={showCountry}><Maximize2 size={13} /> ดูทั้งประเทศ</button>
+          : <span className="risk-hint" aria-hidden="true"><Rotate3d size={13} /> ลากซ้าย–ขวาเพื่อหมุนแผนที่</span>}
         {selectedPoint && <PointCard point={selectedPoint} related={relatedStories(selectedPoint, sections.all)} onClose={() => setSelected(null)} />}
         <div className="risk-legend" aria-label="คำอธิบายสัญลักษณ์">
           {LEVEL_ORDER.map((level) => (
             <span key={level}><i style={{ background: `rgb(215 25 32 / ${LEVELS[level].dotOpacity * 100}%)` }} />{LEVELS[level].label}</span>
           ))}
+          <span><b className="risk-legend-river" />แม่น้ำ</span>
         </div>
-        <small className="risk-credit">เส้นจังหวัด © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>, geoBoundaries</small>
+        <small className="risk-credit">เส้นจังหวัด © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>, geoBoundaries · แม่น้ำ Natural Earth, OpenStreetMap</small>
       </div>
       <aside className="risk-list">
         <div className="risk-list-head">
