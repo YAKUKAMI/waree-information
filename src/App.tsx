@@ -480,10 +480,10 @@ const allNewsHref = (category?: string) => (category ? `${ALL_NEWS}/${encodeURIC
 const VIDEO_TAB = 'วิดีโอ'
 const CATEGORY_ORDER = ['มลพิษทางน้ำ', 'น้ำท่วม', 'ภัยแล้ง', 'น้ำประปา-น้ำดื่ม', 'แหล่งน้ำ']
 
-function SectionHeading({ title, subtitle, viewAll = ALL_NEWS }: { title: string; subtitle?: string; viewAll?: string | null }) {
+function SectionHeading({ title, viewAll = ALL_NEWS }: { title: string; viewAll?: string | null }) {
   return (
     <div className="section-heading">
-      <div><span className="section-overline">WAREE information / {title}</span><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>
+      <div><h2>{title}</h2></div>
       {viewAll && <a href={viewAll} className="more-link">VIEW ALL <ArrowUpRight size={14} /></a>}
     </div>
   )
@@ -494,7 +494,7 @@ function EditorialSection({ id, title, stories, featured = false }: { id: string
   const secondary = stories.slice(1)
   return (
     <section className={`editorial-section ${featured ? 'featured-section' : ''}`} id={id}>
-      <SectionHeading title={title} viewAll={allNewsHref(title)} subtitle={id === 'news' ? (title === 'NEWS' ? 'รอเพิ่มข่าวเกี่ยวกับน้ำจากแหล่งอ้างอิงที่ตรวจสอบได้' : 'รวมข่าวจากหลายสำนัก กดเพื่ออ่านต่อที่ต้นทาง') : undefined} />
+      <SectionHeading title={title} viewAll={allNewsHref(title)} />
       <div className="editorial-grid">
         <StoryCard story={primary} size="large" />
         <div className="editorial-side-grid">
@@ -535,7 +535,7 @@ function MediaSection() {
   const cards = placeholders.map((placeholder, index) => (videos[index] ? { story: videos[index], label: 'YOUTUBE', duration: null } : placeholder))
   return (
     <section className="media-section" id="video">
-      <SectionHeading title="VIDEO" viewAll={allNewsHref(VIDEO_TAB)} subtitle={videos.length ? 'คลิปข่าวเรื่องน้ำจากช่องข่าวบน YouTube' : 'รอเพิ่มวิดีโอและภาพประกอบเกี่ยวกับน้ำ'} />
+      <SectionHeading title="VIDEO" viewAll={allNewsHref(VIDEO_TAB)} />
       <div className="media-feature-grid">
         {cards.map(({ story, label, duration }, index) => (
           <motion.a className={`media-card media-card-${index + 1}`} {...storyLinkProps(story, '#video')} key={story.id} whileHover={{ y: -4 }}>
@@ -584,7 +584,7 @@ function FeatureBand() {
 function OpinionSection() {
   return (
     <section className="opinion-section" id="opinion">
-      <SectionHeading title="OPINION" subtitle="รอเพิ่มความคิดเห็นจากชุมชนเรื่องน้ำ" />
+      <SectionHeading title="OPINION" />
       <div className="opinion-grid">{useNews().sections.opinion.map((story, index) => <StoryCard key={story.id} story={story} size={index === 0 ? 'large' : 'normal'} rank={index} />)}</div>
     </section>
   )
@@ -608,9 +608,7 @@ function AllNewsPage({ category }: { category: string | null }) {
       <a href="#home" className="all-news-back"><ArrowLeft size={14} /> กลับหน้าแรก</a>
       <div className="section-heading">
         <div>
-          <span className="section-overline">WAREE information / ALL NEWS</span>
           <h2 id="all-news-title">{title}</h2>
-          <p>{status === 'live' ? `${stories.length} รายการ · รวมจากหลายสำนัก กดเพื่ออ่านต่อที่ต้นทาง` : 'กำลังโหลดข่าว…'}</p>
         </div>
       </div>
       <nav className="all-news-tabs" aria-label="หมวดข่าว">
@@ -723,7 +721,7 @@ function App() {
         {allNews !== undefined ? <main><AllNewsPage category={allNews} /></main> : <main>
           <div className="hero-promo-row"><PromoCarousel /></div>
           <section className="editorial-section risk-section" id="risk-map">
-            <SectionHeading title="แผนที่จุดเสี่ยง" viewAll={null} subtitle="หมุดสีแดงคือพื้นที่เสี่ยงด้านคุณภาพน้ำ กดที่หมุดหรือรายการเพื่อดูรายละเอียด" />
+            <SectionHeading title="แผนที่จุดเสี่ยง" viewAll={null} />
             <Suspense fallback={<div className="risk-map-layout"><div className="risk-map-frame"><div className="risk-map-canvas" /></div></div>}>
               <RiskMap />
             </Suspense>

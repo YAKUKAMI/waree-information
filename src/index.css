@@ -9,6 +9,8 @@
   font-optical-sizing: auto;
   font-weight: 400;
 
+  /* every font-size in App.css is multiplied by this; phones get their own value in App.css */
+  --text-scale: 1.2;
   --ink: #151515;
   --accent: #087d8a;
   --muted: #777;
