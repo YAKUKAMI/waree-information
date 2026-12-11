@@ -280,7 +280,17 @@
 .read-more { display: inline-flex; align-items: center; gap: 4px; color: #464646; font-size: 9px; font-weight: 700; letter-spacing: .3px; }
 
 .featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 14px; margin-top: 16px; }
-.story-card { min-width: 0; color: var(--ink); }
+.story-card { position: relative; min-width: 0; color: var(--ink); }
+.lead-story { position: relative; }
+/* share sits on the card's picture (or its top corner), outside the card's link */
+.share-wrap { position: absolute; top: 8px; right: 8px; z-index: 2; }
+.share-button { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgb(255 255 255 / 92%); color: #171717; cursor: pointer; box-shadow: 0 1px 4px rgb(0 0 0 / 18%); }
+.share-button:hover, .share-button[aria-expanded="true"] { background: #171717; color: #fff; }
+.share-menu { position: absolute; top: 38px; right: 0; display: flex; flex-direction: column; min-width: 150px; padding: 6px 0; background: #fff; box-shadow: 0 10px 30px rgb(0 0 0 / 16%); }
+.share-menu a, .share-menu button { display: flex; align-items: center; gap: 6px; padding: 9px 14px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 12px; font-weight: 700; text-align: left; text-decoration: none; cursor: pointer; }
+.share-menu a:hover, .share-menu button:hover { background: #f1f1f0; }
+.popular-panel { margin-top: 22px; }
+.popular-panel .view-count { display: inline-flex; align-items: center; gap: 4px; }
 .story-image-wrap { position: relative; overflow: hidden; aspect-ratio: 1.65 / 1; background: #ececec; }
 .story-image-wrap img { transition: transform 420ms cubic-bezier(.2,.65,.3,1); }
 .story-card:hover .story-image-wrap img { transform: scale(1.045); }
@@ -547,6 +557,7 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .editorial-side-grid .story-copy h3 { font-size: 10px; }
   .content-aside { grid-template-columns: 1fr; }
   .content-aside .side-note { display: none; }
+  .content-aside .side-note.water-day { display: block; } /* the placeholder note hid here; the water-day box is worth showing on phones */
   .feature-band { min-height: 220px; margin: 0 -16px 26px; padding: 30px 20px; }
   .feature-band h2 { font-size: 27px; }
   .feature-band p { max-width: 250px; font-size: 10px; }
@@ -998,6 +1009,9 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 
 @media (max-width: 680px) {
+  .share-button { width: 44px; height: 44px; }
+  .share-menu { top: 50px; }
+  .share-menu a, .share-menu button { min-height: 44px; font-size: 14px; }
   .risk-map-frame { min-height: 520px; margin-inline: -18px; }
   .risk-reset { top: 10px; right: 10px; bottom: auto; left: auto; transform: none; min-height: 44px; font-size: 13px; }
   .risk-hint { top: 22px; right: 10px; bottom: auto; left: auto; transform: none; font-size: 12px; }

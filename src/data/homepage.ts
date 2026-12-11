@@ -5,6 +5,8 @@ export type Story = {
   image: string | null
   time?: string
   views?: string
+  /** How many readers opened the original article (see useStoryViews in App.tsx). */
+  viewCount?: number
   description?: string
   /** Outlet or agency that published the original story. */
   source?: string

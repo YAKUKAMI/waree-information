@@ -28,6 +28,8 @@ import PollPanel from './components/PollPanel'
 import CommunityPoll from './components/CommunityPoll'
 import AboutMenu from './components/AboutMenu'
 import SocialIcons from './components/SocialIcons'
+import ShareButton from './components/ShareButton'
+import { nextWaterDay } from './data/waterDays'
 import './App.css'
 
 const RiskMap = lazy(() => import('./components/RiskMap'))
@@ -349,6 +351,7 @@ function StoryCard({ story, size = 'normal', rank }: { story: Story; size?: 'nor
           </div>
         </div>
       </a>
+      {story.url && <ShareButton title={story.title} url={story.url} />}
     </motion.article>
   )
 }
@@ -374,6 +377,7 @@ function LeadStory({ story }: { story: Story }) {
           <div className="story-stats">{story.views !== undefined ? <span className="view-count"><Eye size={13} /> {story.views}</span> : <span />}<span className="read-more">อ่านต่อที่ {storySource(story)} <ArrowUpRight size={13} /></span></div>
         </div>
       </a>
+      {story.url && <ShareButton title={story.title} url={story.url} />}
     </motion.article>
   )
 }
@@ -402,6 +406,39 @@ function LatestList() {
     </section>
   )
 }
+
+/** Stories readers opened most, by the read-through counts; hidden until anything has been opened. */
+function MostPopular() {
+  const popular = useNews().sections.all.filter((s) => s.viewCount).sort((a, b) => b.viewCount! - a.viewCount!).slice(0, 5)
+  if (!popular.length) return null
+  return (
+    <section className="latest-panel popular-panel" aria-labelledby="popular-heading">
+      <div className="latest-heading-row"><h2 id="popular-heading">MOST POPULAR</h2><span>คนกดอ่านมากที่สุด</span></div>
+      <div className="latest-list">
+        {popular.map((story, index) => (
+          <a className="latest-item is-text" {...storyLinkProps(story)} key={`${story.id}-popular`}>
+            <span className="latest-number">{String(index + 1).padStart(2, '0')}</span>
+            <span className="latest-copy"><span>{storySource(story)} · {story.category}</span><strong>{story.title}</strong><small className="view-count"><Eye size={11} /> {story.views}</small></span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+/** Today's water observance, or the next one with a countdown. */
+function WaterDayNote() {
+  const day = nextWaterDay()
+  return (
+    <div className="side-note water-day">
+      <span className="section-overline">{day.daysAway === 0 ? 'วันนี้ในเรื่องน้ำ' : `วันสำคัญเรื่องน้ำ · อีก ${day.daysAway} วัน (${day.day} ${THAI_MONTHS[day.month - 1]})`}</span>
+      <h3>{day.name}</h3>
+      <p>{day.about}</p>
+      <a href={allNewsHref()}>อ่านข่าวน้ำทั้งหมด <ArrowRight size={13} /></a>
+    </div>
+  )
+}
+const THAI_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
 
 function SponsorCard() {
   const topic = useNews().sections.topic
@@ -626,7 +663,7 @@ function useStoryViews(live: LiveNewsState): LiveNewsState {
     return () => { document.removeEventListener('click', onClick); document.removeEventListener('auxclick', onClick) }
   }, [urlKey])
   return useMemo(() => {
-    const add = (s: Story) => (s.url && views[s.url] ? { ...s, views: compactCount.format(views[s.url]) } : s)
+    const add = (s: Story) => (s.url && views[s.url] ? { ...s, views: compactCount.format(views[s.url]), viewCount: views[s.url] } : s)
     return {
       ...live,
       sections: {
@@ -685,6 +722,7 @@ function App() {
             <aside className="top-news-aside">
               <SponsorCard />
               <LatestList />
+              <MostPopular />
             </aside>
           </section>
 
@@ -704,7 +742,7 @@ function App() {
             <aside className="content-aside">
               <EditorsPanel />
               <PollPanel />
-              <div className="side-note"><span className="section-overline">WATER / UPDATES</span><h3>รอเพิ่มข่าวคุณภาพน้ำ</h3><p>รอรวบรวมข่าวจากหน่วยงานและชุมชน</p><a href="#news">รออัปเดตข่าว <ArrowRight size={13} /></a></div>
+              <WaterDayNote />
             </aside>
           </div>
 
