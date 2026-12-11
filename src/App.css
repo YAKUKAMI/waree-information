@@ -899,9 +899,33 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 /* ===== Risk map ===== */
 .risk-section { scroll-margin-top: 90px; }
 .risk-map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 24px; align-items: stretch; }
-/* isolation keeps Leaflet's and the legend's z-indexes inside the map, below header popovers */
-.risk-map-frame { position: relative; isolation: isolate; min-height: 420px; background: #eef0f0; }
-.risk-map-canvas { position: absolute; inset: 0; z-index: 0; }
+/* isolation keeps the legend's and card's z-indexes inside the map, below header popovers */
+.risk-map-frame { position: relative; isolation: isolate; min-height: 600px; overflow: hidden; background: #eef0f0; }
+.risk-map-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.risk-land-edge { fill: #b3b6b6; stroke: #b3b6b6; stroke-width: 1; }
+.risk-land-edge:first-of-type { fill: #9a9d9d; stroke: #9a9d9d; }
+.risk-province { fill: #f4f3ef; stroke: #fff; stroke-width: .7; stroke-linejoin: round; transition: fill .2s; }
+.risk-province:hover { fill: #e9e8e2; }
+.risk-pin { cursor: pointer; outline: none; }
+.risk-pin-shadow { fill: rgb(0 0 0 / 22%); }
+.risk-pin-body { fill: #d71920; stroke: #fff; stroke-width: 1.6; transition: transform .2s; }
+.risk-pin.level-medium .risk-pin-body { fill: #e5767a; }
+.risk-pin.level-watch .risk-pin-body { fill: #fff; stroke: #d71920; }
+.risk-pin.is-example .risk-pin-body { stroke-dasharray: 3 2; }
+.risk-pin-count { fill: #fff; font-size: 9px; font-weight: 800; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.risk-pin.level-watch .risk-pin-count { fill: #d71920; }
+.risk-pin:hover .risk-pin-body, .risk-pin:focus-visible .risk-pin-body, .risk-pin.is-active .risk-pin-body { stroke: #171717; }
+.risk-reset {
+  position: absolute; left: 50%; bottom: 14px; z-index: 2; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 7px;
+  border: 0; padding: 11px 14px; background: #171717; color: #fff; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.risk-card {
+  position: absolute; top: 12px; left: 12px; z-index: 3; width: min(300px, calc(100% - 24px)); max-height: calc(100% - 70px); overflow: auto;
+  padding: 14px 16px; background: #fff; box-shadow: 0 10px 30px rgb(0 0 0 / 16%);
+}
+.risk-card-close { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 32px; height: 32px; border: 0; background: none; color: #555; cursor: pointer; }
+.risk-credit { position: absolute; right: 8px; bottom: 6px; z-index: 1; color: #888; font-size: 9px; }
+.risk-credit a { color: inherit; }
 .risk-legend {
   position: absolute; left: 10px; bottom: 10px; z-index: 500; display: flex; flex-wrap: wrap; gap: 6px 12px;
   padding: 7px 10px; background: rgb(255 255 255 / 92%); font-size: 10px; font-weight: 700; color: #333;
@@ -934,18 +958,19 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .risk-popup .risk-popup-link { display: block; margin-top: 6px; color: var(--ink); font-size: 12px; font-weight: 700; line-height: 1.35; }
 .risk-popup .risk-popup-news { margin-top: 10px; }
 .risk-popup .risk-example-tag { margin-bottom: 4px; }
-.leaflet-container { font: inherit; }
 
 @media (max-width: 1100px) {
   .risk-map-layout { grid-template-columns: minmax(0, 1fr) 260px; gap: 18px; }
 }
 @media (max-width: 900px) {
   .risk-map-layout { grid-template-columns: 1fr; }
-  .risk-map-frame { min-height: 380px; }
+  .risk-map-frame { min-height: 560px; }
 }
 
 @media (max-width: 680px) {
-  .risk-map-frame { min-height: 340px; margin-inline: -18px; }
+  .risk-map-frame { min-height: 520px; margin-inline: -18px; }
+  .risk-reset { top: 10px; right: 10px; bottom: auto; left: auto; transform: none; min-height: 44px; font-size: 13px; }
+  .risk-credit { bottom: auto; top: 4px; left: 10px; right: auto; }
   .risk-legend { font-size: 12px; }
   .risk-item { min-height: 56px; padding: 12px 0; }
   .risk-item-copy small { font-size: 12px; }
@@ -954,7 +979,6 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .risk-example-tag { font-size: 12px; }
   .risk-popup strong { font-size: 16px; }
   .risk-popup p, .risk-popup .risk-popup-link { font-size: 14px; }
-  .leaflet-touch .leaflet-bar a { width: 40px; height: 40px; line-height: 40px; }
 
   .poll-timer { font-size: 12px; }
   .poll-option { min-height: 48px; font-size: 15px; }

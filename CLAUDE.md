@@ -9,7 +9,7 @@ Thai water-news hub: React 19 + Vite + TypeScript, deployed as a static site to 
 
 ## Layout
 - `src/App.tsx`, `src/App.css`: homepage. `src/data/liveNews.ts` loads `news.json` and fills the sections; `src/data/homepage.ts` holds placeholders.
-- `src/components/RiskMap.tsx`: Leaflet map of red risk circles from `public/risk-points.json` (lazy-loaded).
+- `src/components/RiskMap.tsx`: tilted SVG province map with numbered pins from `public/risk-points.json` (lazy-loaded). Province shapes are `src/data/thai-provinces.json`, built by `scripts/build-province-map.mjs` from geoBoundaries THA ADM1 (OpenStreetMap, ODbL; credit shown under the map).
 - `src/components/PollPanel.tsx`, `src/lib/pollRotation.ts`: one poll per person, changing every 10 minutes (per-person seeded order, pick kept for the whole slot).
 - `src/lib/community.ts`: login + polls. Uses Supabase when `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` are set, otherwise a demo mode stored in localStorage. `src/lib/auth.tsx` is the auth context; `src/components/MemberPanel.tsx` is the login popover.
 - `supabase/schema.sql`: tables, RLS, `create_poll()` and `poll_results()`. Voters are never readable by others.

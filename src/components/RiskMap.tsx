@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import L from 'leaflet'
-import 'leaflet/dist/leaflet.css'
-import { ArrowUpRight, MapPin } from 'lucide-react'
+import { ArrowUpRight, Maximize2, MapPin, X } from 'lucide-react'
 import { useNews } from '../data/liveNews'
 import type { Story } from '../data/homepage'
+import provinceMap from '../data/thai-provinces.json'
 
 export type RiskLevel = 'high' | 'medium' | 'watch'
 
@@ -26,65 +25,81 @@ export type RiskPoint = {
 
 type RiskFile = { updatedAt?: string; points: RiskPoint[] }
 
-const RED = '#d71920'
-// same red for every level; opacity steps are wide apart so levels read differently at a glance
-const LEVELS: Record<RiskLevel, { label: string; fillOpacity: number; weight: number; dotOpacity: number }> = {
-  high: { label: 'เสี่ยงสูง', fillOpacity: 0.45, weight: 2.5, dotOpacity: 1 },
-  medium: { label: 'เสี่ยงปานกลาง', fillOpacity: 0.2, weight: 1.5, dotOpacity: 0.5 },
-  watch: { label: 'เฝ้าระวัง', fillOpacity: 0.06, weight: 1, dotOpacity: 0.18 },
+// same red for every level; steps are wide apart so levels read differently at a glance
+const LEVELS: Record<RiskLevel, { label: string; dotOpacity: number; tint: number }> = {
+  high: { label: 'เสี่ยงสูง', dotOpacity: 1, tint: 0.8 },
+  medium: { label: 'เสี่ยงปานกลาง', dotOpacity: 0.5, tint: 0.42 },
+  watch: { label: 'เฝ้าระวัง', dotOpacity: 0.18, tint: 0.16 },
 }
 const LEVEL_ORDER: RiskLevel[] = ['high', 'medium', 'watch']
+
+// Same projection as scripts/build-province-map.mjs, then the land is tilted back (squashed
+// vertically) and given a thick edge so it reads as a raised slab. Pins stay upright.
+const WEST = 97.3, NORTH = 20.5, SCALE = 60, COS = Math.cos((13 * Math.PI) / 180)
+const TILT = 0.52
+const DEPTH = 10
+const EDGE_STEP = 0.5 // edge layers this far apart (screen units) so the slab's side looks solid
+const project = (lng: number, lat: number) => ({ x: (lng - WEST) * SCALE * COS, y: (NORTH - lat) * SCALE * TILT })
+const FULL = { x: -14, y: -34, w: provinceMap.width + 28, h: provinceMap.height * TILT + DEPTH + 48 }
+const ZOOM = 3.4
+const PIN_GAP = 26 // pins closer than this on screen (in full-view units) merge into one numbered pin
+
+type View = typeof FULL
+
+/** Provinces as polygons in projected (untilted) units, for finding which province a point is in. */
+const provinceRings = provinceMap.provinces.map((p) =>
+  p.d.split('M').filter(Boolean).map((ring) => ring.replace('Z', '').split('L').map((xy) => xy.split(' ').map(Number) as [number, number])),
+)
+
+function inRing(x: number, y: number, ring: [number, number][]) {
+  let inside = false
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j]
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside
+  }
+  return inside
+}
+
+function provinceOf(point: RiskPoint) {
+  const { x, y } = project(point.lng, point.lat)
+  return provinceRings.findIndex((rings) => rings.some((ring) => inRing(x, y / TILT, ring)))
+}
+
+/** Solid mix of the land colour and red, so the slab's edge never shows through a tinted province. */
+const tinted = (amount: number) => {
+  const land = [244, 243, 239], red = [215, 25, 32]
+  return `rgb(${land.map((c, i) => Math.round(c + (red[i] - c) * amount)).join(' ')})`
+}
 
 function relatedStories(point: RiskPoint, stories: Story[]) {
   const words = [point.name, ...(point.keywords ?? [])].filter(Boolean)
   return stories.filter((s) => s.url && words.some((w) => s.title.includes(w))).slice(0, 3)
 }
 
-/** Popup content is built with DOM nodes (textContent), so data from the JSON file is never parsed as HTML. */
-function popupContent(point: RiskPoint, related: Story[]) {
-  const el = (tag: string, className?: string, text?: string) => {
-    const node = document.createElement(tag)
-    if (className) node.className = className
-    if (text) node.textContent = text
-    return node
-  }
-  const root = el('div', 'risk-popup')
-  if (point.example) root.append(el('span', 'risk-example-tag', 'ข้อมูลตัวอย่าง'))
-  root.append(el('span', 'section-overline', `${LEVELS[point.level].label} · รัศมี ${point.radiusKm} กม.`))
-  root.append(el('strong', undefined, point.name + (point.province ? ` (${point.province})` : '')))
-  root.append(el('p', 'risk-popup-issue', point.issue))
-  if (point.detail) root.append(el('p', undefined, point.detail))
-  const meta = el('small')
-  meta.textContent = [point.source && `ที่มา: ${point.source}`, point.updatedAt && `อัปเดต ${point.updatedAt}`].filter(Boolean).join(' · ')
-  if (meta.textContent) root.append(meta)
-  if (point.sourceUrl && /^https?:\/\//.test(point.sourceUrl)) {
-    const a = el('a', 'risk-popup-link', 'ดูข้อมูลต้นทาง ↗') as HTMLAnchorElement
-    a.href = point.sourceUrl
-    a.target = '_blank'
-    a.rel = 'noopener noreferrer'
-    root.append(a)
-  }
-  if (related.length) {
-    root.append(el('span', 'section-overline risk-popup-news', 'ข่าวที่เกี่ยวข้อง'))
-    for (const story of related) {
-      const a = el('a', 'risk-popup-link', story.title) as HTMLAnchorElement
-      a.href = story.url!
-      a.target = '_blank'
-      a.rel = 'noopener noreferrer'
-      root.append(a)
-    }
-  }
-  return root
+function PointCard({ point, related, onClose }: { point: RiskPoint; related: Story[]; onClose: () => void }) {
+  return (
+    <div className="risk-card risk-popup" role="dialog" aria-label={point.name}>
+      <button type="button" className="risk-card-close" onClick={onClose} aria-label="ปิด"><X size={16} /></button>
+      {point.example && <span className="risk-example-tag">ข้อมูลตัวอย่าง</span>}
+      <span className="section-overline">{LEVELS[point.level].label} · รัศมี {point.radiusKm} กม.</span>
+      <strong>{point.name}{point.province ? ` (${point.province})` : ''}</strong>
+      <p className="risk-popup-issue">{point.issue}</p>
+      {point.detail && <p>{point.detail}</p>}
+      {(point.source || point.updatedAt) && <small>{[point.source && `ที่มา: ${point.source}`, point.updatedAt && `อัปเดต ${point.updatedAt}`].filter(Boolean).join(' · ')}</small>}
+      {point.sourceUrl && /^https?:\/\//.test(point.sourceUrl) && <a className="risk-popup-link" href={point.sourceUrl} target="_blank" rel="noopener noreferrer">ดูข้อมูลต้นทาง ↗</a>}
+      {related.length > 0 && <span className="section-overline risk-popup-news">ข่าวที่เกี่ยวข้อง</span>}
+      {related.map((story) => <a className="risk-popup-link" href={story.url} target="_blank" rel="noopener noreferrer" key={story.id}>{story.title}</a>)}
+    </div>
+  )
 }
 
 export default function RiskMap() {
-  const mapEl = useRef<HTMLDivElement | null>(null)
-  const mapRef = useRef<L.Map | null>(null)
-  const layersRef = useRef<Map<string, L.Circle>>(new Map())
-  const dotsRef = useRef<L.CircleMarker[]>([])
   const [data, setData] = useState<RiskFile | null>(null)
   const [error, setError] = useState(false)
   const [selected, setSelected] = useState<string | null>(null)
+  const [view, setView] = useState<View>(FULL)
+  const viewRef = useRef(view)
+  const frameRef = useRef(0)
   const { sections } = useNews()
 
   useEffect(() => {
@@ -95,6 +110,7 @@ export default function RiskMap() {
       .catch(() => { if (!cancelled) setError(true) })
     return () => { cancelled = true }
   }, [])
+  useEffect(() => () => cancelAnimationFrame(frameRef.current), [])
 
   const points = useMemo(
     () => [...(data?.points ?? [])]
@@ -103,87 +119,108 @@ export default function RiskMap() {
     [data],
   )
 
-  // create the map once
-  useEffect(() => {
-    if (!mapEl.current || mapRef.current) return
-    const touch = window.matchMedia('(pointer: coarse)').matches
-    const map = L.map(mapEl.current, {
-      center: [13.2, 100.9],
-      zoom: 5,
-      minZoom: 4,
-      maxZoom: 15,
-      scrollWheelZoom: false, // don't trap page scrolling
-      dragging: !touch, // on phones one finger scrolls the page; use the list or +/- to move
-      attributionControl: true,
-    })
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
-    }).addTo(map)
-    map.on('focus', () => map.scrollWheelZoom.enable())
-    map.on('blur', () => map.scrollWheelZoom.disable())
-    mapRef.current = map
-    return () => { map.remove(); mapRef.current = null }
-  }, [])
-
-  // draw circles whenever data or related news change
-  useEffect(() => {
-    const map = mapRef.current
-    if (!map) return
-    for (const layer of layersRef.current.values()) layer.remove()
-    layersRef.current.clear()
-    for (const dot of dotsRef.current) dot.remove()
-    dotsRef.current = []
+  // the riskiest level in each province colours that province
+  const provinceLevel = useMemo(() => {
+    const levels = new Map<number, RiskLevel>()
     for (const point of points) {
-      const style = LEVELS[point.level]
-      const circle = L.circle([point.lat, point.lng], {
-        radius: point.radiusKm * 1000,
-        color: RED,
-        weight: style.weight,
-        fillColor: RED,
-        fillOpacity: style.fillOpacity,
-        dashArray: point.example ? '6 5' : undefined,
-      })
-        .bindPopup(() => popupContent(point, relatedStories(point, sections.all)), {
-          maxWidth: 280, minWidth: 220,
-          // keep the popup (and its source link) inside the map and above the legend
-          maxHeight: 200, autoPanPaddingTopLeft: [10, 10], autoPanPaddingBottomRight: [10, 56],
-        })
-        .on('click', () => setSelected(point.id))
-        .addTo(map)
-      layersRef.current.set(point.id, circle)
-      // fixed-size centre dot: keeps small areas visible and tappable when zoomed out
-      const dot = L.circleMarker([point.lat, point.lng], { radius: 6, color: '#fff', weight: 2, fillColor: RED, fillOpacity: style.dotOpacity })
-        .on('click', () => { setSelected(point.id); circle.openPopup() })
-        .addTo(map)
-      dotsRef.current.push(dot)
+      const index = provinceOf(point)
+      if (index >= 0 && !levels.has(index)) levels.set(index, point.level)
     }
-    if (points.length) {
-      const bounds = L.latLngBounds(points.map((p) => L.latLng(p.lat, p.lng).toBounds(p.radiusKm * 2000)).flatMap((b) => [b.getSouthWest(), b.getNorthEast()]))
-      map.fitBounds(bounds, { padding: [24, 24], maxZoom: 8 })
+    return levels
+  }, [points])
+
+  const zoom = view.w / FULL.w // 1 = whole country, smaller = zoomed in
+  const pins = useMemo(() => {
+    const groups: { x: number; y: number; points: RiskPoint[] }[] = []
+    for (const point of points) {
+      const { x, y } = project(point.lng, point.lat)
+      const near = groups.find((g) => Math.hypot(g.x - x, g.y - y) < PIN_GAP * zoom)
+      if (near) near.points.push(point)
+      else groups.push({ x, y, points: [point] })
     }
-  }, [points, sections.all])
+    return groups
+  }, [points, zoom])
+
+  const animateTo = (target: View) => {
+    cancelAnimationFrame(frameRef.current)
+    const from = viewRef.current
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const start = performance.now()
+    const step = (now: number) => {
+      const t = reduce ? 1 : Math.min(1, (now - start) / 550)
+      const e = 1 - (1 - t) ** 3
+      const next = { x: from.x + (target.x - from.x) * e, y: from.y + (target.y - from.y) * e, w: from.w + (target.w - from.w) * e, h: from.h + (target.h - from.h) * e }
+      viewRef.current = next
+      setView(next)
+      if (t < 1) frameRef.current = requestAnimationFrame(step)
+    }
+    frameRef.current = requestAnimationFrame(step)
+  }
+
+  const zoomAround = (x: number, y: number, factor = ZOOM) => {
+    const w = FULL.w / factor, h = FULL.h / factor
+    animateTo({ x: x - w / 2, y: y - h / 2, w, h })
+  }
 
   const focusPoint = (point: RiskPoint) => {
-    const map = mapRef.current
-    const circle = layersRef.current.get(point.id)
-    if (!map || !circle) return
     setSelected(point.id)
-    map.flyToBounds(circle.getBounds(), { padding: [30, 30], maxZoom: 11, duration: 0.6 })
-    window.setTimeout(() => circle.openPopup(), 650)
+    const { x, y } = project(point.lng, point.lat)
+    zoomAround(x, y)
   }
+
+  const openPin = (pin: (typeof pins)[number]) => {
+    if (pin.points.length === 1) focusPoint(pin.points[0])
+    else { setSelected(null); zoomAround(pin.x, pin.y, Math.min(ZOOM * 3, (1 / zoom) * ZOOM)) } // spread the merged pins
+  }
+
+  const showCountry = () => { setSelected(null); animateTo(FULL) }
+  const selectedPoint = points.find((p) => p.id === selected)
+  const pinScale = zoom
 
   const hasExamples = points.some((p) => p.example)
 
   return (
     <div className="risk-map-layout">
       <div className="risk-map-frame">
-        <div ref={mapEl} className="risk-map-canvas" role="region" aria-label="แผนที่จุดเสี่ยงคุณภาพน้ำ" />
+        <svg className="risk-map-svg" viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`} role="group" aria-label="แผนที่จุดเสี่ยงคุณภาพน้ำ">
+          <defs>
+            <g id="risk-land">{provinceMap.provinces.map((p) => <path d={p.d} key={p.name} />)}</g>
+          </defs>
+          <g transform={`scale(1 ${TILT})`}>
+            {Array.from({ length: DEPTH / EDGE_STEP }, (_, i) => <use href="#risk-land" className="risk-land-edge" transform={`translate(0 ${(DEPTH - i * EDGE_STEP) / TILT})`} key={i} />)}
+            {provinceMap.provinces.map((p, i) => {
+              const level = provinceLevel.get(i)
+              return <path d={p.d} key={p.name} className="risk-province" style={level ? { fill: tinted(LEVELS[level].tint) } : undefined}><title>{p.name}</title></path>
+            })}
+          </g>
+          {pins.map((pin) => {
+            const top = pin.points[0]
+            const label = pin.points.length > 1 ? `${pin.points.length} จุดเสี่ยง` : `${top.name}: ${top.issue}`
+            const active = pin.points.some((p) => p.id === selected)
+            return (
+              <g
+                key={pin.points.map((p) => p.id).join()}
+                className={`risk-pin level-${top.level}${active ? ' is-active' : ''}${top.example ? ' is-example' : ''}`}
+                transform={`translate(${pin.x} ${pin.y}) scale(${pinScale})`}
+                role="button" tabIndex={0} aria-label={label}
+                onClick={() => openPin(pin)}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPin(pin) } }}
+              >
+                <ellipse className="risk-pin-shadow" cx="0" cy="0" rx="7" ry="2.6" />
+                <path className="risk-pin-body" d="M0 0C-2.5-5-10-10.5-10-18.5a10 10 0 1 1 20 0C10-10.5 2.5-5 0 0Z" />
+                <text className="risk-pin-count" x="0" y="-14.6">{String(pin.points.length).padStart(2, '0')}</text>
+              </g>
+            )
+          })}
+        </svg>
+        {zoom < 0.99 && <button type="button" className="risk-reset" onClick={showCountry}><Maximize2 size={13} /> ดูทั้งประเทศ</button>}
+        {selectedPoint && <PointCard point={selectedPoint} related={relatedStories(selectedPoint, sections.all)} onClose={() => setSelected(null)} />}
         <div className="risk-legend" aria-label="คำอธิบายสัญลักษณ์">
           {LEVEL_ORDER.map((level) => (
             <span key={level}><i style={{ background: `rgb(215 25 32 / ${LEVELS[level].dotOpacity * 100}%)` }} />{LEVELS[level].label}</span>
           ))}
         </div>
+        <small className="risk-credit">เส้นจังหวัด © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>, geoBoundaries</small>
       </div>
       <aside className="risk-list">
         <div className="risk-list-head">
