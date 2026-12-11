@@ -682,13 +682,17 @@ function App() {
   useEffect(() => { void community.recordVisit() }, [])
   const [allNews, setAllNews] = useState(readAllNewsRoute)
   useEffect(() => {
+    let current = readAllNewsRoute()
     const onHash = () => {
       const next = readAllNewsRoute()
+      const leftAllNews = current !== undefined && next === undefined
+      current = next
       setAllNews(next)
+      // switching pages should jump, not run the page-wide smooth scroll (index.css) across the new page;
+      // menu links within the homepage keep the browser's smooth scroll.
       // the homepage sections are not in the DOM while the all-news page is shown, so scroll after it renders
-      // switching pages should jump, not run the page-wide smooth scroll (index.css) across the new page
-      if (next === undefined) requestAnimationFrame(() => document.querySelector(window.location.hash || '#home')?.scrollIntoView({ behavior: 'instant' }))
-      else window.scrollTo({ top: 0, behavior: 'instant' })
+      if (leftAllNews) requestAnimationFrame(() => document.querySelector(window.location.hash || '#home')?.scrollIntoView({ behavior: 'instant' }))
+      else if (next !== undefined) window.scrollTo({ top: 0, behavior: 'instant' })
     }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
