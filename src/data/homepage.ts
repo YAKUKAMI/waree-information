@@ -9,6 +9,8 @@ export type Story = {
   viewCount?: number
   /** The picture comes from another report of the same news (labelled on the card). */
   imageRelated?: boolean
+  /** The picture is from a similar story in the same category (labelled as an illustration). */
+  imageFromCategory?: boolean
   description?: string
   /** Outlet or agency that published the original story. */
   source?: string

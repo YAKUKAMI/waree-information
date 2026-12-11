@@ -25,6 +25,8 @@ export type NewsItem = {
   image: string | null
   /** The picture comes from another report of the same news, not this article. */
   imageRelated?: boolean
+  /** No report of this news had a picture; this one is from a similar story in the same category. */
+  imageFromCategory?: boolean
   publishedAt: string
   alsoReportedBy?: string[]
 }
@@ -114,6 +116,7 @@ function toStory(item: NewsItem): Story {
     category: item.category,
     image: item.image,
     imageRelated: item.imageRelated,
+    imageFromCategory: item.imageFromCategory,
     time: timeAgo(item.publishedAt),
     views: undefined,
     description: item.summary,

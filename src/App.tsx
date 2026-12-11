@@ -309,7 +309,8 @@ function StoryVisual({
 }) {
   if (!story.image) return <CategoryArt story={story} className={className} />
   const image = <RemoteImage story={story} className={className} src={story.image} loading={loading} fetchPriority={fetchPriority} />
-  return story.imageRelated ? <>{image}<span className="image-related-label">ภาพจากข่าวที่เกี่ยวข้อง</span></> : image
+  const note = story.imageRelated ? 'ภาพจากข่าวที่เกี่ยวข้อง' : story.imageFromCategory ? `ภาพประกอบจากข่าว${story.category}` : null
+  return note ? <>{image}<span className="image-related-label">{note}</span></> : image
 }
 
 // Stories without a usable photo get an illustration for their category, clearly labelled as one.
@@ -426,7 +427,7 @@ function MostPopular() {
   if (!popular.length) return null
   return (
     <section className="latest-panel popular-panel" aria-labelledby="popular-heading">
-      <div className="latest-heading-row"><h2 id="popular-heading">MOST POPULAR</h2><span>คนกดอ่านมากที่สุด</span></div>
+      <div className="latest-heading-row"><h2 id="popular-heading">MOST POPULAR</h2></div>
       <div className="latest-list">
         {popular.map((story, index) => (
           <a className="latest-item is-text" {...storyLinkProps(story)} key={`${story.id}-popular`}>
