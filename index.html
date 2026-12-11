@@ -12,6 +12,41 @@
     <title>WAREE information — ข่าวสารและข้อมูลด้านน้ำ</title>
   </head>
   <body>
+    <!-- Entry animation: the logo appears, water rises over it, then the water lifts away to show the page.
+         Plain HTML so it covers the screen before the app's JavaScript loads. Once per visit; skipped for
+         reduced motion; a click skips it. -->
+    <div id="intro" aria-hidden="true">
+      <img class="intro-logo" src="/src/assets/waree-information-logo.jpg" alt="" />
+      <div class="intro-water">
+        <svg class="intro-wave intro-wave-back" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30 Q75 0 150 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30 V60 H0 Z" /></svg>
+        <svg class="intro-wave intro-wave-front" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30 Q75 0 150 30 T300 30 T450 30 T600 30 T750 30 T900 30 T1050 30 T1200 30 V60 H0 Z" /></svg>
+      </div>
+    </div>
+    <style>
+      #intro { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; overflow: hidden; background: #fff; cursor: pointer; animation: intro-leave .55s cubic-bezier(.7, 0, .3, 1) 1.75s forwards; }
+      .intro-logo { width: min(440px, 76vw); height: auto; mix-blend-mode: multiply; clip-path: inset(0 100% 0 0); animation: intro-logo .7s cubic-bezier(.3, .7, .2, 1) .1s forwards; }
+      .intro-water { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: #087d8a; animation: intro-rise 1.05s cubic-bezier(.5, 0, .2, 1) .7s forwards; }
+      .intro-wave { position: absolute; left: 0; bottom: 100%; width: 200%; height: 46px; margin-bottom: -1px; animation: intro-flow 1.1s linear infinite; }
+      .intro-wave-back { height: 58px; animation-duration: 1.7s; animation-direction: reverse; }
+      .intro-wave-back path { fill: #2d8fe0; opacity: .55; }
+      .intro-wave-front path { fill: #087d8a; }
+      @keyframes intro-logo { to { clip-path: inset(0 0 0 0); } }
+      @keyframes intro-rise { to { height: 112%; } }
+      @keyframes intro-flow { to { transform: translateX(-50%); } }
+      @keyframes intro-leave { to { transform: translateY(-100%); } }
+      @media (prefers-reduced-motion: reduce) { #intro { display: none; } }
+    </style>
+    <script>
+      (function () {
+        var intro = document.getElementById('intro')
+        var done = function () { if (intro.parentNode) intro.parentNode.removeChild(intro) }
+        var seen = false
+        try { seen = sessionStorage.getItem('waree.intro') === '1'; sessionStorage.setItem('waree.intro', '1') } catch (e) {}
+        if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) return done()
+        intro.addEventListener('animationend', function (e) { if (e.target === intro) done() })
+        intro.addEventListener('click', done)
+      })()
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
