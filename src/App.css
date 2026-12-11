@@ -905,9 +905,10 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .risk-map-svg:active { cursor: grabbing; }
 .risk-land-edge { fill: #9fc095; stroke: #9fc095; stroke-width: 1; }
 .risk-land-edge:first-of-type { fill: #86a97b; stroke: #86a97b; }
-.risk-province { fill: #d6eccd; stroke: #7fa873; stroke-width: 1.1; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: fill .2s, transform .3s cubic-bezier(.3, 1.6, .5, 1), filter .3s; }
-/* the picked province lifts off the slab */
-.risk-province.is-active { transform: translateY(-7px); filter: drop-shadow(0 9px 4px rgb(0 0 0 / 22%)); }
+.risk-province { fill: #d6eccd; stroke: #7fa873; stroke-width: 1.1; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: fill .2s; }
+/* the picked province (with its rivers) lifts off the slab */
+.risk-lift { transform: translateY(-7px); filter: drop-shadow(0 9px 4px rgb(0 0 0 / 22%)); animation: risk-lift-up .35s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes risk-lift-up { from { transform: none; filter: none; } }
 .risk-province:hover { fill: #c6e3bb; }
 .risk-rivers path { fill: none; stroke: #3d8fd1; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .risk-legend-river { width: 16px; height: 3px; border-radius: 2px; background: #3d8fd1; }
@@ -941,6 +942,7 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .risk-map-frame .risk-slab, .risk-map-frame .risk-pin-drop { opacity: 1 !important; animation: none !important; }
   .risk-map-frame .risk-pin-float, .risk-map-frame .risk-pin-shadow, .risk-map-frame .risk-pin-pulse { animation: none !important; }
   .risk-province, .risk-pin-lift { transition: none; }
+  .risk-lift { animation: none; }
 }
 .risk-reset {
   position: absolute; left: 50%; bottom: 14px; z-index: 2; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 7px;

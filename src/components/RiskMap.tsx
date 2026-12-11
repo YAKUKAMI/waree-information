@@ -254,6 +254,12 @@ export default function RiskMap() {
   const wasDrag = () => { const d = justDragged.current; justDragged.current = false; return d }
   const selectedPoint = points.find((p) => p.id === selected)
   const selectedProvince = selectedPoint ? provinceOf(selectedPoint) : -1
+  const activeProvince = selectedProvince >= 0 ? provinceMap.provinces[selectedProvince] : null
+  const provincePath = (p: (typeof provinceMap.provinces)[number], i: number) => {
+    const level = provinceLevel.get(i)
+    return <path d={p.d} key={p.name} className="risk-province" style={level ? { fill: tinted(LEVELS[level].tint) } : undefined}><title>{p.name}</title></path>
+  }
+  const riverPaths = provinceMap.rivers.map((r, i) => <path d={r.d} key={i}><title>{r.name}</title></path>)
   const pinScale = zoom
 
   const hasExamples = points.some((p) => p.example)
@@ -267,23 +273,30 @@ export default function RiskMap() {
           onClick={(e) => { if (!wasDrag() && !(e.target as Element).closest('.risk-pin') && (zoom < 0.99 || selected)) showCountry() }}>
           <defs>
             <g id="risk-land">{provinceMap.provinces.map((p) => <path d={p.d} key={p.name} />)}</g>
-            {/* a clip path cannot use a group, so the land goes in as one combined path */}
-            <clipPath id="risk-land-clip"><path d={LAND_D} /></clipPath>
+            {/* a clip path cannot use a group, so the land goes in as one combined path. Rivers show on the
+                land only, and not where the picked province has lifted away (its own rivers lift with it). */}
+            <mask id="risk-rivers-mask" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000">
+              <path d={LAND_D} fill="#fff" />
+              {activeProvince && <path d={activeProvince.d} fill="#000" />}
+            </mask>
+            {activeProvince && <clipPath id="risk-active-clip"><path d={activeProvince.d} /></clipPath>}
           </defs>
           {/* CSS animates the outer group; the inner one keeps its tilt attribute */}
           <g className="risk-slab"><g transform={`scale(1 ${TILT})`}>
             {Array.from({ length: DEPTH / EDGE_STEP }, (_, i) => <use href="#risk-land" className="risk-land-edge" transform={`translate(0 ${(DEPTH - i * EDGE_STEP) / TILT}) rotate(${angle} ${CX} ${CY})`} key={i} />)}
             <g transform={`rotate(${angle} ${CX} ${CY})`}>
-            {/* the picked province is drawn last so it can lift above its neighbours */}
-            {provinceMap.provinces.map((p, i) => [p, i] as const).sort(([, a], [, b]) => Number(a === selectedProvince) - Number(b === selectedProvince)).map(([p, i]) => {
-              const level = provinceLevel.get(i)
-              return <path d={p.d} key={p.name} className={`risk-province${i === selectedProvince ? ' is-active' : ''}`} style={level ? { fill: tinted(LEVELS[level].tint) } : undefined}><title>{p.name}</title></path>
-            })}
-              {/* rivers are cut to Thailand's land so their courses abroad are not drawn */}
-              <g className="risk-rivers" clipPath="url(#risk-land-clip)">
-                {provinceMap.rivers.map((r, i) => <path d={r.d} key={i}><title>{r.name}</title></path>)}
-              </g>
+              {provinceMap.provinces.map((p, i) => i !== selectedProvince && provincePath(p, i))}
+              <g className="risk-rivers" mask="url(#risk-rivers-mask)">{riverPaths}</g>
             </g>
+            {/* the picked province lifts straight up off the slab (outside the spin, so "up" stays up), rivers and all */}
+            {activeProvince && (
+              <g className="risk-lift" key={selectedProvince}>
+                <g transform={`rotate(${angle} ${CX} ${CY})`}>
+                  {provincePath(activeProvince, selectedProvince)}
+                  <g className="risk-rivers" clipPath="url(#risk-active-clip)">{riverPaths}</g>
+                </g>
+              </g>
+            )}
           </g></g>
           {pins.map((pin, index) => {
             const top = pin.points[0]
