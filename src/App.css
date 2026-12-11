@@ -996,9 +996,13 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .risk-dot.level-medium { background: rgb(215 25 32 / 50%); }
 .risk-dot.level-watch { background: rgb(215 25 32 / 18%); }
 .risk-item-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.risk-item-copy small { color: #888; font-size: calc(9px * var(--text-scale)); font-weight: 700; letter-spacing: .3px; }
-.risk-item-copy strong { font-size: calc(13px * var(--text-scale)); line-height: 1.3; }
+.risk-item-copy small { color: #888; font-size: calc(11px * var(--text-scale)); font-weight: 700; letter-spacing: .3px; }
+.risk-item-copy strong { font-size: calc(15px * var(--text-scale)); line-height: 1.3; }
 .risk-item-copy em { color: #666; font-size: calc(11px * var(--text-scale)); font-style: normal; }
+/* "เสี่ยงสูง" stands out: larger and in the map's red */
+.risk-level.level-high { color: #d71920; font-size: 1.25em; }
+/* province: nearly black, a step lighter than the place name below it */
+.risk-item-place { color: #2b2b2b; }
 .risk-list .more-link { margin-top: 12px; }
 .risk-popup strong { display: block; margin: 4px 0 2px; font-size: calc(14px * var(--text-scale)); }
 .risk-popup p { margin: 4px 0; color: #444; font-size: calc(12px * var(--text-scale)); line-height: 1.45; }
@@ -1027,8 +1031,8 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .risk-hint { top: 22px; right: 10px; bottom: auto; left: auto; transform: none; font-size: calc(12px * var(--text-scale)); }
   .risk-legend { font-size: calc(12px * var(--text-scale)); }
   .risk-item { min-height: 56px; padding: 12px 0; }
-  .risk-item-copy small { font-size: calc(12px * var(--text-scale)); }
-  .risk-item-copy strong { font-size: calc(16px * var(--text-scale)); }
+  .risk-item-copy small { font-size: calc(14px * var(--text-scale)); }
+  .risk-item-copy strong { font-size: calc(18px * var(--text-scale)); }
   .risk-item-copy em { font-size: calc(14px * var(--text-scale)); }
   .risk-example-tag { font-size: calc(12px * var(--text-scale)); }
   .risk-popup strong { font-size: calc(16px * var(--text-scale)); }

@@ -103,7 +103,7 @@ function PointCard({ point, related, onClose }: { point: RiskPoint; related: Sto
     <div className="risk-card risk-popup" role="dialog" aria-label={point.name}>
       <button type="button" className="risk-card-close" onClick={onClose} aria-label="ปิด"><X size={16} /></button>
       {point.example && <span className="risk-example-tag">ข้อมูลตัวอย่าง</span>}
-      <span className="section-overline">{LEVELS[point.level].label} · รัศมี {point.radiusKm} กม.</span>
+      <span className="section-overline"><span className={`risk-level level-${point.level}`}>{LEVELS[point.level].label}</span> · รัศมี {point.radiusKm} กม.</span>
       <strong>{point.name}{point.province ? ` (${point.province})` : ''}</strong>
       <p className="risk-popup-issue">{point.issue}</p>
       {point.detail && <p>{point.detail}</p>}
@@ -349,7 +349,7 @@ export default function RiskMap() {
           <button type="button" key={point.id} className={`risk-item ${selected === point.id ? 'is-active' : ''}`} onClick={() => focusPoint(point)}>
             <span className={`risk-dot level-${point.level}`} aria-hidden="true" />
             <span className="risk-item-copy">
-              <small>{LEVELS[point.level].label} · {point.province ?? ''}</small>
+              <small><span className={`risk-level level-${point.level}`}>{LEVELS[point.level].label}</span> <span className="risk-item-place">{point.province ?? ''}</span></small>
               <strong>{point.name}</strong>
               <em>{point.issue}</em>
             </span>
