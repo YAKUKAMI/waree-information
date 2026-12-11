@@ -344,7 +344,7 @@ function StoryCard({ story, size = 'normal', rank }: { story: Story; size?: 'nor
           <h3>{story.title}</h3>
           {story.description && <p>{story.description}</p>}
           <div className="story-stats">
-            {story.views !== undefined ? <span><Eye size={12} /> {story.views}</span> : <span />}
+            {story.views !== undefined ? <span className="view-count"><Eye size={12} /> {story.views}</span> : <span />}
             <span className="read-more">อ่านต่อที่ต้นทาง <ArrowUpRight size={12} /></span>
           </div>
         </div>
@@ -371,7 +371,7 @@ function LeadStory({ story }: { story: Story }) {
           <StoryMeta story={story} />
           <h1>{story.title}</h1>
           <p>{story.description}</p>
-          <div className="story-stats">{story.views !== undefined ? <span><Eye size={13} /> {story.views}</span> : <span />}<span className="read-more">อ่านต่อที่ {storySource(story)} <ArrowUpRight size={13} /></span></div>
+          <div className="story-stats">{story.views !== undefined ? <span className="view-count"><Eye size={13} /> {story.views}</span> : <span />}<span className="read-more">อ่านต่อที่ {storySource(story)} <ArrowUpRight size={13} /></span></div>
         </div>
       </a>
     </motion.article>
@@ -460,7 +460,7 @@ function CompactStoryRow({ story }: { story: Story }) {
   return (
     <a className={`compact-story-row${story.image ? '' : ' is-text'}`} {...storyLinkProps(story)}>
       {story.image && <StoryVisual story={story} loading="lazy" />}
-      <span><small>{storySource(story)} · {story.category}</small><strong>{story.title}</strong><em>{story.views !== undefined ? <><Eye size={11} /> {story.views}</> : story.time}</em></span>
+      <span><small>{storySource(story)} · {story.category}</small><strong>{story.title}</strong><em>{story.views !== undefined ? <span className="view-count"><Eye size={11} /> {story.views}</span> : story.time}</em></span>
       <ArrowUpRight className="compact-arrow" size={15} />
     </a>
   )

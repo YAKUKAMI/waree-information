@@ -369,6 +369,8 @@
 .compact-story-row small { color: #8d8d8d; font-size: 8px; font-weight: 760; letter-spacing: .55px; }
 .compact-story-row strong { font-size: 10px; font-weight: 500; line-height: 1.35; }
 .compact-story-row em { display: inline-flex; align-items: center; gap: 4px; color: #aaa; font-size: 8px; font-style: normal; }
+.view-count { color: #e3333c; }
+.compact-story-row .view-count { display: inline-flex; align-items: center; gap: 4px; }
 .compact-story-row:hover strong { color: var(--accent); }
 .compact-arrow { color: #a2a2a2; }
 .side-note { padding: 17px; background: #f1f1f0; }
