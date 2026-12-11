@@ -11,12 +11,16 @@ import {
   ArrowRight,
   ArrowUpRight,
   Clock3,
+  Droplets,
+  FlaskConical,
   Eye,
   Menu,
   Newspaper,
   Play,
   Search,
+  Sun,
   UserRound,
+  Waves,
   X,
 } from 'lucide-react'
 import { navItems, type Story, SOURCE_PLACEHOLDER } from './data/homepage'
@@ -303,23 +307,33 @@ function StoryVisual({
   loading?: 'eager' | 'lazy'
   fetchPriority?: 'high' | 'low' | 'auto'
 }) {
-  if (!story.image) {
-    return (
-      <div className={`story-image-placeholder ${className}`} aria-hidden="true">
-        <span>รอเพิ่มรูป<br />ที่เกี่ยวกับน้ำ</span>
-      </div>
-    )
-  }
+  if (!story.image) return <CategoryArt story={story} className={className} />
+  return <RemoteImage story={story} className={className} src={story.image} loading={loading} fetchPriority={fetchPriority} />
+}
 
-  return <RemoteImage className={className} src={story.image} loading={loading} fetchPriority={fetchPriority} />
+// Stories without a usable photo get an illustration for their category, clearly labelled as one.
+const CATEGORY_ART: Record<string, { icon: typeof Waves; tone: string }> = {
+  'มลพิษทางน้ำ': { icon: FlaskConical, tone: 'pollution' },
+  'น้ำท่วม': { icon: Waves, tone: 'flood' },
+  'ภัยแล้ง': { icon: Sun, tone: 'drought' },
+  'น้ำประปา-น้ำดื่ม': { icon: Droplets, tone: 'tap' },
+}
+
+function CategoryArt({ story, className }: { story: Story; className: string }) {
+  const art = CATEGORY_ART[story.category] ?? { icon: Droplets, tone: 'source' }
+  const Icon = art.icon
+  return (
+    <div className={`story-image-placeholder story-art tone-${art.tone} ${className}`} aria-hidden="true">
+      <Icon className="story-art-icon" strokeWidth={1.4} />
+      <span className="story-art-label">ภาพประกอบ · {story.category}</span>
+    </div>
+  )
 }
 
 /** News-site images are hot-linked; if one fails even through the proxy, show the placeholder instead. */
-function RemoteImage({ src, className, loading, fetchPriority }: { src: string; className: string; loading: 'eager' | 'lazy'; fetchPriority?: 'high' | 'low' | 'auto' }) {
+function RemoteImage({ story, src, className, loading, fetchPriority }: { story: Story; src: string; className: string; loading: 'eager' | 'lazy'; fetchPriority?: 'high' | 'low' | 'auto' }) {
   const image = useHotlinkedImage(src)
-  if (image.failed) {
-    return <div className={`story-image-placeholder ${className}`} aria-hidden="true"><span>ไม่มีรูป</span></div>
-  }
+  if (image.failed) return <CategoryArt story={story} className={className} />
   return <img className={className} src={image.src} alt="" loading={loading} fetchPriority={fetchPriority} referrerPolicy="no-referrer" decoding="async" onError={image.onError} />
 }
 
@@ -327,7 +341,7 @@ function StoryCard({ story, size = 'normal', rank }: { story: Story; size?: 'nor
   const reduceMotion = useReducedMotion()
   return (
     <motion.article
-      className={`story-card story-${size}${story.image ? '' : ' is-text'}`}
+      className={`story-card story-${size}`}
       initial={reduceMotion ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
@@ -335,12 +349,10 @@ function StoryCard({ story, size = 'normal', rank }: { story: Story; size?: 'nor
       whileHover={reduceMotion ? undefined : { y: -4 }}
     >
       <a {...storyLinkProps(story)} className="story-link">
-        {story.image && (
-          <div className="story-image-wrap">
-            <StoryVisual story={story} loading="lazy" />
-            {size === 'large' && <span className="image-mark">{storySource(story)}</span>}
-          </div>
-        )}
+        <div className="story-image-wrap">
+          <StoryVisual story={story} loading="lazy" />
+          {size === 'large' && <span className="image-mark">{storySource(story)}</span>}
+        </div>
         <div className="story-copy">
           <StoryMeta story={story} />
           <h3>{story.title}</h3>
@@ -393,9 +405,9 @@ function LatestList() {
       <div className="latest-heading-row"><h2 id="latest-heading">LATEST</h2><span>{status === 'live' && updatedAt ? `อัปเดต ${timeAgo(updatedAt)}` : 'รอเพิ่มข่าวเกี่ยวกับน้ำ'}</span></div>
       <div className="latest-list">
         {visibleStories.map((story, index) => (
-          <a className={`latest-item${story.image ? '' : ' is-text'}`} {...storyLinkProps(story)} key={`${story.id}-latest`}>
+          <a className="latest-item" {...storyLinkProps(story)} key={`${story.id}-latest`}>
             <span className="latest-number">{String(index + 1).padStart(2, '0')}</span>
-            {story.image && <StoryVisual story={story} loading="lazy" />}
+            <StoryVisual story={story} loading="lazy" />
             <span className="latest-copy"><span>{storySource(story)} · {story.category}</span><strong>{story.title}</strong><small>{story.time}</small></span>
           </a>
         ))}
@@ -495,8 +507,8 @@ function EditorialSection({ id, title, stories, featured = false }: { id: string
 
 function CompactStoryRow({ story }: { story: Story }) {
   return (
-    <a className={`compact-story-row${story.image ? '' : ' is-text'}`} {...storyLinkProps(story)}>
-      {story.image && <StoryVisual story={story} loading="lazy" />}
+    <a className="compact-story-row" {...storyLinkProps(story)}>
+      <StoryVisual story={story} loading="lazy" />
       <span><small>{storySource(story)} · {story.category}</small><strong>{story.title}</strong><em>{story.views !== undefined ? <span className="view-count"><Eye size={11} /> {story.views}</span> : story.time}</em></span>
       <ArrowUpRight className="compact-arrow" size={15} />
     </a>
