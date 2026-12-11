@@ -269,7 +269,9 @@
 .story-art.tone-drought { --art-a: #f8f0e2; --art-b: #ead6b4; --art-glow: rgb(214 150 70 / 30%); --art-ink: #9a6a2c; }
 .story-art.tone-tap { --art-a: #eef6f8; --art-b: #cfe5ea; --art-glow: rgb(80 170 190 / 28%); --art-ink: #33808f; }
 .story-art.tone-source { --art-a: #f1f6f5; --art-b: #dce9e8; --art-glow: rgb(145 193 194 / 38%); --art-ink: #4c696c; }
-.latest-item .story-art .story-art-label, .compact-story-row .story-art .story-art-label, .story-compact .story-art .story-art-label { display: none; }
+.image-related-label { position: absolute; left: 8px; bottom: 8px; z-index: 1; padding: 3px 7px; background: rgb(255 255 255 / 82%); color: #333; font-size: calc(9px * var(--text-scale)); font-weight: 700; }
+.latest-item .story-art .story-art-label, .compact-story-row .story-art .story-art-label, .story-compact .story-art .story-art-label,
+.latest-item .image-related-label, .compact-story-row .image-related-label, .story-compact .image-related-label { display: none; }
 /* compact cards put the picture on the left, so the share button sits on the picture's corner */
 .story-compact .share-wrap { left: 6px; right: auto; top: 6px; }
 .story-compact .share-button { width: 28px; height: 28px; }
@@ -365,6 +367,10 @@
 .follow-strip { display: flex; align-items: center; justify-content: center; gap: 25px; min-height: 54px; margin: 30px 0 18px; padding: 8px 16px; background: #f2f2f2; }
 .follow-strip > span { font-size: calc(9px * var(--text-scale)); font-weight: 780; letter-spacing: 1px; }
 .follow-icons { display: flex; gap: 7px; }
+/* the strip sits in the dark footer, between the links and the bottom line */
+.site-footer .follow-strip { margin: 0 0 18px; padding: 16px 0; border-top: 1px solid #393939; background: none; color: #fff; }
+.site-footer .membership-link { color: #111; background: #fff; }
+.site-footer .membership-link:hover { color: #fff; background: var(--accent); }
 .membership-link { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px; color: #fff; background: #191919; text-decoration: none; font-size: calc(8px * var(--text-scale)); font-weight: 730; letter-spacing: .8px; }
 .membership-link:hover { background: var(--accent); }
 .membership-link { border: 0; font-family: inherit; cursor: pointer; }
@@ -922,16 +928,14 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .risk-map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 24px; align-items: stretch; }
 /* isolation keeps the legend's and card's z-indexes inside the map, below header popovers */
 .risk-map-frame { position: relative; isolation: isolate; min-height: 600px; overflow: hidden; }
-.risk-map-svg { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; user-select: none; }
-.risk-map-svg:active { cursor: grabbing; }
-.risk-land-edge { fill: #9fc095; stroke: #9fc095; stroke-width: 1; }
-.risk-land-edge:first-of-type { fill: #86a97b; stroke: #86a97b; }
-.risk-province { fill: #d6eccd; stroke: #7fa873; stroke-width: 1.1; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: fill .2s; }
-/* the picked province (with its rivers) lifts off the slab */
-.risk-lift { transform: translateY(-7px); filter: drop-shadow(0 9px 4px rgb(0 0 0 / 22%)); animation: risk-lift-up .35s cubic-bezier(.3, 1.6, .5, 1) both; }
-@keyframes risk-lift-up { from { transform: none; filter: none; } }
-.risk-province:hover { fill: #c6e3bb; }
-.risk-rivers path { fill: none; stroke: #3d8fd1; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.risk-map-canvas { position: absolute; inset: 0; cursor: grab; user-select: none; }
+.risk-map-canvas:active { cursor: grabbing; }
+.risk-map-canvas canvas { display: block; width: 100%; height: 100%; }
+.risk-no-3d { position: absolute; inset: 40% 20px auto; text-align: center; }
+/* pins are drawn over the 3D canvas, each in its own small svg with the pin's tip at (left, top) */
+.risk-pins { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.risk-pin-svg { position: absolute; width: 72px; height: 60px; overflow: visible; transform: translate(-50%, -80%); pointer-events: none; }
+.risk-pin { pointer-events: auto; }
 .risk-legend-river { width: 16px; height: 3px; border-radius: 2px; background: #3d8fd1; }
 .risk-pin { cursor: pointer; outline: none; }
 .risk-pin-shadow { fill: rgb(0 0 0 / 22%); }
@@ -962,8 +966,7 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .risk-map-frame .risk-slab, .risk-map-frame .risk-pin-drop { opacity: 1 !important; animation: none !important; }
   .risk-map-frame .risk-pin-float, .risk-map-frame .risk-pin-shadow, .risk-map-frame .risk-pin-pulse { animation: none !important; }
-  .risk-province, .risk-pin-lift { transition: none; }
-  .risk-lift { animation: none; }
+  .risk-pin-lift { transition: none; }
 }
 .risk-reset {
   position: absolute; left: 50%; bottom: 14px; z-index: 2; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 7px;

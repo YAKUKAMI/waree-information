@@ -308,7 +308,8 @@ function StoryVisual({
   fetchPriority?: 'high' | 'low' | 'auto'
 }) {
   if (!story.image) return <CategoryArt story={story} className={className} />
-  return <RemoteImage story={story} className={className} src={story.image} loading={loading} fetchPriority={fetchPriority} />
+  const image = <RemoteImage story={story} className={className} src={story.image} loading={loading} fetchPriority={fetchPriority} />
+  return story.imageRelated ? <>{image}<span className="image-related-label">ภาพจากข่าวที่เกี่ยวข้อง</span></> : image
 }
 
 // Stories without a usable photo get an illustration for their category, clearly labelled as one.
@@ -740,12 +741,6 @@ function App() {
             </aside>
           </section>
 
-          <div className="follow-strip">
-            <span>FOLLOW US</span>
-            <SocialIcons className="follow-icons" />
-            <button type="button" className="membership-link" onClick={openMembership}>MEMBERSHIP <ArrowUpRight size={13} /></button>
-          </div>
-
           <PromoCarousel initialIndex={1} />
           <div className="content-columns">
             <div className="primary-content">
@@ -771,6 +766,11 @@ function App() {
         </main>}
         <footer className="site-footer" id="footer">
           <div className="footer-main"><Brand /><p>ศูนย์รวมข่าวสารและข้อมูลสถานการณ์น้ำ</p><div className="footer-links"><a href="#risk-map">Map</a><a href="#news">News</a><a href="#video">Video</a><a href="#poll">Poll</a></div></div>
+          <div className="follow-strip">
+            <span>FOLLOW US</span>
+            <SocialIcons className="follow-icons" />
+            <button type="button" className="membership-link" onClick={openMembership}>MEMBERSHIP <ArrowUpRight size={13} /></button>
+          </div>
           <div className="footer-bottom"><span>© 2026 · WAREE information</span><span>WATER NEWS &amp; INFORMATION</span><span>แผนที่: เส้นจังหวัด © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>, geoBoundaries · แม่น้ำ Natural Earth, OpenStreetMap</span><a href={`${import.meta.env.BASE_URL}privacy.html`}>นโยบายความเป็นส่วนตัว</a><a href="#home">BACK TO TOP <ArrowRight size={13} /></a></div>
         </footer>
       </div>

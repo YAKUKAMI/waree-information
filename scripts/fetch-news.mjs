@@ -211,7 +211,7 @@ for (const story of [...previous, ...fresh]) {
   const key = normalizeUrl(story.url)
   const old = byUrl.get(key)
   // keep the first-seen time, but take newer text and any image we did not have before
-  byUrl.set(key, old ? { ...old, ...story, image: story.image ?? old.image, firstSeenAt: old.firstSeenAt } : { ...story, firstSeenAt: story.firstSeenAt ?? new Date().toISOString() })
+  byUrl.set(key, old ? { ...old, ...story, image: story.image ?? old.image, imageRelated: story.image ? story.imageRelated : old.imageRelated, firstSeenAt: old.firstSeenAt } : { ...story, firstSeenAt: story.firstSeenAt ?? new Date().toISOString() })
 }
 
 // ---------- 3. drop near-duplicate headlines across outlets ----------
@@ -229,7 +229,7 @@ for (const story of sorted) {
   if (dupIndex >= 0) {
     const kept = unique[dupIndex]
     kept.alsoReportedBy = [...new Set([...(kept.alsoReportedBy ?? []), story.source])].filter((n) => n !== kept.source)
-    if (!kept.image && story.image) kept.image = story.image
+    if (!kept.image && story.image) { kept.image = story.image; kept.imageRelated = story.imageRelated }
     continue
   }
   unique.push(story)
@@ -294,6 +294,34 @@ if (config.fetchArticleImages !== false) {
     story.imageChecked = true
   })
   if (missing.length) report.push(`  Google News stories matched through Bing News for images: ${missing.length}, found ${found}`)
+}
+
+// ---------- 4c. still no picture: borrow one from another report of the same news ----------
+// Bing News results for the headline are reports of the same event; the closest one's picture is
+// used and the story is marked imageRelated, so the site labels it as a picture from a related report.
+
+if (config.fetchArticleImages !== false) {
+  const missing = items.filter((s) => !s.image && !s.relatedChecked).slice(0, config.maxArticlePagesPerRun ?? 40)
+  let found = 0
+  await mapLimit(missing, 2, async (story) => {
+    try {
+      const search = `https://www.bing.com/news/search?q=${encodeURIComponent(headline(story.title).slice(0, 100))}&format=rss`
+      const { body } = await fetchText(search, 'application/rss+xml,application/xml')
+      const results = asArray(parser.parse(body)?.rss?.channel?.item)
+        .map((r) => ({ link: new URL(text(r.link)).searchParams.get('url'), similarity: titleSimilarity(text(r.title), story.title) }))
+        .filter((r) => r.link && r.similarity >= 0.45)
+        .sort((a, b) => b.similarity - a.similarity)
+      for (const r of results.slice(0, 3)) {
+        const page = await fetchText(r.link, 'text/html,application/xhtml+xml').catch(() => null)
+        const image = page && imageFromHtml(page.body, page.finalUrl)
+        if (image) { story.image = image; story.imageRelated = true; found++; break }
+      }
+    } catch {
+      /* search unavailable: keep the category illustration */
+    }
+    story.relatedChecked = true
+  })
+  if (missing.length) report.push(`  pictures borrowed from related reports: ${missing.length} tried, found ${found}`)
 }
 
 for (const story of items) {
