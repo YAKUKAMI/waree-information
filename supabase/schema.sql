@@ -160,6 +160,54 @@ create or replace view public.site_totals with (security_invoker = true) as
 
 revoke all on public.daily_visits, public.site_totals from public, anon, authenticated;
 
+-- ---------------------------------------------------------------------------
+-- Story read-through counts shown on the news cards: one count per browser per story per day
+-- (Bangkok time) when a reader opens the original article. Same random visitor id as site_visits;
+-- anyone can call record_story_click(), so the numbers are a rough guide, not an audited count.
+
+create table if not exists public.story_clicks (
+  story_url text not null check (story_url ~ '^https?://' and char_length(story_url) <= 600),
+  day date not null default ((now() at time zone 'Asia/Bangkok')::date),
+  visitor_id uuid not null,
+  primary key (story_url, day, visitor_id)
+);
+
+alter table public.story_clicks enable row level security;
+revoke all on public.story_clicks from public, anon, authenticated;
+
+-- true when this call added to the count (false for a repeat today or a malformed link)
+create or replace function public.record_story_click(story text, visitor uuid)
+returns boolean
+language sql
+security definer
+set search_path = ''
+as $$
+  with added as (
+    insert into public.story_clicks (story_url, visitor_id)
+    select story, visitor where story ~ '^https?://' and char_length(story) <= 600
+    on conflict do nothing
+    returning 1
+  )
+  select exists (select 1 from added)
+$$;
+
+create or replace function public.story_views(stories text[])
+returns table (story_url text, views bigint)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select c.story_url, count(*) from public.story_clicks c
+  where c.story_url = any (stories[1:500])
+  group by c.story_url
+$$;
+
+revoke all on function public.record_story_click(text, uuid) from public, anon, authenticated, service_role;
+revoke all on function public.story_views(text[]) from public, anon, authenticated, service_role;
+grant execute on function public.record_story_click(text, uuid) to anon, authenticated;
+grant execute on function public.story_views(text[]) to anon, authenticated;
+
 -- Community poll ("what should the state do about water"): fixed questions defined in
 -- src/components/CommunityPoll.tsx. One vote per signed-in account per question.
 -- Everyone sees totals through community_results(); who voted for what stays private.

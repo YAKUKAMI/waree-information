@@ -20,7 +20,7 @@ import {
   X,
 } from 'lucide-react'
 import { navItems, type Story, SOURCE_PLACEHOLDER } from './data/homepage'
-import { NewsContext, timeAgo, useLiveNews, useNews } from './data/liveNews'
+import { type LiveNewsState, NewsContext, timeAgo, useLiveNews, useNews } from './data/liveNews'
 import { useAuth } from './lib/auth'
 import { community } from './lib/community'
 import MemberPanel from './components/MemberPanel'
@@ -599,8 +599,48 @@ function readAllNewsRoute(): string | null | undefined {
   return undefined
 }
 
+const compactCount = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 })
+
+/** Shows how many readers opened each story's original article, and counts clicks on any story link. */
+function useStoryViews(live: LiveNewsState): LiveNewsState {
+  const [views, setViews] = useState<Record<string, number>>({})
+  const { sections } = live
+  const urlKey = useMemo(() => [...new Set([...sections.all, ...sections.videos].flatMap((s) => (s.url ? [s.url] : [])))].join('\n'), [sections])
+  useEffect(() => {
+    if (!urlKey) return
+    let cancelled = false
+    community.storyViews(urlKey.split('\n')).then((v) => { if (!cancelled) setViews(v) }, () => { /* counts are optional */ })
+    return () => { cancelled = true }
+  }, [urlKey])
+  useEffect(() => {
+    const urls = new Set(urlKey.split('\n'))
+    // story links open the source in a new tab, so this page stays and can count the click (left or middle button)
+    const onClick = (e: MouseEvent) => {
+      if (e.button > 1) return
+      const href = (e.target as Element).closest('a[href]')?.getAttribute('href')
+      if (!href || !urls.has(href)) return
+      void community.recordStoryClick(href).then((added) => { if (added) setViews((v) => ({ ...v, [href]: (v[href] ?? 0) + 1 })) })
+    }
+    document.addEventListener('click', onClick)
+    document.addEventListener('auxclick', onClick)
+    return () => { document.removeEventListener('click', onClick); document.removeEventListener('auxclick', onClick) }
+  }, [urlKey])
+  return useMemo(() => {
+    const add = (s: Story) => (s.url && views[s.url] ? { ...s, views: compactCount.format(views[s.url]) } : s)
+    return {
+      ...live,
+      sections: {
+        ...sections,
+        lead: add(sections.lead), featured: sections.featured.map(add), latest: sections.latest.map(add), news: sections.news.map(add),
+        pop: sections.pop.map(add), life: sections.life.map(add), wealth: sections.wealth.map(add), editors: sections.editors.map(add),
+        opinion: sections.opinion.map(add), topic: sections.topic && add(sections.topic), videos: sections.videos.map(add), all: sections.all.map(add),
+      },
+    }
+  }, [live, sections, views])
+}
+
 function App() {
-  const live = useLiveNews()
+  const live = useStoryViews(useLiveNews())
   const { sections } = live
   useEffect(() => { void community.recordVisit() }, [])
   const [allNews, setAllNews] = useState(readAllNewsRoute)

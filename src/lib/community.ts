@@ -50,6 +50,11 @@ export interface CommunityBackend {
   vote(pollId: string, optionId: string): Promise<void>
   /** Count this browser once per day for the owner's visitor totals; never throws. */
   recordVisit(): Promise<void>
+  /** Count this browser once per story per day as having opened the original article.
+   * Resolves true only when this click added to the count; never throws. */
+  recordStoryClick(url: string): Promise<boolean>
+  /** Read-through counts for these story links: url → count. Missing urls have no clicks. */
+  storyViews(urls: string[]): Promise<Record<string, number>>
   /** Send a message to the site owner (stored for the owner only). */
   sendContact(message: ContactMessage): Promise<void>
   communityResults(): Promise<CommunityTally>
@@ -209,6 +214,21 @@ class SupabaseBackend implements CommunityBackend {
     }
   }
 
+  async recordStoryClick(url: string) {
+    try {
+      const { data } = await (await this.client).rpc('record_story_click', { story: url, visitor: visitorId() })
+      return data === true
+    } catch {
+      return false // counting clicks must never break the page
+    }
+  }
+
+  async storyViews(urls: string[]) {
+    const { data, error } = await (await this.client).rpc('story_views', { stories: urls })
+    if (error) throw new Error(error.message)
+    return Object.fromEntries(((data ?? []) as { story_url: string; views: number }[]).map((r) => [r.story_url, Number(r.views)]))
+  }
+
   async sendContact(m: ContactMessage) {
     const problem = validateContact(m)
     if (problem) throw new Error(problem)
@@ -254,6 +274,7 @@ type DemoStore = {
 const DEMO_KEY = 'waree.demo.community'
 const DEMO_SESSION = 'waree.demo.session'
 const DEMO_COMMUNITY_KEY = 'waree.demo.community-votes'
+const DEMO_CLICKS_KEY = 'waree.demo.story-clicks'
 
 const storage = {
   get(key: string) { try { return window.localStorage.getItem(key) } catch { return null } },
@@ -376,6 +397,25 @@ class DemoBackend implements CommunityBackend {
   }
 
   async recordVisit() { /* demo mode has no owner dashboard */ }
+
+  // story clicks in this browser: url → days it was counted
+  private clickStore(): Record<string, string[]> {
+    try { return JSON.parse(storage.get(DEMO_CLICKS_KEY) ?? '{}') } catch { return {} }
+  }
+
+  async recordStoryClick(url: string) {
+    const store = this.clickStore()
+    const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' })
+    if (store[url]?.includes(today)) return false
+    ;(store[url] ??= []).push(today)
+    storage.set(DEMO_CLICKS_KEY, JSON.stringify(store))
+    return true
+  }
+
+  async storyViews(urls: string[]) {
+    const store = this.clickStore()
+    return Object.fromEntries(urls.filter((u) => store[u]?.length).map((u) => [u, store[u].length]))
+  }
 
   async sendContact(m: ContactMessage) {
     const problem = validateContact(m)
