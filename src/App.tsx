@@ -771,7 +771,7 @@ function App() {
         </main>}
         <footer className="site-footer" id="footer">
           <div className="footer-main"><Brand /><p>ศูนย์รวมข่าวสารและข้อมูลสถานการณ์น้ำ</p><div className="footer-links"><a href="#risk-map">Map</a><a href="#news">News</a><a href="#video">Video</a><a href="#poll">Poll</a></div></div>
-          <div className="footer-bottom"><span>© 2026 · WAREE information</span><span>WATER NEWS &amp; INFORMATION</span><a href={`${import.meta.env.BASE_URL}privacy.html`}>นโยบายความเป็นส่วนตัว</a><a href="#home">BACK TO TOP <ArrowRight size={13} /></a></div>
+          <div className="footer-bottom"><span>© 2026 · WAREE information</span><span>WATER NEWS &amp; INFORMATION</span><span>แผนที่: เส้นจังหวัด © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>, geoBoundaries · แม่น้ำ Natural Earth, OpenStreetMap</span><a href={`${import.meta.env.BASE_URL}privacy.html`}>นโยบายความเป็นส่วนตัว</a><a href="#home">BACK TO TOP <ArrowRight size={13} /></a></div>
         </footer>
       </div>
       <a className="back-to-top" href="#home" aria-label="กลับขึ้นด้านบน"><ArrowRight size={16} /></a>

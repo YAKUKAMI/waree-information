@@ -975,8 +975,6 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   padding: 14px 16px; background: #fff; box-shadow: 0 10px 30px rgb(0 0 0 / 16%);
 }
 .risk-card-close { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 32px; height: 32px; border: 0; background: none; color: #555; cursor: pointer; }
-.risk-credit { position: absolute; right: 8px; bottom: 6px; z-index: 1; color: #888; font-size: calc(9px * var(--text-scale)); }
-.risk-credit a { color: inherit; }
 .risk-legend {
   position: absolute; left: 10px; bottom: 10px; z-index: 500; display: flex; flex-wrap: wrap; gap: 6px 12px;
   padding: 7px 10px; background: rgb(255 255 255 / 92%); font-size: calc(10px * var(--text-scale)); font-weight: 700; color: #333;
@@ -1027,7 +1025,6 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .risk-map-frame { min-height: 520px; margin-inline: -18px; }
   .risk-reset { top: 10px; right: 10px; bottom: auto; left: auto; transform: none; min-height: 44px; font-size: calc(13px * var(--text-scale)); }
   .risk-hint { top: 22px; right: 10px; bottom: auto; left: auto; transform: none; font-size: calc(12px * var(--text-scale)); }
-  .risk-credit { bottom: auto; top: 4px; left: 10px; right: auto; }
   .risk-legend { font-size: calc(12px * var(--text-scale)); }
   .risk-item { min-height: 56px; padding: 12px 0; }
   .risk-item-copy small { font-size: calc(12px * var(--text-scale)); }

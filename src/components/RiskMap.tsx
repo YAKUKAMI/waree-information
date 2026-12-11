@@ -337,7 +337,6 @@ export default function RiskMap() {
           ))}
           <span><b className="risk-legend-river" />แม่น้ำ</span>
         </div>
-        <small className="risk-credit">เส้นจังหวัด © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>, geoBoundaries · แม่น้ำ Natural Earth, OpenStreetMap</small>
       </div>
       <aside className="risk-list">
         <div className="risk-list-head">
