@@ -904,7 +904,9 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .risk-map-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .risk-land-edge { fill: #b3b6b6; stroke: #b3b6b6; stroke-width: 1; }
 .risk-land-edge:first-of-type { fill: #9a9d9d; stroke: #9a9d9d; }
-.risk-province { fill: #f4f3ef; stroke: #fff; stroke-width: .7; stroke-linejoin: round; transition: fill .2s; }
+.risk-province { fill: #f4f3ef; stroke: #fff; stroke-width: .7; stroke-linejoin: round; transition: fill .2s, transform .3s cubic-bezier(.3, 1.6, .5, 1), filter .3s; }
+/* the picked province lifts off the slab */
+.risk-province.is-active { transform: translateY(-7px); filter: drop-shadow(0 9px 4px rgb(0 0 0 / 22%)); }
 .risk-province:hover { fill: #e9e8e2; }
 .risk-pin { cursor: pointer; outline: none; }
 .risk-pin-shadow { fill: rgb(0 0 0 / 22%); }
@@ -915,6 +917,28 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .risk-pin-count { fill: #fff; font-size: 9px; font-weight: 800; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
 .risk-pin.level-watch .risk-pin-count { fill: #d71920; }
 .risk-pin:hover .risk-pin-body, .risk-pin:focus-visible .risk-pin-body, .risk-pin.is-active .risk-pin-body { stroke: #171717; }
+.risk-pin-pulse, .risk-pin-shadow, .risk-pin-float, .risk-pin-lift, .risk-pin-drop { transform-box: fill-box; transform-origin: 50% 100%; }
+.risk-pin-pulse, .risk-pin-shadow { transform-origin: center; }
+.risk-pin-pulse { fill: none; stroke: #d71920; stroke-width: 1.4; opacity: 0; }
+.risk-pin-lift { transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.risk-pin:hover .risk-pin-lift, .risk-pin:focus-visible .risk-pin-lift, .risk-pin.is-active .risk-pin-lift { transform: translateY(-5px) scale(1.15); }
+/* intro: the slab rises into place, then pins drop in one by one; afterwards pins bob and high-risk pins send out ripples */
+.risk-map-frame:not(.is-shown) .risk-slab, .risk-map-frame:not(.is-shown) .risk-pin-drop { opacity: 0; }
+.risk-map-frame.is-shown .risk-slab { animation: risk-rise .9s cubic-bezier(.2, .8, .2, 1) both; }
+.risk-map-frame.is-shown .risk-pin-drop { animation: risk-drop .7s cubic-bezier(.3, 1.5, .5, 1) both; }
+.risk-map-frame.is-shown .risk-pin-float { animation: risk-float 2.6s ease-in-out infinite alternate; }
+.risk-map-frame.is-shown .risk-pin-shadow { animation: risk-shadow 2.6s ease-in-out infinite alternate; }
+.risk-map-frame.is-shown .risk-pin-pulse { animation: risk-pulse 2.2s ease-out 1.4s infinite; }
+@keyframes risk-rise { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
+@keyframes risk-drop { 0% { opacity: 0; transform: translateY(-70px); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes risk-float { to { transform: translateY(-4px); } }
+@keyframes risk-shadow { to { transform: scale(.75); opacity: .6; } }
+@keyframes risk-pulse { from { opacity: .7; transform: scale(.6); } to { opacity: 0; transform: scale(2.6); } }
+@media (prefers-reduced-motion: reduce) {
+  .risk-map-frame .risk-slab, .risk-map-frame .risk-pin-drop { opacity: 1 !important; animation: none !important; }
+  .risk-map-frame .risk-pin-float, .risk-map-frame .risk-pin-shadow, .risk-map-frame .risk-pin-pulse { animation: none !important; }
+  .risk-province, .risk-pin-lift { transition: none; }
+}
 .risk-reset {
   position: absolute; left: 50%; bottom: 14px; z-index: 2; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 7px;
   border: 0; padding: 11px 14px; background: #171717; color: #fff; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer;

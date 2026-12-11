@@ -112,6 +112,17 @@ export default function RiskMap() {
   }, [])
   useEffect(() => () => cancelAnimationFrame(frameRef.current), [])
 
+  // play the intro (slab rises, pins drop in) the first time the map scrolls into view
+  const mapFrame = useRef<HTMLDivElement | null>(null)
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    const el = mapFrame.current
+    if (!el) return
+    const io = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setShown(true); io.disconnect() } }, { threshold: 0.25 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
   const points = useMemo(
     () => [...(data?.points ?? [])]
       .filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lng) && p.radiusKm > 0 && p.level in LEVELS)
@@ -175,25 +186,28 @@ export default function RiskMap() {
 
   const showCountry = () => { setSelected(null); animateTo(FULL) }
   const selectedPoint = points.find((p) => p.id === selected)
+  const selectedProvince = selectedPoint ? provinceOf(selectedPoint) : -1
   const pinScale = zoom
 
   const hasExamples = points.some((p) => p.example)
 
   return (
     <div className="risk-map-layout">
-      <div className="risk-map-frame">
+      <div className={`risk-map-frame${shown ? ' is-shown' : ''}`} ref={mapFrame}>
         <svg className="risk-map-svg" viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`} role="group" aria-label="แผนที่จุดเสี่ยงคุณภาพน้ำ">
           <defs>
             <g id="risk-land">{provinceMap.provinces.map((p) => <path d={p.d} key={p.name} />)}</g>
           </defs>
-          <g transform={`scale(1 ${TILT})`}>
+          {/* CSS animates the outer group; the inner one keeps its tilt attribute */}
+          <g className="risk-slab"><g transform={`scale(1 ${TILT})`}>
             {Array.from({ length: DEPTH / EDGE_STEP }, (_, i) => <use href="#risk-land" className="risk-land-edge" transform={`translate(0 ${(DEPTH - i * EDGE_STEP) / TILT})`} key={i} />)}
-            {provinceMap.provinces.map((p, i) => {
+            {/* the picked province is drawn last so it can lift above its neighbours */}
+            {provinceMap.provinces.map((p, i) => [p, i] as const).sort(([, a], [, b]) => Number(a === selectedProvince) - Number(b === selectedProvince)).map(([p, i]) => {
               const level = provinceLevel.get(i)
-              return <path d={p.d} key={p.name} className="risk-province" style={level ? { fill: tinted(LEVELS[level].tint) } : undefined}><title>{p.name}</title></path>
+              return <path d={p.d} key={p.name} className={`risk-province${i === selectedProvince ? ' is-active' : ''}`} style={level ? { fill: tinted(LEVELS[level].tint) } : undefined}><title>{p.name}</title></path>
             })}
-          </g>
-          {pins.map((pin) => {
+          </g></g>
+          {pins.map((pin, index) => {
             const top = pin.points[0]
             const label = pin.points.length > 1 ? `${pin.points.length} จุดเสี่ยง` : `${top.name}: ${top.issue}`
             const active = pin.points.some((p) => p.id === selected)
@@ -206,9 +220,16 @@ export default function RiskMap() {
                 onClick={() => openPin(pin)}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPin(pin) } }}
               >
-                <ellipse className="risk-pin-shadow" cx="0" cy="0" rx="7" ry="2.6" />
-                <path className="risk-pin-body" d="M0 0C-2.5-5-10-10.5-10-18.5a10 10 0 1 1 20 0C10-10.5 2.5-5 0 0Z" />
-                <text className="risk-pin-count" x="0" y="-14.6">{String(pin.points.length).padStart(2, '0')}</text>
+                {top.level === 'high' && <ellipse className="risk-pin-pulse" cx="0" cy="0" rx="9" ry="3.4" />}
+                <g className="risk-pin-drop" style={{ animationDelay: `${0.45 + index * 0.12}s` }}>
+                  <ellipse className="risk-pin-shadow" cx="0" cy="0" rx="7" ry="2.6" style={{ animationDelay: `${index * -0.4}s` }} />
+                  <g className="risk-pin-float" style={{ animationDelay: `${index * -0.4}s` }}>
+                    <g className="risk-pin-lift">
+                      <path className="risk-pin-body" d="M0 0C-2.5-5-10-10.5-10-18.5a10 10 0 1 1 20 0C10-10.5 2.5-5 0 0Z" />
+                      <text className="risk-pin-count" x="0" y="-14.6">{String(pin.points.length).padStart(2, '0')}</text>
+                    </g>
+                  </g>
+                </g>
               </g>
             )
           })}
