@@ -597,12 +597,48 @@ if (config.fetchArticleImages !== false) {
   })
 }
 
+// ---------- 6c. journals and newsletters (วารสาร/จุลสาร) ----------
+// Agencies issue these rarely and many only as PDFs, so there is no age limit: hand-picked links from `journalLinks`
+// plus whatever the agency feeds in `journalFeeds` list (their search feeds for "วารสาร", "จดหมายข่าว"...).
+
+const freshJournals = []
+await mapLimit(config.journalFeeds ?? [], 2, async (site) => {
+  try {
+    const { body } = await fetchText(site.url, 'application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.5')
+    const entries = asArray(parser.parse(body)?.rss?.channel?.item)
+    let kept = 0
+    for (const item of entries) {
+      const title = stripHtml(text(item.title))
+      const link = text(item.link)
+      const published = new Date(text(item.pubDate))
+      if (!title || !link || !containsAny(title, config.journalKeywords ?? []) || Number.isNaN(published.getTime())) continue
+      freshJournals.push({ title, url: link.trim(), source: site.name, publishedAt: published.toISOString() })
+      kept++
+    }
+    report.push(`✓ Journals ${site.name}: ${entries.length} posts, ${kept} issues`)
+  } catch (error) {
+    report.push(`✗ Journals ${site.name}: ${error.message}`)
+  }
+})
+
+let previousJournals = []
+try {
+  previousJournals = JSON.parse(await readFile(outPath, 'utf8')).journals ?? []
+} catch {
+  /* first run */
+}
+const journals = [...new Map([...(config.journalLinks ?? []), ...freshJournals, ...previousJournals]
+  .map((j) => ({ id: createHash('sha1').update(normalizeUrl(j.url)).digest('hex').slice(0, 12), ...j }))
+  .map((j) => [j.id, j])).values()]
+  .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
+  .slice(0, config.maxJournals ?? 12)
+
 // ---------- 7. write ----------
 
 await mkdir(dirname(outPath), { recursive: true })
-const output = { updatedAt: new Date().toISOString(), sources: (config.sources ?? []).filter((s) => s.enabled !== false).map((s) => s.name), items, videos, podcasts, articles }
+const output = { updatedAt: new Date().toISOString(), sources: (config.sources ?? []).filter((s) => s.enabled !== false).map((s) => s.name), items, videos, podcasts, articles, journals }
 await writeFile(outPath, `${JSON.stringify(output, null, 2)}\n`)
 
 console.log(report.join('\n'))
-console.log(`→ ${items.length} water stories (${fresh.length} matched this run) , ${videos.length} clips, ${podcasts.length} podcast episodes and ${articles.length} articles written to ${outPath}`)
+console.log(`→ ${items.length} water stories (${fresh.length} matched this run) , ${videos.length} clips, ${podcasts.length} podcast episodes, ${articles.length} articles and ${journals.length} journal issues written to ${outPath}`)
 if (report.every((line) => line.startsWith('✗'))) process.exitCode = 1

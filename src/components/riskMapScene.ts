@@ -376,10 +376,11 @@ export class RiskMapScene<P extends Point> {
   private onLeave = () => { if (this.hovered >= 0) { this.hovered = -1; this.paint() } }
 }
 
-/** Solid mix of white and red for a risk level's province tint. */
-export function tint(amount: number) {
-  const mix = (white: number, red: number) => (white + (red - white) * amount) / 255
-  return new Color().setRGB(mix(255, 215), mix(255, 25), mix(255, 32), SRGBColorSpace)
+/** Solid mix of white and a risk level's colour (#rrggbb) for its province tint. */
+export function tint(amount: number, hex: string) {
+  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+  const mix = (v: number) => (255 + (v - 255) * amount) / 255
+  return new Color().setRGB(mix(c[0]), mix(c[1]), mix(c[2]), SRGBColorSpace)
 }
 
 /** Can this browser draw WebGL at all? */

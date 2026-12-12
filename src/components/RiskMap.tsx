@@ -34,15 +34,15 @@ export type RiskPoint = {
 
 type RiskFile = { updatedAt?: string; points: RiskPoint[] }
 
-// same red for every level; steps are wide apart so levels read differently at a glance
-const LEVELS: Record<RiskLevel, { label: string; dotOpacity: number; tint: number }> = {
-  high: { label: 'เสี่ยงสูง', dotOpacity: 1, tint: 0.8 },
-  medium: { label: 'เสี่ยงปานกลาง', dotOpacity: 0.5, tint: 0.42 },
-  watch: { label: 'เฝ้าระวัง', dotOpacity: 0.18, tint: 0.2 },
+// one colour per level (red, orange, yellow); App.css uses the same hexes for pins, dots and labels
+const LEVELS: Record<RiskLevel, { label: string; color: string; tint: number }> = {
+  high: { label: 'เสี่ยงสูง', color: '#d71920', tint: 0.8 },
+  medium: { label: 'เสี่ยงปานกลาง', color: '#f07c00', tint: 0.6 },
+  watch: { label: 'เฝ้าระวัง', color: '#f2c200', tint: 0.55 },
 }
 const LEVEL_ORDER: RiskLevel[] = ['high', 'medium', 'watch']
 
-const tints = new Map(LEVEL_ORDER.map((level) => [level, tint(LEVELS[level].tint)]))
+const tints = new Map(LEVEL_ORDER.map((level) => [level, tint(LEVELS[level].tint, LEVELS[level].color)]))
 
 function relatedStories(point: RiskPoint, stories: Story[]) {
   const words = [point.name, ...(point.keywords ?? [])].filter(Boolean)
@@ -198,7 +198,7 @@ export default function RiskMap() {
           : <PointCard sheet={false} point={selectedPoint} related={relatedStories(selectedPoint, sections.all)} onClose={() => setSelected(null)} />)}
         <div className="risk-legend" aria-label="คำอธิบายสัญลักษณ์">
           {LEVEL_ORDER.map((level) => (
-            <span key={level}><i style={{ background: `rgb(215 25 32 / ${LEVELS[level].dotOpacity * 100}%)` }} />{LEVELS[level].label}</span>
+            <span key={level}><i style={{ background: LEVELS[level].color, borderColor: LEVELS[level].color }} />{LEVELS[level].label}</span>
           ))}
           <span><b className="risk-legend-river" />แม่น้ำ</span>
         </div>

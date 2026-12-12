@@ -1,77 +1,421 @@
 {
   "sources": [
-    { "name": "มติชน", "url": "https://www.matichon.co.th/feed", "enabled": true },
-    { "name": "ประชาชาติธุรกิจ", "url": "https://www.prachachat.net/feed", "enabled": true },
-    { "name": "ข่าวสด", "url": "https://www.khaosod.co.th/feed", "enabled": true },
-    { "name": "ไทยรัฐ", "url": "https://www.thairath.co.th/rss/news", "enabled": true },
-    { "name": "THE STANDARD", "url": "https://thestandard.co/feed/", "enabled": true },
-    { "name": "ประชาไท", "url": "https://prachatai.com/rss.xml", "enabled": true },
-    { "name": "ไทยโพสต์", "url": "https://www.thaipost.net/feed/", "enabled": true },
-    { "name": "มติชน ภูมิภาค", "url": "https://www.matichon.co.th/region/feed", "enabled": true },
-    { "name": "Workpoint Today", "url": "https://www.workpointtoday.com/feed", "enabled": true },
-    { "name": "The Active", "url": "https://theactive.thaipbs.or.th/feed", "enabled": true },
-    { "name": "Hfocus", "url": "https://www.hfocus.org/rss.xml", "enabled": true },
-    { "name": "The Isaan Record", "url": "https://theisaanrecord.co/feed/", "enabled": true },
-    { "name": "Lanner", "url": "https://lannernews.com/feed/", "enabled": true },
-    { "name": "The Bangkok Insight", "url": "https://www.thebangkokinsight.com/feed/", "enabled": true },
-    { "name": "Google News: มลพิษทางน้ำ", "url": "https://news.google.com/rss/search?q=น้ำเสีย+OR+ปนเปื้อน+OR+สารหนู+OR+ปลาตาย+when:14d&hl=th&gl=TH&ceid=TH:th", "enabled": true },
-    { "name": "Google News: น้ำท่วม", "url": "https://news.google.com/rss/search?q=น้ำท่วม+OR+อุทกภัย+OR+น้ำป่า+when:14d&hl=th&gl=TH&ceid=TH:th", "enabled": true },
-    { "name": "Google News: ภัยแล้ง", "url": "https://news.google.com/rss/search?q=ภัยแล้ง+OR+ขาดแคลนน้ำ+OR+น้ำเค็ม+when:14d&hl=th&gl=TH&ceid=TH:th", "enabled": true },
-    { "name": "Google News: น้ำประปา", "url": "https://news.google.com/rss/search?q=น้ำประปา+OR+การประปา+OR+น้ำดื่ม+when:14d&hl=th&gl=TH&ceid=TH:th", "enabled": true },
-    { "name": "Google News: แหล่งน้ำ", "url": "https://news.google.com/rss/search?q=เขื่อน+OR+อ่างเก็บน้ำ+OR+ระดับน้ำ+OR+กรมชลประทาน+when:14d&hl=th&gl=TH&ceid=TH:th", "enabled": true }
+    {
+      "name": "มติชน",
+      "url": "https://www.matichon.co.th/feed",
+      "enabled": true
+    },
+    {
+      "name": "ประชาชาติธุรกิจ",
+      "url": "https://www.prachachat.net/feed",
+      "enabled": true
+    },
+    {
+      "name": "ข่าวสด",
+      "url": "https://www.khaosod.co.th/feed",
+      "enabled": true
+    },
+    {
+      "name": "ไทยรัฐ",
+      "url": "https://www.thairath.co.th/rss/news",
+      "enabled": true
+    },
+    {
+      "name": "THE STANDARD",
+      "url": "https://thestandard.co/feed/",
+      "enabled": true
+    },
+    {
+      "name": "ประชาไท",
+      "url": "https://prachatai.com/rss.xml",
+      "enabled": true
+    },
+    {
+      "name": "ไทยโพสต์",
+      "url": "https://www.thaipost.net/feed/",
+      "enabled": true
+    },
+    {
+      "name": "มติชน ภูมิภาค",
+      "url": "https://www.matichon.co.th/region/feed",
+      "enabled": true
+    },
+    {
+      "name": "Workpoint Today",
+      "url": "https://www.workpointtoday.com/feed",
+      "enabled": true
+    },
+    {
+      "name": "The Active",
+      "url": "https://theactive.thaipbs.or.th/feed",
+      "enabled": true
+    },
+    {
+      "name": "Hfocus",
+      "url": "https://www.hfocus.org/rss.xml",
+      "enabled": true
+    },
+    {
+      "name": "The Isaan Record",
+      "url": "https://theisaanrecord.co/feed/",
+      "enabled": true
+    },
+    {
+      "name": "Lanner",
+      "url": "https://lannernews.com/feed/",
+      "enabled": true
+    },
+    {
+      "name": "The Bangkok Insight",
+      "url": "https://www.thebangkokinsight.com/feed/",
+      "enabled": true
+    },
+    {
+      "name": "Google News: มลพิษทางน้ำ",
+      "url": "https://news.google.com/rss/search?q=น้ำเสีย+OR+ปนเปื้อน+OR+สารหนู+OR+ปลาตาย+when:14d&hl=th&gl=TH&ceid=TH:th",
+      "enabled": true
+    },
+    {
+      "name": "Google News: น้ำท่วม",
+      "url": "https://news.google.com/rss/search?q=น้ำท่วม+OR+อุทกภัย+OR+น้ำป่า+when:14d&hl=th&gl=TH&ceid=TH:th",
+      "enabled": true
+    },
+    {
+      "name": "Google News: ภัยแล้ง",
+      "url": "https://news.google.com/rss/search?q=ภัยแล้ง+OR+ขาดแคลนน้ำ+OR+น้ำเค็ม+when:14d&hl=th&gl=TH&ceid=TH:th",
+      "enabled": true
+    },
+    {
+      "name": "Google News: น้ำประปา",
+      "url": "https://news.google.com/rss/search?q=น้ำประปา+OR+การประปา+OR+น้ำดื่ม+when:14d&hl=th&gl=TH&ceid=TH:th",
+      "enabled": true
+    },
+    {
+      "name": "Google News: แหล่งน้ำ",
+      "url": "https://news.google.com/rss/search?q=เขื่อน+OR+อ่างเก็บน้ำ+OR+ระดับน้ำ+OR+กรมชลประทาน+when:14d&hl=th&gl=TH&ceid=TH:th",
+      "enabled": true
+    }
   ],
   "videoSources": [
-    { "name": "Thai PBS News", "channelId": "UCOFvLl4bKwCIZg0r4EBQLug" },
-    { "name": "Thai PBS", "channelId": "UC5TOFhyb_LxL2VG_Zenhpzw" },
-    { "name": "ThaiPBS North", "channelId": "UCMvyZwAl_xV4IHsPBxT1Obg" },
-    { "name": "ThaiPBS ศูนย์ข่าวภาคใต้", "channelId": "UC7dkIErU0rya_vqWIE5NlJw" },
-    { "name": "PPTV HD 36", "channelId": "UC7FCQJFK1sfwD_uobB45Xng" },
-    { "name": "Ch7HD News", "channelId": "UC2OtDM92rLjt4mm43ED1Q-w" },
-    { "name": "อมรินทร์ทีวี", "channelId": "UCzMoibQRslh_1bTuW0YXc6A" },
-    { "name": "Khaosod TV", "channelId": "UCaulUvRz6sRlw7_nLrOvM_w" },
-    { "name": "Matichon TV", "channelId": "UC3S5gtXjd522gCtjOkYRUwg" },
-    { "name": "สำนักข่าวไทย TNAMCOT", "channelId": "UC3SaG2jCoWuI50eC41OJ53Q" },
-    { "name": "ข่าวช่องวัน", "channelId": "UCqZ3is1Z4ck-I0ObYFw8OEQ" },
-    { "name": "CH8NEWS", "channelId": "UCTrQBSnPmR-iV4tkZa2Bqvw" },
-    { "name": "กรุงเทพธุรกิจ", "channelId": "UCHsjO2mXPLJz836J56aK86g" }
+    {
+      "name": "Thai PBS News",
+      "channelId": "UCOFvLl4bKwCIZg0r4EBQLug"
+    },
+    {
+      "name": "Thai PBS",
+      "channelId": "UC5TOFhyb_LxL2VG_Zenhpzw"
+    },
+    {
+      "name": "ThaiPBS North",
+      "channelId": "UCMvyZwAl_xV4IHsPBxT1Obg"
+    },
+    {
+      "name": "ThaiPBS ศูนย์ข่าวภาคใต้",
+      "channelId": "UC7dkIErU0rya_vqWIE5NlJw"
+    },
+    {
+      "name": "PPTV HD 36",
+      "channelId": "UC7FCQJFK1sfwD_uobB45Xng"
+    },
+    {
+      "name": "Ch7HD News",
+      "channelId": "UC2OtDM92rLjt4mm43ED1Q-w"
+    },
+    {
+      "name": "อมรินทร์ทีวี",
+      "channelId": "UCzMoibQRslh_1bTuW0YXc6A"
+    },
+    {
+      "name": "Khaosod TV",
+      "channelId": "UCaulUvRz6sRlw7_nLrOvM_w"
+    },
+    {
+      "name": "Matichon TV",
+      "channelId": "UC3S5gtXjd522gCtjOkYRUwg"
+    },
+    {
+      "name": "สำนักข่าวไทย TNAMCOT",
+      "channelId": "UC3SaG2jCoWuI50eC41OJ53Q"
+    },
+    {
+      "name": "ข่าวช่องวัน",
+      "channelId": "UCqZ3is1Z4ck-I0ObYFw8OEQ"
+    },
+    {
+      "name": "CH8NEWS",
+      "channelId": "UCTrQBSnPmR-iV4tkZa2Bqvw"
+    },
+    {
+      "name": "กรุงเทพธุรกิจ",
+      "channelId": "UCHsjO2mXPLJz836J56aK86g"
+    }
   ],
   "maxVideos": 12,
   "podcastSources": [
-    { "name": "Thai PBS Podcast", "url": "https://podcast.thaipbs.or.th/podcast-rss.php" },
-    { "name": "101 Podcast", "url": "https://feeds.soundcloud.com/users/soundcloud:users:342250558/sounds.rss" },
-    { "name": "Morning Wealth · THE STANDARD", "url": "https://anchor.fm/s/3f79955c/podcast/rss" }
+    {
+      "name": "Thai PBS Podcast",
+      "url": "https://podcast.thaipbs.or.th/podcast-rss.php"
+    },
+    {
+      "name": "101 Podcast",
+      "url": "https://feeds.soundcloud.com/users/soundcloud:users:342250558/sounds.rss"
+    },
+    {
+      "name": "Morning Wealth · THE STANDARD",
+      "url": "https://anchor.fm/s/3f79955c/podcast/rss"
+    }
   ],
   "maxPodcasts": 6,
   "articleSources": [
-    { "name": "Greenpeace Thailand", "url": "https://www.greenpeace.org/thailand/feed/" },
-    { "name": "มูลนิธิสืบนาคะเสถียร", "url": "https://www.seub.or.th/feed/" },
-    { "name": "SDG Move", "url": "https://www.sdgmove.com/feed/" },
-    { "name": "ThaiPublica", "url": "https://thaipublica.org/feed/" },
-    { "name": "The Active", "url": "https://theactive.thaipbs.or.th/feed" }
+    {
+      "name": "Greenpeace Thailand",
+      "url": "https://www.greenpeace.org/thailand/feed/"
+    },
+    {
+      "name": "มูลนิธิสืบนาคะเสถียร",
+      "url": "https://www.seub.or.th/feed/"
+    },
+    {
+      "name": "SDG Move",
+      "url": "https://www.sdgmove.com/feed/"
+    },
+    {
+      "name": "ThaiPublica",
+      "url": "https://thaipublica.org/feed/"
+    },
+    {
+      "name": "The Active",
+      "url": "https://theactive.thaipbs.or.th/feed"
+    }
   ],
-  "articleKeywords": ["น้ำเสีย", "น้ำท่วม", "อุทกภัย", "ภัยแล้ง", "ขาดแคลนน้ำ", "คุณภาพน้ำ", "น้ำประปา", "น้ำบาดาล", "น้ำใต้ดิน", "น้ำดื่ม", "น้ำเค็ม", "ปนเปื้อน", "สารหนู", "แม่น้ำ", "ลุ่มน้ำ", "แหล่งน้ำ", "อ่างเก็บน้ำ", "เขื่อน", "ทะเล", "ชายฝั่ง", "ป่าชายเลน", "ปะการัง", "พะยูน", "ปลาตาย", "ขยะทะเล"],
+  "articleKeywords": [
+    "น้ำเสีย",
+    "น้ำท่วม",
+    "อุทกภัย",
+    "ภัยแล้ง",
+    "ขาดแคลนน้ำ",
+    "คุณภาพน้ำ",
+    "น้ำประปา",
+    "น้ำบาดาล",
+    "น้ำใต้ดิน",
+    "น้ำดื่ม",
+    "น้ำเค็ม",
+    "ปนเปื้อน",
+    "สารหนู",
+    "แม่น้ำ",
+    "ลุ่มน้ำ",
+    "แหล่งน้ำ",
+    "อ่างเก็บน้ำ",
+    "เขื่อน",
+    "ทะเล",
+    "ชายฝั่ง",
+    "ป่าชายเลน",
+    "ปะการัง",
+    "พะยูน",
+    "ปลาตาย",
+    "ขยะทะเล"
+  ],
   "maxArticles": 6,
   "articleMaxAgeDays": 120,
-  "podcastMaxAgeDays": 180,
-  "excludeSources": ["Facebook", "YouTube", "TikTok", "Instagram", "X.com", "Vietnam.vn", "NHK"],
-  "keywords": [
-    "น้ำเสีย", "น้ำท่วม", "ท่วมขัง", "อุทกภัย", "น้ำป่า", "น้ำหลาก", "ภัยแล้ง", "แล้งจัด", "ขาดแคลนน้ำ",
-    "คุณภาพน้ำ", "น้ำประปา", "การประปา", "น้ำบาดาล", "น้ำดื่ม", "น้ำเค็ม", "ปนเปื้อน",
-    "สารพิษ", "สารเคมีรั่ว", "สารหนู", "แคดเมียม", "ไซยาไนด์", "ตะกั่ว", "ปรอท",
-    "แม่น้ำ", "ลำน้ำ", "ลำคลอง", "คลอง", "อ่างเก็บน้ำ", "เขื่อน", "ฝาย", "ระดับน้ำ", "ปริมาณน้ำ",
-    "ปลาตาย", "ปลาลอยหัว", "แพลงก์ตอนบูม", "น้ำเปลี่ยนสี", "ขยะทะเล", "คราบน้ำมัน",
-    "กรมทรัพยากรน้ำ", "กรมชลประทาน", "กรมควบคุมมลพิษ", "สทนช", "บำบัดน้ำ"
+  "journalFeeds": [
+    {
+      "name": "กรมควบคุมมลพิษ",
+      "url": "https://www.pcd.go.th/?s=%E0%B8%88%E0%B8%94%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A7&feed=rss2"
+    },
+    {
+      "name": "กรมควบคุมมลพิษ",
+      "url": "https://www.pcd.go.th/?s=%E0%B8%A7%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%B2%E0%B8%A3&feed=rss2"
+    }
   ],
-  "excludeKeywords": ["น้ำมันเชื้อเพลิง", "ราคาน้ำมัน", "น้ำใจ", "น้ำตา", "น้ำหอม", "ศึก ONE", "ONE ลุมพินี", "ชั่งน้ำหนัก", "มวย", "หุ้น", "ลักขโมย", "ขโมย", "กระชาก", "สร้อยคอ", "ชิงทรัพย์", "วิ่งราว", "ปลาร้า", "ฝุ่นพิษ", "ฝุ่น PM", "PM2.5", "PM 2.5", "ภัทรดนัย", "แฟชั่น", "โพสท่า", "โครงกระดูก", "ซื้อเสียง", "ระบบอุปถัมภ์", "เคโอติก", "รูปที่ "],
-  "placeOnlyKeywords": ["แม่น้ำ", "ลำน้ำ", "คลอง", "อ่างเก็บน้ำ", "เขื่อน", "ฝาย"],
-  "preferOtherSources": ["ภูมิใจ", "พรรค", "เพื่อไทย", "ประชาธิปัตย์", "รวมไทยสร้างชาติ", "กล้าธรรม", "เว็บไซต์รัฐบาล", "กระทรวง", "กรม", "มหาวิทยาลัย", "Head Topics", "RYT9"],
-  "categoryIgnorePhrases": ["ปนเปื้อนทางพันธุกรรม"],
+  "journalKeywords": [
+    "วารสาร",
+    "จุลสาร",
+    "จดหมายข่าว"
+  ],
+  "journalLinks": [
+    {
+      "title": "วารสาร WMA News",
+      "source": "องค์การจัดการน้ำเสีย",
+      "url": "https://wma.or.th/%e0%b8%a7%e0%b8%b2%e0%b8%a3%e0%b8%aa%e0%b8%b2%e0%b8%a3-wma-news",
+      "publishedAt": "2023-10-06T00:00:00.000Z"
+    }
+  ],
+  "maxJournals": 12,
+  "podcastMaxAgeDays": 180,
+  "excludeSources": [
+    "Facebook",
+    "YouTube",
+    "TikTok",
+    "Instagram",
+    "X.com",
+    "Vietnam.vn",
+    "NHK"
+  ],
+  "keywords": [
+    "น้ำเสีย",
+    "น้ำท่วม",
+    "ท่วมขัง",
+    "อุทกภัย",
+    "น้ำป่า",
+    "น้ำหลาก",
+    "ภัยแล้ง",
+    "แล้งจัด",
+    "ขาดแคลนน้ำ",
+    "คุณภาพน้ำ",
+    "น้ำประปา",
+    "การประปา",
+    "น้ำบาดาล",
+    "น้ำดื่ม",
+    "น้ำเค็ม",
+    "ปนเปื้อน",
+    "สารพิษ",
+    "สารเคมีรั่ว",
+    "สารหนู",
+    "แคดเมียม",
+    "ไซยาไนด์",
+    "ตะกั่ว",
+    "ปรอท",
+    "แม่น้ำ",
+    "ลำน้ำ",
+    "ลำคลอง",
+    "คลอง",
+    "อ่างเก็บน้ำ",
+    "เขื่อน",
+    "ฝาย",
+    "ระดับน้ำ",
+    "ปริมาณน้ำ",
+    "ปลาตาย",
+    "ปลาลอยหัว",
+    "แพลงก์ตอนบูม",
+    "น้ำเปลี่ยนสี",
+    "ขยะทะเล",
+    "คราบน้ำมัน",
+    "กรมทรัพยากรน้ำ",
+    "กรมชลประทาน",
+    "กรมควบคุมมลพิษ",
+    "สทนช",
+    "บำบัดน้ำ"
+  ],
+  "excludeKeywords": [
+    "น้ำมันเชื้อเพลิง",
+    "ราคาน้ำมัน",
+    "น้ำใจ",
+    "น้ำตา",
+    "น้ำหอม",
+    "ศึก ONE",
+    "ONE ลุมพินี",
+    "ชั่งน้ำหนัก",
+    "มวย",
+    "หุ้น",
+    "ลักขโมย",
+    "ขโมย",
+    "กระชาก",
+    "สร้อยคอ",
+    "ชิงทรัพย์",
+    "วิ่งราว",
+    "ปลาร้า",
+    "ฝุ่นพิษ",
+    "ฝุ่น PM",
+    "PM2.5",
+    "PM 2.5",
+    "ภัทรดนัย",
+    "แฟชั่น",
+    "โพสท่า",
+    "โครงกระดูก",
+    "ซื้อเสียง",
+    "ระบบอุปถัมภ์",
+    "เคโอติก",
+    "รูปที่ "
+  ],
+  "placeOnlyKeywords": [
+    "แม่น้ำ",
+    "ลำน้ำ",
+    "คลอง",
+    "อ่างเก็บน้ำ",
+    "เขื่อน",
+    "ฝาย"
+  ],
+  "preferOtherSources": [
+    "ภูมิใจ",
+    "พรรค",
+    "เพื่อไทย",
+    "ประชาธิปัตย์",
+    "รวมไทยสร้างชาติ",
+    "กล้าธรรม",
+    "เว็บไซต์รัฐบาล",
+    "กระทรวง",
+    "กรม",
+    "มหาวิทยาลัย",
+    "Head Topics",
+    "RYT9"
+  ],
+  "categoryIgnorePhrases": [
+    "ปนเปื้อนทางพันธุกรรม"
+  ],
   "categories": [
-    { "name": "มลพิษทางน้ำ", "keywords": ["น้ำเสีย", "ปนเปื้อน", "สารพิษ", "สารเคมี", "สารหนู", "แคดเมียม", "ไซยาไนด์", "ตะกั่ว", "ปรอท", "ปลาตาย", "ปลาลอยหัว", "คราบน้ำมัน", "ขยะทะเล", "น้ำเปลี่ยนสี", "แพลงก์ตอน", "กรมควบคุมมลพิษ"] },
-    { "name": "น้ำท่วม", "keywords": ["น้ำท่วม", "ท่วมขัง", "อุทกภัย", "น้ำป่า", "น้ำหลาก"] },
-    { "name": "ภัยแล้ง", "keywords": ["ภัยแล้ง", "แล้งจัด", "ขาดแคลนน้ำ", "น้ำเค็ม"] },
-    { "name": "น้ำประปา-น้ำดื่ม", "keywords": ["น้ำประปา", "การประปา", "น้ำดื่ม", "น้ำบาดาล"] },
-    { "name": "แหล่งน้ำ", "keywords": ["แม่น้ำ", "ลำน้ำ", "คลอง", "อ่างเก็บน้ำ", "เขื่อน", "ฝาย", "ระดับน้ำ", "ปริมาณน้ำ", "ชลประทาน"] }
+    {
+      "name": "มลพิษทางน้ำ",
+      "keywords": [
+        "น้ำเสีย",
+        "ปนเปื้อน",
+        "สารพิษ",
+        "สารเคมี",
+        "สารหนู",
+        "แคดเมียม",
+        "ไซยาไนด์",
+        "ตะกั่ว",
+        "ปรอท",
+        "ปลาตาย",
+        "ปลาลอยหัว",
+        "คราบน้ำมัน",
+        "ขยะทะเล",
+        "น้ำเปลี่ยนสี",
+        "แพลงก์ตอน",
+        "กรมควบคุมมลพิษ"
+      ]
+    },
+    {
+      "name": "น้ำท่วม",
+      "keywords": [
+        "น้ำท่วม",
+        "ท่วมขัง",
+        "อุทกภัย",
+        "น้ำป่า",
+        "น้ำหลาก"
+      ]
+    },
+    {
+      "name": "ภัยแล้ง",
+      "keywords": [
+        "ภัยแล้ง",
+        "แล้งจัด",
+        "ขาดแคลนน้ำ",
+        "น้ำเค็ม"
+      ]
+    },
+    {
+      "name": "น้ำประปา-น้ำดื่ม",
+      "keywords": [
+        "น้ำประปา",
+        "การประปา",
+        "น้ำดื่ม",
+        "น้ำบาดาล"
+      ]
+    },
+    {
+      "name": "แหล่งน้ำ",
+      "keywords": [
+        "แม่น้ำ",
+        "ลำน้ำ",
+        "คลอง",
+        "อ่างเก็บน้ำ",
+        "เขื่อน",
+        "ฝาย",
+        "ระดับน้ำ",
+        "ปริมาณน้ำ",
+        "ชลประทาน"
+      ]
+    }
   ],
   "maxItems": 150,
   "maxAgeDays": 30,

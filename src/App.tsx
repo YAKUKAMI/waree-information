@@ -24,7 +24,7 @@ import {
   X,
 } from 'lucide-react'
 import { navItems, type Story, SOURCE_PLACEHOLDER } from './data/homepage'
-import { type Banner, LATEST_UP_FRONT, type LiveNewsState, NewsContext, timeAgo, useLiveNews, useNews } from './data/liveNews'
+import { type Banner, JOURNAL_TAB, LATEST_UP_FRONT, type LiveNewsState, NewsContext, timeAgo, useLiveNews, useNews } from './data/liveNews'
 import { useAuth } from './lib/auth'
 import { community } from './lib/community'
 import MemberPanel from './components/MemberPanel'
@@ -696,7 +696,7 @@ function AllNewsPage({ category }: { category: string | null }) {
   const counts = new Map<string, number>()
   for (const story of sections.all) counts.set(story.category, (counts.get(story.category) ?? 0) + 1)
   const tabs = [...CATEGORY_ORDER.filter((c) => counts.has(c)), ...[...counts.keys()].filter((c) => !CATEGORY_ORDER.includes(c))]
-  const stories = category === VIDEO_TAB ? sections.videos : category ? sections.all.filter((s) => s.category === category) : sections.all
+  const stories = category === VIDEO_TAB ? sections.videos : category === JOURNAL_TAB ? sections.journals : category ? sections.all.filter((s) => s.category === category) : sections.all
   const title = category ?? 'ข่าวทั้งหมด'
   const visible = stories.slice(0, shown)
 
@@ -715,6 +715,9 @@ function AllNewsPage({ category }: { category: string | null }) {
         ))}
         {sections.videos.length > 0 && (
           <a href={allNewsHref(VIDEO_TAB)} aria-current={category === VIDEO_TAB ? 'page' : undefined} onClick={() => setShown(PAGE_SIZE)}>{VIDEO_TAB} <span>{sections.videos.length}</span></a>
+        )}
+        {sections.journals.length > 0 && (
+          <a href={allNewsHref(JOURNAL_TAB)} aria-current={category === JOURNAL_TAB ? 'page' : undefined} onClick={() => setShown(PAGE_SIZE)}>{JOURNAL_TAB} <span>{sections.journals.length}</span></a>
         )}
       </nav>
       {status === 'live' && stories.length === 0 && <p className="all-news-empty">ยังไม่มีข่าวในหมวดนี้</p>}

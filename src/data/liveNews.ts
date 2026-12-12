@@ -40,7 +40,10 @@ export type NewsPodcast = { id: string; title: string; show: string; url: string
 /** A water feature article (explainer, long read) from an outlet in `articleSources`, written by scripts/fetch-news.mjs. */
 export type NewsArticle = { id: string; title: string; summary: string; url: string; source: string; image: string | null; publishedAt: string }
 
-export type NewsFeed = { updatedAt: string; sources: string[]; items: NewsItem[]; videos?: NewsVideo[]; podcasts?: NewsPodcast[]; articles?: NewsArticle[] }
+/** A journal or newsletter issue (วารสาร/จุลสาร) from `journalFeeds` / `journalLinks`, written by scripts/fetch-news.mjs. */
+export type NewsJournal = { id: string; title: string; url: string; source: string; publishedAt: string }
+
+export type NewsFeed = { updatedAt: string; sources: string[]; items: NewsItem[]; videos?: NewsVideo[]; podcasts?: NewsPodcast[]; articles?: NewsArticle[]; journals?: NewsJournal[] }
 
 export type Banner = (typeof banners)[number] & { url?: string; image?: string }
 
@@ -57,6 +60,7 @@ export type Sections = {
   /** The water article (or a text-only story) for the "featured topic" card; null keeps its placeholder. */
   topic: Story | null
   videos: Story[]
+  journals: Story[]
   /** Newest water podcast episode for the special-report band; null keeps its placeholder. */
   podcast: NewsPodcast | null
   banners: Banner[]
@@ -86,6 +90,7 @@ export const placeholderSections: Sections = {
   opinion: opinionStories,
   topic: null,
   videos: [],
+  journals: [],
   podcast: null,
   banners,
   bannersLower: banners,
@@ -156,11 +161,25 @@ function articleToStory(article: NewsArticle): Story {
   }
 }
 
+export const JOURNAL_TAB = 'วารสาร/จุลสาร'
+
+function journalToStory(journal: NewsJournal): Story {
+  return {
+    id: `journal-${journal.id}`,
+    title: journal.title,
+    category: JOURNAL_TAB,
+    image: null,
+    time: timeAgo(journal.publishedAt),
+    source: journal.source,
+    url: journal.url,
+  }
+}
+
 /** How many LATEST stories show before "ดูข่าวทั้งหมด" (LatestList in App.tsx). */
 export const LATEST_UP_FRONT = 5
 
 /** Spread fetched stories over the homepage, padding with placeholders so the layout never breaks. */
-export function buildSections(items: NewsItem[], videos: NewsVideo[] = [], podcasts: NewsPodcast[] = [], articles: NewsArticle[] = []): Sections {
+export function buildSections(items: NewsItem[], videos: NewsVideo[] = [], podcasts: NewsPodcast[] = [], articles: NewsArticle[] = [], journals: NewsJournal[] = []): Sections {
   const newest = [...items].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
   const used = new Set<string>()
   const take = (pool: NewsItem[], count: number, fallback: Story[]) => {
@@ -231,6 +250,7 @@ export function buildSections(items: NewsItem[], videos: NewsVideo[] = [], podca
     opinion,
     topic,
     videos: videos.map(videoToStory),
+    journals: journals.map(journalToStory),
     podcast: podcasts[0] ?? null,
     banners: upperBanners,
     bannersLower: lowerBanners,
@@ -253,7 +273,7 @@ export function useLiveNews(): LiveNewsState {
         const feed = (await res.json()) as NewsFeed
         if (cancelled) return
         setState(feed.items?.length
-          ? { status: 'live', updatedAt: feed.updatedAt, sources: feed.sources ?? [], sections: buildSections(feed.items, feed.videos, feed.podcasts, feed.articles) }
+          ? { status: 'live', updatedAt: feed.updatedAt, sources: feed.sources ?? [], sections: buildSections(feed.items, feed.videos, feed.podcasts, feed.articles, feed.journals) }
           : { status: 'empty', updatedAt: feed.updatedAt, sources: feed.sources ?? [], sections: placeholderSections })
       } catch {
         if (!cancelled) setState((prev) => (prev.status === 'live' ? prev : { status: 'error', sources: [], sections: placeholderSections }))
