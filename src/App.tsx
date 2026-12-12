@@ -477,6 +477,27 @@ function WaterDayNote() {
     </div>
   )
 }
+/** Paid placement for Hamster Hub (hamsterhub.co). Their AI KICKSTARTER 3 camp runs 11–13 Dec 2026; after it ends the
+ *  card points to their homepage instead. Labelled as an ad and linked with rel="sponsored". */
+const AIKICK3_ENDS = Date.parse('2026-12-14T00:00:00+07:00')
+
+function HamsterHubAd() {
+  const camp = Date.now() < AIKICK3_ENDS
+  return (
+    <a
+      href={camp ? 'https://www.hamsterhub.co/aikick3' : 'https://www.hamsterhub.co/'}
+      target="_blank"
+      rel="sponsored noopener noreferrer"
+      className="sponsor-card has-story"
+    >
+      <SponsorPhoto src="https://www.hamsterhub.co/hamtercocol/img/kk-game.webp" />
+      <span className="sponsor-label">โฆษณา · Hamster Hub</span>
+      <strong>{camp ? <>AI KICKSTARTER 3<br />ค่ายทำเกมเว็บใน 3 วัน · 11–13 ธ.ค. ออนไลน์ผ่าน Discord</> : <>ค่ายทำเกมและเว็บ<br />ของ Hamster Hub</>}</strong>
+      <span className="sponsor-cta">{camp ? 'ดูรายละเอียดค่าย' : 'ดูกิจกรรม'} <ArrowUpRight size={12} /></span>
+    </a>
+  )
+}
+
 const THAI_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
 
 function SponsorCard() {
@@ -823,7 +844,10 @@ function App() {
               <HeadlineRow stories={sections.featured.slice(2)} />
             </div>
             <aside className="top-news-aside">
-              <SponsorCard />
+              <div className="aside-stack">
+                <SponsorCard />
+                <HamsterHubAd />
+              </div>
               <LatestList />
               <MostPopular />
             </aside>
