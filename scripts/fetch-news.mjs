@@ -235,12 +235,34 @@ const sorted = [...byUrl.values()]
   })
   .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
 
+// Same event, different outlets: headlines share the event's rare words (place, person, substance) even when
+// worded differently, so weight each bigram by how rare it is across today's headlines.
+const titleGrams = new Map(sorted.map((s) => [s, bigrams(s.title.replace(/\d+/g, ''))]))
+const docFreq = new Map()
+for (const g of titleGrams.values()) for (const x of g) docFreq.set(x, (docFreq.get(x) ?? 0) + 1)
+const rarity = (x) => Math.log(sorted.length / docFreq.get(x))
+function eventSimilarity(a, b) {
+  let shared = 0, total = 0
+  for (const x of a) { total += rarity(x); if (b.has(x)) shared += rarity(x) }
+  for (const x of b) total += rarity(x)
+  return total ? (2 * shared) / total : 0
+}
+const EVENT_DAYS = 3
+
 const unique = []
 const grams = []
+const events = [] // per kept story: the stories folded into it, for the event comparison
 for (const story of sorted) {
   const g = bigrams(story.title)
-  const dupIndex = grams.findIndex((other) => similarity(g, other) >= 0.72)
+  const eg = titleGrams.get(story)
+  const at = new Date(story.publishedAt).getTime()
+  let dupIndex = grams.findIndex((other) => similarity(g, other) >= 0.72)
+  if (dupIndex < 0) {
+    dupIndex = unique.findIndex((kept, i) => Math.abs(new Date(kept.publishedAt).getTime() - at) <= EVENT_DAYS * 86_400_000
+      && events[i].some((member) => eventSimilarity(eg, titleGrams.get(member)) >= 0.35))
+  }
   if (dupIndex >= 0) {
+    events[dupIndex].push(story)
     const kept = unique[dupIndex]
     kept.alsoReportedBy = [...new Set([...(kept.alsoReportedBy ?? []), story.source])].filter((n) => n !== kept.source)
     if (!kept.image && story.image) { kept.image = story.image; kept.imageRelated = story.imageRelated; kept.imageFromCategory = story.imageFromCategory }
@@ -248,6 +270,7 @@ for (const story of sorted) {
   }
   unique.push(story)
   grams.push(g)
+  events.push([story])
 }
 const items = unique.slice(0, config.maxItems ?? 150)
 
