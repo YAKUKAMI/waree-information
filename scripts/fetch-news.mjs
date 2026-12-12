@@ -80,6 +80,12 @@ function similarity(a, b) {
 
 const containsAny = (haystack, words) => words.some((w) => haystack.includes(w))
 
+/** A water word in the headline is enough. In the summary alone, a place word (คลอง, อ่างเก็บน้ำ...) is not: such
+ *  stories (a car crash "opposite the reservoir") only use the water body to say where something happened. */
+const placeOnly = new Set(config.placeOnlyKeywords ?? [])
+const summaryWords = config.keywords.filter((k) => !placeOnly.has(k))
+const isAboutWater = (title, summary = '') => containsAny(title, config.keywords) || containsAny(summary, summaryWords)
+
 function categorize(text) {
   // phrases that contain a category word but mean something else ("genetic contamination" is not pollution)
   const haystack = (config.categoryIgnorePhrases ?? []).reduce((t, p) => t.replaceAll(p, ' '), text)
@@ -184,7 +190,7 @@ await mapLimit((config.sources ?? []).filter((s) => s.enabled !== false), 4, asy
       // An aggregator's description only repeats the headline and outlet name.
       if (outlet !== source.name && summary.startsWith(title)) summary = ''
       const haystack = `${title} ${summary}`
-      if (!containsAny(haystack, config.keywords)) continue
+      if (!isAboutWater(title, summary)) continue
       if (containsAny(title, config.excludeKeywords ?? [])) continue
       const published = new Date(text(item.pubDate) || text(item.published) || text(item.updated) || Date.now())
       fresh.push({
@@ -228,7 +234,7 @@ const cutoff = Date.now() - (config.maxAgeDays ?? 30) * 86_400_000
 const sorted = [...byUrl.values()]
   .filter((s) => new Date(s.publishedAt).getTime() >= cutoff)
   // stories kept from earlier runs follow today's rules too: newly excluded words, cleaned summaries
-  .filter((s) => !containsAny(s.title, config.excludeKeywords ?? []))
+  .filter((s) => !containsAny(s.title, config.excludeKeywords ?? []) && isAboutWater(s.title, cleanSummary(s.summary)))
   .map((s) => {
     const summary = cleanSummary(s.summary)
     // stories kept from earlier runs were filed before a phrase was added to categoryIgnorePhrases

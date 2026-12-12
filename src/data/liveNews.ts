@@ -156,6 +156,9 @@ function articleToStory(article: NewsArticle): Story {
   }
 }
 
+/** How many LATEST stories show before "ดูข่าวทั้งหมด" (LatestList in App.tsx). */
+export const LATEST_UP_FRONT = 5
+
 /** Spread fetched stories over the homepage, padding with placeholders so the layout never breaks. */
 export function buildSections(items: NewsItem[], videos: NewsVideo[] = [], podcasts: NewsPodcast[] = [], articles: NewsArticle[] = []): Sections {
   const newest = [...items].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
@@ -179,21 +182,6 @@ export function buildSections(items: NewsItem[], videos: NewsVideo[] = [], podca
     .sort((a, b) => (b.alsoReportedBy?.length ?? 0) - (a.alsoReportedBy?.length ?? 0))
   const [lead] = take([...leadPool, ...withImageFirst], 1, [leadStory])
   const featured = take(withImageFirst, featuredStories.length, featuredStories)
-  // LATEST sits beside these and under the top banner: it lists the newest stories not already shown there
-  const shownAboveLatest = new Set(used)
-  const bySection = (key: keyof typeof SECTION_CATEGORIES, fallback: Story[]) =>
-    take(newest.filter((i) => i.category === SECTION_CATEGORIES[key]), fallback.length, fallback)
-  const news = bySection('news', newsStories)
-  const pop = bySection('pop', popStories)
-  const life = bySection('life', lifeStories)
-  const wealth = bySection('wealth', wealthStories)
-  const multiOutlet = newest.filter((i) => i.alsoReportedBy?.length)
-  const editors = take([...multiOutlet, ...newest], editorStories.length, editorStories)
-  // water features and explainers; the newest one is already on the featured-topic card
-  const opinion = articles.slice(1, 4).map(articleToStory)
-  // the newest water article; without one, a news story that has no picture
-  const topic = articles[0] ? articleToStory(articles[0]) : take(newest.filter((i) => !i.image), 1, [])[0] ?? null
-
   // Banners show pictured stories that no other section shows, and the two carousels show different ones.
   const bannerItems = withImageFirst.filter((i) => i.image && !used.has(i.id))
   const bannerSet = (offset: number): Banner[] => banners.map((placeholder, index) => {
@@ -209,11 +197,27 @@ export function buildSections(items: NewsItem[], videos: NewsVideo[] = [], podca
       image: item.image ?? undefined,
     }
   })
-
   const upperBanners = bannerSet(0)
-  for (const b of upperBanners) if (b.url) shownAboveLatest.add(b.url)
-  const latestItems = newest.filter((i) => !shownAboveLatest.has(i.id) && !shownAboveLatest.has(i.url)).slice(0, 12)
+  const lowerBanners = bannerSet(banners.length)
+  for (const item of bannerItems.slice(0, banners.length * 2)) used.add(item.id)
+
+  // LATEST lists the newest stories not shown above it; the five it shows up front are not repeated further down
+  const latestItems = newest.filter((i) => !used.has(i.id)).slice(0, 12)
+  for (const item of latestItems.slice(0, LATEST_UP_FRONT)) used.add(item.id)
   const latest = [...latestItems.map(toStory), ...latestStories].slice(0, Math.max(latestStories.length, latestItems.length))
+  const bySection = (key: keyof typeof SECTION_CATEGORIES, fallback: Story[]) =>
+    take(newest.filter((i) => i.category === SECTION_CATEGORIES[key]), fallback.length, fallback)
+  const news = bySection('news', newsStories)
+  const pop = bySection('pop', popStories)
+  const life = bySection('life', lifeStories)
+  const wealth = bySection('wealth', wealthStories)
+  const multiOutlet = newest.filter((i) => i.alsoReportedBy?.length)
+  const editors = take([...multiOutlet, ...newest], editorStories.length, editorStories)
+  // water features and explainers; the newest one is already on the featured-topic card
+  const opinion = articles.slice(1, 4).map(articleToStory)
+  // the newest water article; without one, a news story that has no picture
+  const topic = articles[0] ? articleToStory(articles[0]) : take(newest.filter((i) => !i.image), 1, [])[0] ?? null
+
 
   return {
     lead,
@@ -229,7 +233,7 @@ export function buildSections(items: NewsItem[], videos: NewsVideo[] = [], podca
     videos: videos.map(videoToStory),
     podcast: podcasts[0] ?? null,
     banners: upperBanners,
-    bannersLower: bannerSet(banners.length),
+    bannersLower: lowerBanners,
     all: newest.map(toStory),
     titles: { news: SECTION_CATEGORIES.news, pop: SECTION_CATEGORIES.pop, life: SECTION_CATEGORIES.life, wealth: SECTION_CATEGORIES.wealth },
   }

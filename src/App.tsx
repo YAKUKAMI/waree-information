@@ -24,7 +24,7 @@ import {
   X,
 } from 'lucide-react'
 import { navItems, type Story, SOURCE_PLACEHOLDER } from './data/homepage'
-import { type Banner, type LiveNewsState, NewsContext, timeAgo, useLiveNews, useNews } from './data/liveNews'
+import { type Banner, LATEST_UP_FRONT, type LiveNewsState, NewsContext, timeAgo, useLiveNews, useNews } from './data/liveNews'
 import { useAuth } from './lib/auth'
 import { community } from './lib/community'
 import MemberPanel from './components/MemberPanel'
@@ -425,7 +425,7 @@ function LatestList() {
   const [expanded, setExpanded] = useState(false)
   const { status, updatedAt, sections } = useNews()
   const latestStories = sections.latest
-  const visibleStories = expanded ? latestStories : latestStories.slice(0, 5)
+  const visibleStories = expanded ? latestStories : latestStories.slice(0, LATEST_UP_FRONT)
   return (
     <section className="latest-panel" aria-labelledby="latest-heading">
       <div className="section-kicker"><span className="live-dot" /> {status === 'live' ? 'LIVE WATER NEWS' : status === 'loading' ? 'LOADING…' : 'WAITING FOR WATER NEWS'}</div>

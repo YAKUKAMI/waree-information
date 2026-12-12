@@ -434,7 +434,7 @@
 .side-note { padding: 17px; background: #f1f1f0; background: light-dark(#f1f1f0, #222); }
 .side-note h3 { margin: 8px 0 5px; font-size: calc(16px * var(--text-scale)); line-height: 1.25; }
 .side-note p { color: #696969; color: light-dark(#696969, #929292); font-size: calc(11px * var(--text-scale)); line-height: 1.45; }
-.side-note a { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; color: #222; color: light-dark(#222, #e4e4e4); text-decoration: none; font-size: calc(9px * var(--text-scale)); font-weight: 700; }
+.side-note a { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; color: #222; color: light-dark(#222, #e4e4e4); text-decoration: none; font-size: calc(13px * var(--text-scale)); font-weight: 700; }
 
 .feature-band { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 270px; margin: 12px 0 35px; padding: 42px 7%; overflow: hidden; color: #fff; background: radial-gradient(circle at 77% 48%, #292929 0, #111 38%, #080808 100%); }
 .feature-band::before { content: ''; position: absolute; inset: 0; opacity: .18; background-image: linear-gradient(30deg, transparent 48%, #777 49%, transparent 50%), linear-gradient(150deg, transparent 48%, #777 49%, transparent 50%); background-size: 54px 54px; mask-image: linear-gradient(90deg, #000, transparent); }
@@ -1046,6 +1046,10 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .risk-popup strong { display: block; margin: 4px 0 2px; font-size: calc(14px * var(--text-scale)); }
 .risk-popup p { margin: 4px 0; color: #444; color: light-dark(#444, #c8c8c8); font-size: calc(12px * var(--text-scale)); line-height: 1.45; }
 .risk-popup .risk-popup-issue { color: #a3141a; font-weight: 700; }
+.risk-facts { display: grid; gap: 5px; margin: 8px 0 4px; }
+.risk-facts div { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 8px; }
+.risk-facts dt { color: #888; font-size: calc(11px * var(--text-scale)); font-weight: 700; }
+.risk-facts dd { margin: 0; color: #444; color: light-dark(#444, #c8c8c8); font-size: calc(12px * var(--text-scale)); line-height: 1.45; }
 .risk-popup small { display: block; margin-top: 6px; color: #888; font-size: calc(10px * var(--text-scale)); }
 .risk-popup .risk-popup-link { display: block; margin-top: 6px; color: var(--ink); font-size: calc(12px * var(--text-scale)); font-weight: 700; line-height: 1.35; }
 .risk-popup .risk-popup-news { margin-top: 10px; }
@@ -1192,7 +1196,7 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .promo-content h2 span, .story-card h3, .opinion-grid .story-copy h3 {
   display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
 }
-.lead-copy h1, .top-news-layout .story-card h3, .editorial-more-item strong, .latest-copy strong, .media-card strong, .compact-story-row strong, .feature-podcast h2, .opinion-grid .story-copy p {
+.lead-copy h1, .top-news-layout .story-card h3, .editorial-more-item strong, .lead-copy > p, .latest-copy strong, .media-card strong, .compact-story-row strong, .feature-podcast h2, .opinion-grid .story-copy p {
   display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
 }
 /* article summaries sat larger than their titles */

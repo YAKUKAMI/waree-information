@@ -17,7 +17,14 @@ export type RiskPoint = {
   radiusKm: number
   level: RiskLevel
   issue: string
+  /** Full text as reported; the card shows the split fields below instead when a point has them. */
   detail?: string
+  reportedBy?: string
+  /** When the sample was taken or the problem was seen, as the source states it. */
+  checked?: string
+  findings?: string
+  impact?: string
+  status?: string
   source?: string
   sourceUrl?: string
   updatedAt?: string
@@ -52,7 +59,14 @@ function PointCard({ point, related, onClose, sheet }: { point: RiskPoint; relat
       <span className="section-overline"><span className={`risk-level level-${point.level}`}>{LEVELS[point.level].label}</span> · รัศมี {point.radiusKm} กม.</span>
       <strong>{point.name}{point.province ? ` (${point.province})` : ''}</strong>
       <p className="risk-popup-issue">{point.issue}</p>
-      {point.detail && <p>{point.detail}</p>}
+      {point.findings ? (
+        <dl className="risk-facts">
+          {([['ผลตรวจ', point.findings], ['ผลกระทบ', point.impact], ['สถานะ', point.status], ['วันที่', point.checked], ['ผู้รายงาน', point.reportedBy]] as const)
+            .filter(([, value]) => value)
+            .map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+          <div><dt>ตำแหน่ง</dt><dd>พิกัดโดยประมาณ</dd></div>
+        </dl>
+      ) : point.detail && <p>{point.detail}</p>}
       {(point.source || point.updatedAt) && <small>{[point.source && `ที่มา: ${point.source}`, point.updatedAt && `อัปเดต ${point.updatedAt}`].filter(Boolean).join(' · ')}</small>}
       {point.sourceUrl && /^https?:\/\//.test(point.sourceUrl) && <a className="risk-popup-link" href={point.sourceUrl} target="_blank" rel="noopener noreferrer">ดูข้อมูลต้นทาง ↗</a>}
       {related.length > 0 && <span className="section-overline risk-popup-news">ข่าวที่เกี่ยวข้อง</span>}
