@@ -43,6 +43,20 @@ const decodeEntities = (s) => s
 const stripHtml = (html) => decodeEntities(String(html).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim()
 
 const shorten = (s, max = 220) => (s.length <= max ? s : `${s.slice(0, max).replace(/\s+\S*$/, '')}…`)
+/** Headline without the packaging around the news: a leading hype word ("ผวา!"), the show or outlet name
+ *  after " | " or " l ", a short " - outlet" tail, emoji and exclamation marks. The wording of the news stays. */
+function cleanTitle(raw) {
+  let t = String(raw ?? '').replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '').replace(/\s+/g, ' ').trim()
+  // "show | headline | date" or "headline l show - channel l date": the headline is the longest part
+  const parts = t.split(/\s[|｜]\s|\s+l\s+(?=[\u0E00-\u0E7F\d])/)
+  if (parts.length > 1) t = parts.reduce((a, b) => (b.trim().length > a.trim().length ? b : a)).trim()
+  const dash = t.lastIndexOf(' - ')
+  if (dash >= 40 && t.length - dash - 3 <= 30) t = t.slice(0, dash).trim()
+  const hype = (config.titleHypePrefixes ?? []).find((w) => new RegExp(`^${w}\\s*!+\\s*`).test(t))
+  if (hype) t = t.replace(new RegExp(`^${hype}\\s*!+\\s*`), '')
+  return t.replace(/\s*!+/g, '').replace(/\s+/g, ' ').trim()
+}
+
 /** WordPress feeds end the excerpt with "[…] The post X appeared first on Outlet." — feed furniture, not the story. */
 const cleanSummary = (s) => String(s ?? '')
   .replace(/\s*The post .*? appeared first on .*$/is, '')
@@ -230,6 +244,7 @@ const sorted = [...byUrl.values()]
   // stories kept from earlier runs follow today's rules too: newly excluded words, cleaned summaries
   .filter((s) => !containsAny(s.title, config.excludeKeywords ?? []))
   .map((s) => {
+    s = { ...s, title: cleanTitle(s.title) }
     const summary = cleanSummary(s.summary)
     // stories kept from earlier runs were filed before a phrase was added to categoryIgnorePhrases
     if (containsAny(`${s.title} ${summary}`, config.categoryIgnorePhrases ?? [])) s = { ...s, category: categorize(`${s.title} ${summary}`) }
