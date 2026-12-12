@@ -91,7 +91,7 @@ export default function PollPanel() {
         <>
           {!polls && !loadError && <p>กำลังโหลดโพล…</p>}
           {loadError && <p>โหลดโพลไม่ได้ ลองใหม่อีกครั้งภายหลัง</p>}
-          {polls && !poll && <><h3 id="poll-heading">ยังไม่มีโพล</h3><p>สมาชิกตั้งโพลแรกเกี่ยวกับเรื่องน้ำได้เลย</p></>}
+          {polls && !poll && <><h3 id="poll-heading">ยังไม่มีโพลจากสมาชิก</h3><p>สมาชิกตั้งโพลแรกเกี่ยวกับเรื่องน้ำได้เลย หรือ <a href="#events">โหวตคำถามของ WAREE ด้านล่าง</a></p></>}
           {poll && (
             <>
               {published === poll.id && <p className="member-message is-info" role="status">เผยแพร่แล้ว โพลนี้จะสุ่มขึ้นให้ผู้อ่านคนอื่นด้วย</p>}

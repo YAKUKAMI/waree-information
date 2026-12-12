@@ -30,6 +30,7 @@ import { community } from './lib/community'
 import MemberPanel from './components/MemberPanel'
 import PollPanel from './components/PollPanel'
 import CommunityPoll from './components/CommunityPoll'
+import { usePhone } from './lib/usePhone'
 import AboutMenu from './components/AboutMenu'
 import SocialIcons from './components/SocialIcons'
 import ShareButton from './components/ShareButton'
@@ -48,6 +49,7 @@ function Brand() {
 
 function SiteHeader() {
   const [query, setQuery] = useState('')
+  const phone = usePhone()
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   const { user, loginOpen: memberOpen, toggleLogin, closeLogin } = useAuth()
@@ -124,7 +126,7 @@ function SiteHeader() {
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search stories"
+                placeholder={phone ? 'ค้นหาข่าว' : 'Search stories'}
               />
               <Search size={17} aria-hidden="true" />
             </label>
@@ -200,6 +202,15 @@ function PromoCarousel({ banners }: { banners: Banner[] }) {
   const [active, setActive] = useState(0)
   const reduceMotion = useReducedMotion()
   const swiperRef = useRef<SwiperInstance | null>(null)
+
+  // no real stories yet (loading, or the feed failed): grey blocks, not template "waiting for news" slides
+  if (banners.every((b) => !b.image && !b.url)) {
+    return (
+      <section className="promo-carousel" aria-label="แนะนำเรื่องเด่น" aria-busy="true">
+        <div className="promo-banner promo-skeleton"><span /><span /><span /></div>
+      </section>
+    )
+  }
 
   return (
     <section className="promo-carousel" aria-label="แนะนำเรื่องเด่น">
@@ -796,7 +807,7 @@ function App() {
           <CommunityPoll />
         </main>}
         <footer className="site-footer" id="footer">
-          <div className="footer-main"><Brand /><p>ศูนย์รวมข่าวสารและข้อมูลสถานการณ์น้ำ</p><div className="footer-links"><a href="#risk-map">Map</a><a href="#news">News</a><a href="#video">Video</a><a href="#poll">Poll</a></div></div>
+          <div className="footer-main"><Brand /><p>ศูนย์รวมข่าวสารและข้อมูลสถานการณ์น้ำ</p><div className="footer-links"><a href="#risk-map">Map</a><a href="#news">News</a><a href="#video">Video</a><a href="#events">Poll</a></div></div>
           <div className="follow-strip">
             <span>FOLLOW US</span>
             <SocialIcons className="follow-icons" />

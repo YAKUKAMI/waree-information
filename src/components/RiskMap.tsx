@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowUpRight, Maximize2, MapPin, Rotate3d, RotateCcw, X } from 'lucide-react'
 import { useNews } from '../data/liveNews'
+import { usePhone } from '../lib/usePhone'
 import type { Story } from '../data/homepage'
 import { RiskMapScene, tint, touchFirst, webglAvailable, type ScreenPin } from './riskMapScene'
 
@@ -42,9 +43,6 @@ function relatedStories(point: RiskPoint, stories: Story[]) {
 }
 
 // On phones the card is a bottom sheet: over the map it would hide nearly the whole small map.
-const PHONE = '(max-width: 680px)'
-const onPhoneChange = (cb: () => void) => { const mq = window.matchMedia(PHONE); mq.addEventListener('change', cb); return () => mq.removeEventListener('change', cb) }
-const usePhone = () => useSyncExternalStore(onPhoneChange, () => window.matchMedia(PHONE).matches)
 
 function PointCard({ point, related, onClose, sheet }: { point: RiskPoint; related: Story[]; onClose: () => void; sheet: boolean }) {
   return (
