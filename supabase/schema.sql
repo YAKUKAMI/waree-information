@@ -1,6 +1,6 @@
 -- WAREE information: login + community polls
 -- Run once in Supabase: Dashboard → SQL Editor → New query → paste → Run.
--- Everyone can read polls and vote totals. Only signed-in users can create polls and vote,
+-- Everyone can read polls and vote totals. Only Google sign-ins can create polls and vote,
 -- one vote per account per poll. Who voted for what is never readable by other users.
 
 create table if not exists public.polls (
@@ -50,9 +50,21 @@ create policy "options readable" on public.poll_options for select to anon, auth
 drop policy if exists "own votes readable" on public.poll_votes;
 create policy "own votes readable" on public.poll_votes for select to authenticated using (user_id = auth.uid());
 
+-- Only Google accounts vote or create polls: email sign-up is not confirmed and guests used anonymous
+-- sessions, so either could mint voters at will. A Google account is a verified, costly identity.
+create or replace function public.is_google_user()
+returns boolean
+language sql
+stable
+set search_path = ''
+as $$
+  select coalesce((auth.jwt() -> 'app_metadata' -> 'providers') ? 'google', false)
+$$;
+grant execute on function public.is_google_user() to authenticated;
+
 drop policy if exists "vote once" on public.poll_votes;
 create policy "vote once" on public.poll_votes for insert to authenticated
-  with check (user_id = auth.uid() and exists (select 1 from public.polls p where p.id = poll_id and not p.is_hidden));
+  with check (user_id = auth.uid() and public.is_google_user() and exists (select 1 from public.polls p where p.id = poll_id and not p.is_hidden));
 
 revoke all on public.polls, public.poll_options, public.poll_votes from public, anon, authenticated;
 -- Expose only the fields the client uses; keep the poll creator's auth UUID private.
@@ -92,6 +104,9 @@ begin
   -- guests vote under anonymous sessions (Auth → Allow anonymous sign-ins); only members create polls
   if uid is null or coalesce((auth.jwt() ->> 'is_anonymous')::boolean, false) then
     raise exception 'ต้องเข้าสู่ระบบก่อนตั้งโพล' using errcode = '42501';
+  end if;
+  if not public.is_google_user() then
+    raise exception 'โหวตและตั้งโพลได้เฉพาะสมาชิกที่เข้าสู่ระบบด้วย Google' using errcode = '42501';
   end if;
   perform pg_catalog.pg_advisory_xact_lock(70419, pg_catalog.hashtext(uid::text));
   select coalesce(array_agg(btrim(o)), '{}') into cleaned
@@ -226,7 +241,7 @@ drop policy if exists "own community votes readable" on public.community_votes;
 create policy "own community votes readable" on public.community_votes for select to authenticated using (user_id = auth.uid());
 
 drop policy if exists "community vote once" on public.community_votes;
-create policy "community vote once" on public.community_votes for insert to authenticated with check (user_id = auth.uid());
+create policy "community vote once" on public.community_votes for insert to authenticated with check (user_id = auth.uid() and public.is_google_user());
 
 revoke all on public.community_votes from public, anon, authenticated;
 grant select (question_id, option_id, user_id) on public.community_votes to authenticated;

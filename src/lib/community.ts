@@ -5,7 +5,9 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 
-export type User = { id: string; name: string; email?: string }
+/** canVote: only Google accounts vote or create polls (email sign-up is unverified, so it could mint fake voters). */
+export type User = { id: string; name: string; email?: string; canVote: boolean }
+export const VOTE_NEEDS_GOOGLE = 'โหวตและตั้งโพลได้เฉพาะสมาชิกที่เข้าสู่ระบบด้วย Google'
 export type OAuthProvider = 'google' | 'facebook'
 export type PollOption = { id: string; label: string; votes: number }
 export type Poll = {
@@ -101,11 +103,12 @@ class SupabaseBackend implements CommunityBackend {
     this.client = import('@supabase/supabase-js').then(({ createClient }) => createClient(url, key, { auth: { flowType: 'pkce' } }))
   }
 
-  private toUser(u: { id: string; email?: string; is_anonymous?: boolean; user_metadata?: Record<string, unknown> } | null | undefined): User | null {
-    // anonymous sessions only exist so guests can vote; the site treats them as signed out
+  private toUser(u: { id: string; email?: string; is_anonymous?: boolean; app_metadata?: Record<string, unknown>; user_metadata?: Record<string, unknown> } | null | undefined): User | null {
+    // older guest votes came from anonymous sessions; the site treats those as signed out
     if (!u || u.is_anonymous) return null
     const name = String(u.user_metadata?.display_name ?? u.user_metadata?.full_name ?? u.user_metadata?.name ?? '').trim() || (u.email ?? 'สมาชิก').split('@')[0]
-    return { id: u.id, name, email: u.email }
+    const providers = u.app_metadata?.providers
+    return { id: u.id, name, email: u.email, canVote: Array.isArray(providers) && providers.includes('google') }
   }
 
   async currentUser() {
@@ -190,14 +193,11 @@ class SupabaseBackend implements CommunityBackend {
     return String(data)
   }
 
-  /** Guests vote under a Supabase anonymous session, so each browser still gets one vote per poll. */
+  /** The database refuses non-Google votes too (supabase/schema.sql, is_google_user); this only explains it early. */
   private async voter() {
     const c = await this.client
     const { data } = await c.auth.getSession()
-    if (!data.session) {
-      const { error } = await c.auth.signInAnonymously()
-      if (error) throw new Error('โหวตไม่สำเร็จ ลองใหม่อีกครั้ง')
-    }
+    if (!this.toUser(data.session?.user)?.canVote) throw new Error(VOTE_NEEDS_GOOGLE)
     return c
   }
 
@@ -322,7 +322,7 @@ class DemoBackend implements CommunityBackend {
   private sessionUser(): User | null {
     const id = storage.get(DEMO_SESSION)
     const u = id ? this.load().users[id] : undefined
-    return u ? { id: u.id, name: u.name, email: u.email } : null
+    return u ? { id: u.id, name: u.name, email: u.email, canVote: true } : null // demo data never leaves this browser
   }
   private emit() { const u = this.sessionUser(); for (const l of this.listeners) l(u) }
   /** Signed-in demo user, or this browser's visitor id for guests. */

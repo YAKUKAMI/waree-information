@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { ArrowRight, Plus, X } from 'lucide-react'
-import { community, MAX_OPTIONS, MIN_OPTIONS, slotStorage, validatePoll, visitorId, type Poll } from '../lib/community'
+import { community, MAX_OPTIONS, MIN_OPTIONS, slotStorage, validatePoll, visitorId, VOTE_NEEDS_GOOGLE, type Poll } from '../lib/community'
 import { useAuth } from '../lib/auth'
 import { currentSlot, msUntilNextSlot, pickPoll, rememberPick, rememberedPick } from '../lib/pollRotation'
 import PollOptions from './PollOptions'
@@ -56,6 +56,7 @@ export default function PollPanel() {
 
   const vote = async (optionId: string) => {
     if (!poll) return
+    if (mode === 'supabase' && !user?.canVote) { setError(VOTE_NEEDS_GOOGLE); if (!user) openLogin('signin'); return }
     setBusy(true)
     setError(null)
     try {
@@ -103,8 +104,10 @@ export default function PollPanel() {
               </p>
             </>
           )}
-          {user ? (
+          {user?.canVote ? (
             <a href="#poll" onClick={(e) => { e.preventDefault(); setCreating(true) }}>ตั้งโพลใหม่ <ArrowRight size={13} /></a>
+          ) : user ? (
+            <p className="poll-meta">{VOTE_NEEDS_GOOGLE}</p>
           ) : (
             <a href="#poll" onClick={(e) => { e.preventDefault(); openLogin('signin') }}>เข้าสู่ระบบเพื่อตั้งโพล <ArrowRight size={13} /></a>
           )}

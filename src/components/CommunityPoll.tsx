@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Shuffle } from 'lucide-react'
 import { useAuth } from '../lib/auth'
-import { community, type CommunityTally } from '../lib/community'
+import { community, VOTE_NEEDS_GOOGLE, type CommunityTally } from '../lib/community'
 import PollOptions from './PollOptions'
 
 // Question and option ids are stored with each vote (supabase/schema.sql, community_votes):
@@ -40,7 +40,7 @@ const pickOther = (current: number) => {
 }
 
 export default function CommunityPoll() {
-  const { user, mode } = useAuth()
+  const { user, mode, openLogin } = useAuth()
   const [index, setIndex] = useState(() => Math.floor(Math.random() * QUESTIONS.length))
   const [tally, setTally] = useState<CommunityTally>({})
   const [mine, setMine] = useState<Record<string, string>>({})
@@ -59,6 +59,7 @@ export default function CommunityPoll() {
   }, [reload, user])
 
   const vote = async (optionId: string) => {
+    if (mode === 'supabase' && !user?.canVote) { setError(VOTE_NEEDS_GOOGLE); if (!user) openLogin('signin'); return }
     setBusy(true)
     setError(null)
     try {
