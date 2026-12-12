@@ -73,7 +73,9 @@ export default function MemberPanel() {
     <form className="member-form" onSubmit={submit} noValidate>
       <span className="eyebrow">WAREE information</span>
       <strong>{loginView === 'signup' ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ'}</strong>
-      <p>{loginView === 'signup' ? 'สมาชิกตั้งโพลและโหวตได้' : 'เข้าสู่ระบบเพื่อตั้งโพลและโหวต'}</p>
+      <p>{mode === 'supabase'
+        ? (loginView === 'signup' ? 'สมัครด้วยอีเมลได้ แต่ตั้งโพลและโหวตได้เฉพาะบัญชีที่เข้าสู่ระบบด้วย Google' : 'ตั้งโพลและโหวตได้เมื่อเข้าสู่ระบบด้วย Google')
+        : (loginView === 'signup' ? 'สมาชิกตั้งโพลและโหวตได้' : 'เข้าสู่ระบบเพื่อตั้งโพลและโหวต')}</p>
       {mode === 'supabase' && (
         <div className="member-oauth">
           {PROVIDERS.filter((provider) => provider.ready).map((provider) => (

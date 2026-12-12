@@ -80,7 +80,9 @@ function similarity(a, b) {
 
 const containsAny = (haystack, words) => words.some((w) => haystack.includes(w))
 
-function categorize(haystack) {
+function categorize(text) {
+  // phrases that contain a category word but mean something else ("genetic contamination" is not pollution)
+  const haystack = (config.categoryIgnorePhrases ?? []).reduce((t, p) => t.replaceAll(p, ' '), text)
   let best = { name: 'ข่าวน้ำ', hits: 0 }
   for (const cat of config.categories ?? []) {
     const hits = cat.keywords.filter((k) => haystack.includes(k)).length
@@ -229,6 +231,8 @@ const sorted = [...byUrl.values()]
   .filter((s) => !containsAny(s.title, config.excludeKeywords ?? []))
   .map((s) => {
     const summary = cleanSummary(s.summary)
+    // stories kept from earlier runs were filed before a phrase was added to categoryIgnorePhrases
+    if (containsAny(`${s.title} ${summary}`, config.categoryIgnorePhrases ?? [])) s = { ...s, category: categorize(`${s.title} ${summary}`) }
     // many feeds' excerpt is only the headline cut short: showing it twice is noise
     const repeatsTitle = summary && s.title.replace(/\s+/g, ' ').startsWith(summary.replace(/…$/, '').trim())
     return { ...s, summary: repeatsTitle ? '' : summary }

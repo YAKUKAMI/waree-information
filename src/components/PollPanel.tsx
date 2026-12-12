@@ -12,6 +12,8 @@ const formatCountdown = (ms: number) => {
 
 export default function PollPanel() {
   const { user, ready, mode, openLogin } = useAuth()
+  // guests can still tap an option to open the login; signed-in email accounts see disabled options
+  const needsGoogle = mode === 'supabase' && !user?.canVote
   const [polls, setPolls] = useState<Poll[] | null>(null)
   const [loadError, setLoadError] = useState(false)
   const [slot, setSlot] = useState(currentSlot)
@@ -56,7 +58,7 @@ export default function PollPanel() {
 
   const vote = async (optionId: string) => {
     if (!poll) return
-    if (mode === 'supabase' && !user?.canVote) { setError(VOTE_NEEDS_GOOGLE); if (!user) openLogin('signin'); return }
+    if (needsGoogle) { openLogin('signin'); return } // the rule is already shown above the options
     setBusy(true)
     setError(null)
     try {
@@ -97,7 +99,8 @@ export default function PollPanel() {
             <>
               {published === poll.id && <p className="member-message is-info" role="status">เผยแพร่แล้ว โพลนี้จะสุ่มขึ้นให้ผู้อ่านคนอื่นด้วย</p>}
               <h3 id="poll-heading">{poll.question}</h3>
-              <PollOptions choices={poll.options} myVote={poll.myVote} busy={busy} onVote={(optionId) => void vote(optionId)} />
+              {needsGoogle && <p className="poll-meta">{VOTE_NEEDS_GOOGLE}</p>}
+              <PollOptions choices={poll.options} myVote={poll.myVote} busy={busy || Boolean(user && needsGoogle)} onVote={(optionId) => void vote(optionId)} />
               {error && <p className="member-message is-error" role="alert">{error}</p>}
               <p className="poll-meta">
                 {poll.totalVotes} เสียง · ตั้งโดย {poll.createdByName}{poll.example ? ' (ตัวอย่าง)' : ''}

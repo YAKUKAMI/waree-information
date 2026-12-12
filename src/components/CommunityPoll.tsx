@@ -41,6 +41,8 @@ const pickOther = (current: number) => {
 
 export default function CommunityPoll() {
   const { user, mode, openLogin } = useAuth()
+  // guests can still tap an option to open the login; signed-in email accounts see disabled options
+  const needsGoogle = mode === 'supabase' && !user?.canVote
   const [index, setIndex] = useState(() => Math.floor(Math.random() * QUESTIONS.length))
   const [tally, setTally] = useState<CommunityTally>({})
   const [mine, setMine] = useState<Record<string, string>>({})
@@ -59,7 +61,7 @@ export default function CommunityPoll() {
   }, [reload, user])
 
   const vote = async (optionId: string) => {
-    if (mode === 'supabase' && !user?.canVote) { setError(VOTE_NEEDS_GOOGLE); if (!user) openLogin('signin'); return }
+    if (needsGoogle) { openLogin('signin'); return } // the rule is already shown above the options
     setBusy(true)
     setError(null)
     try {
@@ -81,10 +83,11 @@ export default function CommunityPoll() {
       <div>
         <span className="section-overline">WATER / COMMUNITY{mode === 'demo' ? ' · โหมดทดลอง' : ''}</span>
         <h2>{question}</h2>
+        {needsGoogle && <p>{VOTE_NEEDS_GOOGLE}</p>}
         <PollOptions
           choices={Object.entries(options).map(([optionId, label]) => ({ id: optionId, label, votes: counts[optionId] ?? 0 }))}
           myVote={myVote}
-          busy={busy}
+          busy={busy || Boolean(user && needsGoogle)}
           onVote={(optionId) => void vote(optionId)}
         />
         {error && <p className="member-message is-error" role="alert">{error}</p>}
