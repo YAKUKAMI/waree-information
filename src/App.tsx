@@ -50,6 +50,17 @@ function Brand() {
 function SiteHeader() {
   const [query, setQuery] = useState('')
   const phone = usePhone()
+  // desktop: the header sticks with only the menu bar showing, so it is pulled up by the height above the bar
+  const headerRef = useRef<HTMLElement | null>(null)
+  useEffect(() => {
+    const header = headerRef.current
+    const nav = header?.querySelector<HTMLElement>('.primary-nav')
+    if (!header || !nav) return
+    const measure = () => header.style.setProperty('--nav-offset', `${nav.offsetTop}px`)
+    const observer = new ResizeObserver(measure)
+    observer.observe(header)
+    return () => observer.disconnect()
+  }, [])
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   const { user, loginOpen: memberOpen, toggleLogin, closeLogin } = useAuth()
@@ -90,7 +101,7 @@ function SiteHeader() {
   const noMatch = query.trim().length >= 2 && results.length === 0
 
   return (
-    <header className="site-header">
+    <header className="site-header" ref={headerRef}>
       <div className="utility-row">
         <button
           className="icon-button menu-toggle"

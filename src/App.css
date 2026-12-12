@@ -1168,3 +1168,10 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .all-news-tabs a { flex: none; min-height: 40px; font-size: calc(14px * var(--text-scale)); }
   .all-news-more { min-height: 48px; font-size: calc(15px * var(--text-scale)); }
 }
+
+/* desktop and tablet: the menu bar follows the page; the logo row above it scrolls away */
+@media (min-width: 681px) {
+  .site-header { position: sticky; top: calc(-1 * var(--nav-offset, 144px)); z-index: 20; background: #f4f4f3; }
+  /* menu links land below the bar, not under it */
+  html { scroll-padding-top: 64px; }
+}
