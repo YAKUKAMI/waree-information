@@ -441,10 +441,8 @@ function LeadStory({ story }: { story: Story }) {
 }
 
 function LatestList() {
-  const [expanded, setExpanded] = useState(false)
   const { status, updatedAt, sections } = useNews()
-  const latestStories = sections.latest
-  const visibleStories = expanded ? latestStories : latestStories.slice(0, LATEST_UP_FRONT)
+  const visibleStories = sections.latest.slice(0, LATEST_UP_FRONT)
   return (
     <section className="latest-panel" aria-labelledby="latest-heading">
       <div className="section-kicker"><span className="live-dot" /> {status === 'live' ? 'LIVE WATER NEWS' : status === 'loading' ? 'LOADING…' : 'WAITING FOR WATER NEWS'}</div>
@@ -458,9 +456,9 @@ function LatestList() {
           </a>
         ))}
       </div>
-      {latestStories.length > 5 && <button className="more-link latest-more" type="button" onClick={() => setExpanded((value) => !value)}>
-        {expanded ? 'แสดงน้อยลง' : 'ดูข่าวทั้งหมด'} <ArrowRight size={14} />
-      </button>}
+      {sections.latest.length > LATEST_UP_FRONT && <a className="more-link latest-more" href={allNewsHref()}>
+        ดูข่าวทั้งหมด <ArrowRight size={14} />
+      </a>}
     </section>
   )
 }
