@@ -276,6 +276,18 @@ for (const story of sorted) {
   grams.push(g)
   events.push([story])
 }
+// When a party, ministry or press-release site and a news outlet report the same news, show the outlet's report.
+const notNewsroom = (story) => containsAny(story.source ?? '', config.preferOtherSources ?? [])
+for (const [i, kept] of unique.entries()) {
+  if (!notNewsroom(kept)) continue
+  const outlet = events[i].find((member) => !notNewsroom(member)) // members are newest first
+  if (!outlet) continue
+  unique[i] = {
+    ...outlet,
+    alsoReportedBy: [...new Set(events[i].map((m) => m.source))].filter((n) => n !== outlet.source),
+    ...(outlet.image ? {} : { image: kept.image, imageRelated: Boolean(kept.image), imageFromCategory: kept.imageFromCategory }),
+  }
+}
 const items = unique.slice(0, config.maxItems ?? 150)
 
 /** Can another site show this picture? Asked the way a browser asks for an image on our page, because some news
