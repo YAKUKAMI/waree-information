@@ -1,5 +1,5 @@
 :root {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", "Noto Sans Thai", Tahoma, sans-serif;
+  font-family: "IBM Plex Sans Thai Looped", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", Tahoma, sans-serif;
   color: #151515;
   background: #f4f4f3;
   font-synthesis: none;
@@ -15,9 +15,9 @@
   --accent: #087d8a;
   --muted: #777;
   --rule: #ddd;
-  /* type follows thestandard.co: Kanit headlines, Rubik for Latin labels and menus, system font for body text */
-  --font-head: "Kanit", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", Tahoma, sans-serif;
-  --font-label: "Rubik", "Kanit", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+  /* every text uses IBM Plex Sans Thai Looped: 400 body, 500–700 where App.css asks for bolder type */
+  --font-head: "IBM Plex Sans Thai Looped", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", Tahoma, sans-serif;
+  --font-label: "IBM Plex Sans Thai Looped", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
 }
 
 /* Dark mode follows the device setting. App.css pairs its fixed colours with light-dark(); the tokens switch here. */

@@ -4,7 +4,7 @@ import { A11y, Autoplay } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 import type { Swiper as SwiperInstance } from 'swiper'
 import 'swiper/css'
-import wareeLogo from './assets/waree-information-logo.jpg'
+import wareeLogo from './assets/waree-information-logo.png'
 import {
   ArrowDown,
   ArrowLeft,

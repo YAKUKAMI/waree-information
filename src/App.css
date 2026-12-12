@@ -492,8 +492,11 @@
 
 .site-footer { margin: 0 -34px; padding: 34px; color: #fff; background: #111; }
 .footer-main { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr) 2fr; align-items: center; gap: 28px; padding-bottom: 26px; }
-.site-footer .brand { gap: 10px; padding: 3px 8px; border-radius: 2px; background: #fff; }
+.site-footer .brand { gap: 10px; padding: 3px 8px; border-radius: 2px; }
 .site-footer .brand-logo { width: 180px; height: 34px; }
+/* the logo is black type on a transparent PNG: on dark backgrounds turn the type white and keep the blue wave blue */
+.site-footer .brand-logo { filter: invert(1) hue-rotate(180deg); }
+@media (prefers-color-scheme: dark) { .site-header .brand-logo { filter: invert(1) hue-rotate(180deg); } }
 .footer-main > p { color: #aaa; font-size: calc(10px * var(--text-scale)); }
 .footer-links { display: flex; flex-wrap: wrap; justify-content: end; gap: 10px 16px; }
 .footer-links a { color: #ddd; text-decoration: none; font-size: calc(9px * var(--text-scale)); }
