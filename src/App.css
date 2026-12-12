@@ -984,7 +984,7 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 .risk-legend span { display: inline-flex; align-items: center; gap: 5px; }
 .risk-legend i { width: 12px; height: 12px; border: 1.5px solid #d71920; border-radius: 50%; }
-.risk-list { display: flex; flex-direction: column; border-top: 4px solid #171717; padding-top: 10px; }
+.risk-list { display: flex; flex-direction: column; padding-top: 10px; }
 .risk-list-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; }
 .risk-example-tag { align-self: flex-start; display: inline-block; padding: 2px 7px; background: #fdecec; color: #a3141a; font-size: calc(10px * var(--text-scale)); font-weight: 700; }
 .risk-empty { color: #777; font-size: calc(12px * var(--text-scale)); }
