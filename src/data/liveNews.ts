@@ -172,7 +172,12 @@ export function buildSections(items: NewsItem[], videos: NewsVideo[] = [], podca
   }
   const withImageFirst = [...newest.filter((i) => i.image), ...newest.filter((i) => !i.image)]
 
-  const [lead] = take(withImageFirst, 1, [leadStory])
+  // Lead: of the last day's pictured stories, the one the most outlets reported (newest wins a tie)
+  const dayAgo = Date.now() - 86_400_000
+  const leadPool = withImageFirst
+    .filter((i) => i.image && Date.parse(i.publishedAt) >= dayAgo)
+    .sort((a, b) => (b.alsoReportedBy?.length ?? 0) - (a.alsoReportedBy?.length ?? 0))
+  const [lead] = take([...leadPool, ...withImageFirst], 1, [leadStory])
   const featured = take(withImageFirst, featuredStories.length, featuredStories)
   const bySection = (key: keyof typeof SECTION_CATEGORIES, fallback: Story[]) =>
     take(newest.filter((i) => i.category === SECTION_CATEGORIES[key]), fallback.length, fallback)
@@ -182,7 +187,8 @@ export function buildSections(items: NewsItem[], videos: NewsVideo[] = [], podca
   const wealth = bySection('wealth', wealthStories)
   const multiOutlet = newest.filter((i) => i.alsoReportedBy?.length)
   const editors = take([...multiOutlet, ...newest], editorStories.length, editorStories)
-  const opinion = take(newest, opinionStories.length, opinionStories)
+  // water features and explainers; the newest one is already on the featured-topic card
+  const opinion = articles.slice(1, 4).map(articleToStory)
   // the newest water article; without one, a news story that has no picture
   const topic = articles[0] ? articleToStory(articles[0]) : take(newest.filter((i) => !i.image), 1, [])[0] ?? null
   const latest = [...newest.slice(0, 12).map(toStory), ...latestStories].slice(0, Math.max(latestStories.length, Math.min(12, newest.length)))

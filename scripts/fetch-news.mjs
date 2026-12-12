@@ -43,6 +43,12 @@ const decodeEntities = (s) => s
 const stripHtml = (html) => decodeEntities(String(html).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim()
 
 const shorten = (s, max = 220) => (s.length <= max ? s : `${s.slice(0, max).replace(/\s+\S*$/, '')}…`)
+/** WordPress feeds end the excerpt with "[…] The post X appeared first on Outlet." — feed furniture, not the story. */
+const cleanSummary = (s) => String(s ?? '')
+  .replace(/\s*The post .*? appeared first on .*$/is, '')
+  .replace(/\s*\[(?:…|\.\.\.|&hellip;)\]/g, '…')
+  .replace(/\s+/g, ' ')
+  .trim()
 
 function normalizeUrl(raw) {
   try {
@@ -172,7 +178,7 @@ await mapLimit((config.sources ?? []).filter((s) => s.enabled !== false), 4, asy
       if (outlet !== source.name && title.endsWith(` - ${outlet}`)) title = title.slice(0, -outlet.length - 3).trim()
       const link = text(item.link) || item.link?.['@href'] || text(item.guid)
       if (!title || !link) continue
-      let summary = shorten(stripHtml(text(item.description) || text(item['content:encoded']) || text(item.summary)))
+      let summary = shorten(cleanSummary(stripHtml(text(item.description) || text(item['content:encoded']) || text(item.summary))))
       // An aggregator's description only repeats the headline and outlet name.
       if (outlet !== source.name && summary.startsWith(title)) summary = ''
       const haystack = `${title} ${summary}`
@@ -219,6 +225,14 @@ for (const story of [...previous, ...fresh]) {
 const cutoff = Date.now() - (config.maxAgeDays ?? 30) * 86_400_000
 const sorted = [...byUrl.values()]
   .filter((s) => new Date(s.publishedAt).getTime() >= cutoff)
+  // stories kept from earlier runs follow today's rules too: newly excluded words, cleaned summaries
+  .filter((s) => !containsAny(s.title, config.excludeKeywords ?? []))
+  .map((s) => {
+    const summary = cleanSummary(s.summary)
+    // many feeds' excerpt is only the headline cut short: showing it twice is noise
+    const repeatsTitle = summary && s.title.replace(/\s+/g, ' ').startsWith(summary.replace(/…$/, '').trim())
+    return { ...s, summary: repeatsTitle ? '' : summary }
+  })
   .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
 
 const unique = []
@@ -497,7 +511,7 @@ await mapLimit(config.articleSources ?? [], 3, async (site) => {
       freshArticles.push({
         id: createHash('sha1').update(normalizeUrl(link)).digest('hex').slice(0, 12),
         title,
-        summary: shorten(stripHtml(text(item.description) || text(item['content:encoded']))),
+        summary: shorten(cleanSummary(stripHtml(text(item.description) || text(item['content:encoded'])))),
         url: link.trim(),
         source: site.name,
         image: imageFromItem(item, link),
