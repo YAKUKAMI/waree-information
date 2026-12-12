@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronDown, X } from 'lucide-react'
 import { community, type ContactTopic } from '../lib/community'
@@ -17,6 +17,20 @@ export default function AboutMenu({ onNavigate }: { onNavigate: () => void }) {
   const [view, setView] = useState<View | null>(null)
   const rootRef = useRef<HTMLDivElement>(null)
   const dialogRef = useRef<HTMLDialogElement>(null)
+  // a mouse opens the menu on hover (like apple.com); touch keeps tap-to-toggle
+  const hovering = useRef(false)
+  const leaveTimer = useRef<number | undefined>(undefined)
+  const onEnter = (e: PointerEvent) => {
+    if (e.pointerType !== 'mouse') return
+    window.clearTimeout(leaveTimer.current)
+    hovering.current = true
+    setOpen(true)
+  }
+  const onLeave = (e: PointerEvent) => {
+    if (e.pointerType !== 'mouse') return
+    hovering.current = false
+    leaveTimer.current = window.setTimeout(() => setOpen(false), 150)
+  }
 
   useEffect(() => {
     if (!open) return
@@ -35,8 +49,8 @@ export default function AboutMenu({ onNavigate }: { onNavigate: () => void }) {
   const show = (next: View) => { setOpen(false); onNavigate(); setView(next) }
 
   return (
-    <div className={`about-menu ${open ? 'is-open' : ''}`} ref={rootRef}>
-      <button type="button" className="about-toggle" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((o) => !o)}>
+    <div className={`about-menu ${open ? 'is-open' : ''}`} ref={rootRef} onPointerEnter={onEnter} onPointerLeave={onLeave}>
+      <button type="button" className="about-toggle" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((o) => hovering.current || !o)}>
         ABOUT <ChevronDown size={12} aria-hidden="true" />
       </button>
       {open && (
