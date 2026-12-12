@@ -31,7 +31,8 @@ export const navItems = [
   { label: 'MAP', href: '#risk-map' },
   { label: 'NEWS', href: '#news' },
   { label: 'VIDEO', href: '#video' },
-  { label: 'POLL', href: '#poll' },
+  { label: 'POLL', href: '#polls' },
+  { label: 'JOURNAL', href: '#journal' },
 ]
 
 export const leadStory: Story = {

@@ -24,6 +24,8 @@ import {
   X,
 } from 'lucide-react'
 import { navItems, type Story, SOURCE_PLACEHOLDER } from './data/homepage'
+import { SOURCE_TYPE_LABEL, sourceType } from './data/sourceTypes'
+import { MemberPage, PollsPage } from './components/CommunityPages'
 import { type Banner, JOURNAL_TAB, LATEST_UP_FRONT, type LiveNewsState, NewsContext, timeAgo, useLiveNews, useNews } from './data/liveNews'
 import { useAuth } from './lib/auth'
 import { community } from './lib/community'
@@ -310,7 +312,24 @@ function storyLinkProps(story: Story, fallback = '#news') {
 }
 
 function SourceBadge({ story }: { story: Story }) {
-  return <span className={`source-badge ${story.source ? '' : 'is-pending'}`}><Newspaper size={12} aria-hidden="true" />{storySource(story)}</span>
+  const type = sourceType(story.source)
+  return (
+    <>
+      <span className={`source-badge ${story.source ? '' : 'is-pending'}`}><Newspaper size={12} aria-hidden="true" />{storySource(story)}</span>
+      {story.source && <SourceTypeTag type={type} />}
+    </>
+  )
+}
+
+/** Who published it: shown on every card; in one-line lists only when it is not a news outlet. */
+function SourceTypeTag({ type }: { type: ReturnType<typeof sourceType> }) {
+  return <span className={`source-type is-${type}`}>{SOURCE_TYPE_LABEL[type]}</span>
+}
+
+/** Source line for compact lists: "ข่าวสด", or "กรมควบคุมมลพิษ · หน่วยงานรัฐ" when it is not a news outlet. */
+function storySourceLine(story: Story) {
+  const type = sourceType(story.source)
+  return type === 'news' || !story.source ? storySource(story) : <>{storySource(story)} <SourceTypeTag type={type} /></>
 }
 
 function StoryMeta({ story }: { story: Story }) {
@@ -435,7 +454,7 @@ function LatestList() {
           <a className="latest-item" {...storyLinkProps(story)} key={`${story.id}-latest`}>
             <span className="latest-number">{String(index + 1).padStart(2, '0')}</span>
             <StoryVisual story={story} loading="lazy" />
-            <span className="latest-copy"><span>{storySource(story)} · {story.category}</span><strong>{story.title}</strong><small>{story.time}</small></span>
+            <span className="latest-copy"><span>{storySourceLine(story)} · {story.category}</span><strong>{story.title}</strong><small>{story.time}</small></span>
           </a>
         ))}
       </div>
@@ -457,7 +476,7 @@ function MostPopular() {
         {popular.map((story, index) => (
           <a className="latest-item is-text" {...storyLinkProps(story)} key={`${story.id}-popular`}>
             <span className="latest-number">{String(index + 1).padStart(2, '0')}</span>
-            <span className="latest-copy"><span>{storySource(story)} · {story.category}</span><strong>{story.title}</strong>{story.views && <small className="view-count"><Eye size={11} /> {story.views}</small>}</span>
+            <span className="latest-copy"><span>{storySourceLine(story)} · {story.category}</span><strong>{story.title}</strong>{story.views && <small className="view-count"><Eye size={11} /> {story.views}</small>}</span>
           </a>
         ))}
       </div>
@@ -574,7 +593,7 @@ function HeadlineRow({ stories }: { stories: Story[] }) {
     <div className="editorial-more">
       {stories.map((story) => (
         <a className="editorial-more-item" {...storyLinkProps(story)} key={story.id}>
-          <small>{storySource(story)} · {story.time}</small>
+          <small>{storySourceLine(story)} · {story.time}</small>
           <strong>{story.title}</strong>
         </a>
       ))}
@@ -604,7 +623,7 @@ function CompactStoryRow({ story }: { story: Story }) {
   return (
     <a className="compact-story-row" {...storyLinkProps(story)}>
       <StoryVisual story={story} loading="lazy" />
-      <span><small>{storySource(story)} · {story.category}</small><strong>{story.title}</strong><em>{story.views !== undefined ? <span className="view-count"><Eye size={11} /> {story.views}</span> : story.time}</em></span>
+      <span><small>{storySourceLine(story)} · {story.category}</small><strong>{story.title}</strong><em>{story.views !== undefined ? <span className="view-count"><Eye size={11} /> {story.views}</span> : story.time}</em></span>
       <ArrowUpRight className="compact-arrow" size={15} />
     </a>
   )
@@ -700,6 +719,18 @@ function OpinionSection() {
   )
 }
 
+/** Newest journal and newsletter issues (วารสาร/จุลสาร); the full list is a tab on the all-news page. */
+function JournalSection() {
+  const journals = useNews().sections.journals
+  if (!journals.length) return null
+  return (
+    <section className="editorial-section journal-section" id="journal">
+      <SectionHeading title="JOURNAL" viewAll={allNewsHref(JOURNAL_TAB)} />
+      <HeadlineRow stories={journals.slice(0, 4)} />
+    </section>
+  )
+}
+
 const PAGE_SIZE = 24
 
 /** All fetched stories, one tab per category plus the YouTube clips. */
@@ -749,13 +780,18 @@ function AllNewsPage({ category }: { category: string | null }) {
   )
 }
 
-/** Category from `#all-news[/<category>]`, or undefined when the hash is anything else (the homepage). */
-function readAllNewsRoute(): string | null | undefined {
+type Route = { page: 'all-news'; category: string | null } | { page: 'polls' } | { page: 'member'; handle: string }
+
+/** Page from the hash: `#all-news[/<category>]`, `#polls`, `#member/<handle>`; undefined for the homepage and its anchors. */
+function readRoute(): Route | undefined {
   const hash = window.location.hash
-  if (hash === ALL_NEWS) return null
+  if (hash === ALL_NEWS) return { page: 'all-news', category: null }
   if (hash.startsWith(`${ALL_NEWS}/`)) {
-    try { return decodeURIComponent(hash.slice(ALL_NEWS.length + 1)) } catch { return null }
+    try { return { page: 'all-news', category: decodeURIComponent(hash.slice(ALL_NEWS.length + 1)) } } catch { return { page: 'all-news', category: null } }
   }
+  if (hash === '#polls') return { page: 'polls' }
+  const member = /^#member\/([a-z0-9-]{1,40})$/i.exec(hash)
+  if (member) return { page: 'member', handle: member[1] }
   return undefined
 }
 
@@ -833,10 +869,10 @@ function App() {
   const live = useStoryViews(useLiveNews())
   const { sections } = live
   useEffect(() => { void community.recordVisit() }, [])
-  const [allNews, setAllNews] = useState(readAllNewsRoute)
+  const [route, setRoute] = useState(readRoute)
   // A shared link like /#poll: the browser looked for the anchor before React rendered it, so jump there
   // once the news is in (earlier, the stories still loading above would push the section down again).
-  const landedOn = useRef(readAllNewsRoute() === undefined && window.location.hash.length > 1 ? window.location.hash.slice(1) : null)
+  const landedOn = useRef(readRoute() === undefined && window.location.hash.length > 1 ? window.location.hash.slice(1) : null)
   useEffect(() => {
     const id = landedOn.current
     if (!id || live.status === 'loading') return
@@ -844,12 +880,12 @@ function App() {
     requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }))
   }, [live.status])
   useEffect(() => {
-    let current = readAllNewsRoute()
+    let current = readRoute()
     const onHash = () => {
-      const next = readAllNewsRoute()
+      const next = readRoute()
       const leftAllNews = current !== undefined && next === undefined
       current = next
-      setAllNews(next)
+      setRoute(next)
       // switching pages should jump, not run the page-wide smooth scroll (index.css) across the new page;
       // menu links within the homepage keep the browser's smooth scroll.
       // the homepage sections are not in the DOM while the all-news page is shown, so scroll after it renders
@@ -870,7 +906,9 @@ function App() {
     <div className="site-shell" id="home">
       <div className="site-container">
         <SiteHeader />
-        {allNews !== undefined ? <main><AllNewsPage category={allNews} /></main> : <main>
+        {route?.page === 'all-news' ? <main><AllNewsPage category={route.category} /></main>
+          : route?.page === 'polls' ? <main><PollsPage /></main>
+          : route?.page === 'member' ? <main><MemberPage handle={route.handle} key={route.handle} /></main> : <main>
           <div className="hero-promo-row"><PromoCarousel banners={sections.banners} /></div>
           <section className="editorial-section risk-section" id="risk-map">
             <SectionHeading title="แผนที่จุดเสี่ยง" viewAll={null} />
@@ -927,6 +965,7 @@ function App() {
             <MediaSection />
           </div>
           <OpinionSection />
+          <JournalSection />
           <CommunityPoll />
         </main>}
         <footer className="site-footer" id="footer">

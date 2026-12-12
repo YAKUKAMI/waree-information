@@ -107,6 +107,7 @@ export default function PollPanel() {
               </p>
             </>
           )}
+          <a href="#polls">ดูโพลทั้งหมด <ArrowRight size={13} /></a>
           {user?.canVote ? (
             <a href="#poll" className="poll-create" onClick={(e) => { e.preventDefault(); setCreating(true) }}>ตั้งโพลใหม่ <ArrowRight size={13} /></a>
           ) : user ? (
@@ -120,7 +121,7 @@ export default function PollPanel() {
   )
 }
 
-function CreatePollForm({ onCancel, onCreated }: { onCancel: () => void; onCreated: (pollId: string) => Promise<void> }) {
+export function CreatePollForm({ onCancel, onCreated }: { onCancel: () => void; onCreated: (pollId: string) => Promise<void> }) {
   const { user } = useAuth()
   const [question, setQuestion] = useState('')
   const [options, setOptions] = useState(['', ''])
@@ -169,7 +170,7 @@ function CreatePollForm({ onCancel, onCreated }: { onCancel: () => void; onCreat
         <button type="submit" disabled={busy}>{busy ? 'กำลังบันทึก…' : 'เผยแพร่โพล'}</button>
         <button type="button" className="member-switch" onClick={onCancel}>ยกเลิก</button>
       </div>
-      <p className="poll-meta">โพลจะสุ่มขึ้นให้ผู้อ่านคนอื่นในรอบ 10 นาทีถัดไป</p>
+      <p className="poll-meta">ตั้งได้เฉพาะคำถามเกี่ยวกับน้ำ · โพลจะสุ่มขึ้นให้ผู้อ่านคนอื่นในรอบ 10 นาทีถัดไป</p>
     </form>
   )
 }

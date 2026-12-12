@@ -15,11 +15,16 @@ export type Poll = {
   question: string
   createdAt: string
   createdByName: string
+  /** Public profile id of the creator (#member/<handle>); missing on demo seed polls. */
+  createdByHandle?: string
   options: PollOption[]
   totalVotes: number
   myVote?: string
   example?: boolean
 }
+
+/** A member's public profile page. */
+export type MemberProfile = { handle: string; displayName: string; avatarUrl: string | null; memberSince: string }
 
 export type ContactTopic = 'ads' | 'general' | 'complaint'
 export type ContactMessage = { topic: ContactTopic; name: string; contact: string; message: string }
@@ -47,7 +52,11 @@ export interface CommunityBackend {
   /** Leaves the page for the provider's sign-in and comes back signed in (Supabase only). */
   signInWithProvider(provider: OAuthProvider): Promise<void>
   signOut(): Promise<void>
-  listPolls(): Promise<Poll[]>
+  /** Recent polls, or every poll by one member when `creator` (a profile handle) is given. */
+  listPolls(creator?: string): Promise<Poll[]>
+  /** Creates or refreshes the signed-in member's profile; returns its handle. */
+  ensureProfile(): Promise<string>
+  memberProfile(handle: string): Promise<MemberProfile | null>
   createPoll(user: User, question: string, options: string[]): Promise<string>
   vote(pollId: string, optionId: string): Promise<void>
   /** Count this browser once per day for the owner's visitor totals; never throws. */
@@ -71,11 +80,19 @@ const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefine
 export const MAX_OPTIONS = 6
 export const MIN_OPTIONS = 2
 
+/** Same rule as public.is_water_question() in supabase/schema.sql: words that merely contain "น้ำ" do not count. */
+export function isWaterQuestion(question: string) {
+  return /(น้ำ|ฝน|ท่วม|แล้ง|ประปา|คลอง|เขื่อน|ทะเล|บาดาล|ชลประทาน|อุทกภัย|มลพิษ|ฝาย|บึง|หนอง|ลำธาร|พายุ|สึนามิ|ชายฝั่ง)/
+    .test(question.replace(/น้ำ(หนัก|ใจ|ตา|เสียง|หอม|พริก|ปลา|จิ้ม|ผึ้ง|มูก|ลาย|นม|ส้ม|หวาน|แข็งใส|ชา|เต้าหู้)/g, ''))
+}
+export const WATER_ONLY = 'โพลต้องเป็นคำถามเกี่ยวกับน้ำ เช่น น้ำประปา น้ำท่วม แม่น้ำ คลอง'
+
 export function validatePoll(question: string, options: string[]) {
   const q = question.trim()
   const opts = options.map((o) => o.trim()).filter(Boolean)
   if (q.length < 5) return 'คำถามต้องยาวอย่างน้อย 5 ตัวอักษร'
   if (q.length > 200) return 'คำถามยาวเกิน 200 ตัวอักษร'
+  if (!isWaterQuestion(q)) return WATER_ONLY
   if (opts.length < MIN_OPTIONS) return 'ต้องมีตัวเลือกอย่างน้อย 2 ข้อ'
   if (opts.length > MAX_OPTIONS) return 'ตัวเลือกได้สูงสุด 6 ข้อ'
   if (opts.some((o) => o.length > 80)) return 'ตัวเลือกแต่ละข้อยาวได้ไม่เกิน 80 ตัวอักษร'
@@ -150,11 +167,12 @@ class SupabaseBackend implements CommunityBackend {
     await (await this.client).auth.signOut()
   }
 
-  async listPolls() {
+  async listPolls(creator?: string) {
     const c = await this.client
     const since = new Date(Date.now() - 60 * 86_400_000).toISOString()
+    const query = c.from('polls').select('id, question, created_at, created_by_name, created_by_handle, poll_options(id, label, position)')
     const [{ data: polls, error }, { data: results }, { data: session }] = await Promise.all([
-      c.from('polls').select('id, question, created_at, created_by_name, poll_options(id, label, position)').gte('created_at', since).order('created_at', { ascending: false }).limit(200),
+      (creator ? query.eq('created_by_handle', creator) : query.gte('created_at', since)).order('created_at', { ascending: false }).limit(200),
       c.rpc('poll_results'),
       c.auth.getSession(),
     ])
@@ -174,11 +192,24 @@ class SupabaseBackend implements CommunityBackend {
         question: p.question,
         createdAt: p.created_at,
         createdByName: p.created_by_name,
+        createdByHandle: p.created_by_handle ?? undefined,
         options,
         totalVotes: options.reduce((s, o) => s + o.votes, 0),
         myVote: mine.get(p.id),
       }
     })
+  }
+
+  async ensureProfile() {
+    const { data, error } = await (await this.client).rpc('ensure_profile')
+    if (error) throw new Error(thaiAuthError(error.message))
+    return String(data)
+  }
+
+  async memberProfile(handle: string) {
+    const { data, error } = await (await this.client).from('profiles').select('handle, display_name, avatar_url, member_since').eq('handle', handle).maybeSingle()
+    if (error) throw new Error(error.message)
+    return data ? { handle: data.handle, displayName: data.display_name, avatarUrl: data.avatar_url, memberSince: data.member_since } : null
   }
 
   async createPoll(user: User, question: string, options: string[]) {
@@ -267,7 +298,7 @@ class SupabaseBackend implements CommunityBackend {
 
 type DemoStore = {
   users: Record<string, { id: string; name: string; email: string }>
-  polls: { id: string; question: string; createdAt: string; createdByName: string; options: { id: string; label: string }[]; example?: boolean }[]
+  polls: { id: string; question: string; createdAt: string; createdByName: string; createdByHandle?: string; options: { id: string; label: string }[]; example?: boolean }[]
   votes: Record<string, Record<string, string>> // pollId → userId → optionId
 }
 
@@ -357,14 +388,26 @@ class DemoBackend implements CommunityBackend {
   async signInWithProvider(): Promise<void> { throw new Error('โหมดทดลองเข้าสู่ระบบด้วย Google/Facebook ไม่ได้') }
   async signOut() { storage.remove(DEMO_SESSION); this.emit() }
 
-  async listPolls() {
+  async listPolls(creator?: string) {
     const store = this.load()
     const me = this.voterId()
-    return store.polls.map((p): Poll => {
+    return store.polls.filter((p) => !creator || p.createdByHandle === creator).map((p): Poll => {
       const votes = store.votes[p.id] ?? {}
       const options = p.options.map((o) => ({ ...o, votes: Object.values(votes).filter((v) => v === o.id).length }))
       return { ...p, options, totalVotes: Object.keys(votes).length, myVote: votes[me] }
     })
+  }
+
+  // demo profiles: the handle is the demo user id
+  async ensureProfile() {
+    const user = this.sessionUser()
+    if (!user) throw new Error('ต้องเข้าสู่ระบบก่อน')
+    return user.id
+  }
+
+  async memberProfile(handle: string) {
+    const user = this.load().users[handle]
+    return user ? { handle, displayName: user.name, avatarUrl: null, memberSince: new Date().toISOString() } : null
   }
 
   async createPoll(user: User, question: string, options: string[]) {
@@ -378,6 +421,7 @@ class DemoBackend implements CommunityBackend {
       question: question.trim(),
       createdAt: new Date().toISOString(),
       createdByName: user.name,
+      createdByHandle: user.id,
       options: options.map((o) => o.trim()).filter(Boolean).map((label) => ({ id: uid(), label })),
     }
     store.polls.unshift(poll)

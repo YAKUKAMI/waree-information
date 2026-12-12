@@ -887,6 +887,14 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 .source-badge.is-pending { background: #f1f1f1; background: light-dark(#f1f1f1, #1a1a1a); color: #8a8a8a; font-weight: 600; }
 .source-badge svg { flex: 0 0 auto; }
+/* publisher type next to the source; official and public sources get a colour, news outlets stay grey */
+.source-type {
+  display: inline-block; padding: 1px 6px; border: 1px solid currentColor; border-radius: 3px;
+  color: #6b6b6b; color: light-dark(#6b6b6b, #a0a0a0); font-size: .9em; font-weight: 700; letter-spacing: 0; line-height: 1.4; text-transform: none; white-space: nowrap;
+}
+.source-type.is-government { color: #0b6b3a; color: light-dark(#0b6b3a, #6fd39c); }
+.source-type.is-public-media { color: #1d5fa8; color: light-dark(#1d5fa8, #82b6f0); }
+.source-type.is-organisation { color: #7a4a00; color: light-dark(#7a4a00, #e9b45f); }
 .story-meta { flex-wrap: wrap; row-gap: 6px; }
 .search-source { display: block; margin-top: 2px; color: #8a8a8a; font-size: calc(11px * var(--text-scale)); }
 .lead-image-brand, .image-mark { text-transform: none; letter-spacing: .2px; }
@@ -952,6 +960,23 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .poll-panel > a.poll-create {
   margin-top: 16px; padding: 10px 14px; color: #fff; color: light-dark(#fff, #151515);
   background: #171717; background: light-dark(#171717, #ececec);
+}
+/* ===== #polls and #member pages ===== */
+.polls-intro { margin: 0 0 14px; color: #696969; color: light-dark(#696969, #929292); font-size: calc(13px * var(--text-scale)); line-height: 1.6; }
+.polls-actions { margin-bottom: 18px; }
+button.poll-create { display: inline-flex; align-items: center; gap: 7px; padding: 10px 14px; border: 0; color: #fff; color: light-dark(#fff, #151515); background: #171717; background: light-dark(#171717, #ececec); font: inherit; font-size: calc(13px * var(--text-scale)); font-weight: 700; cursor: pointer; }
+.polls-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.poll-card { padding: 22px; }
+.poll-card h3 { margin: 0 0 10px; line-height: 1.45; }
+.poll-card .poll-meta a { color: inherit; font-size: inherit; font-weight: 700; margin: 0; text-decoration: underline; }
+.member-head { display: flex; align-items: center; gap: 18px; margin: 6px 0 22px; }
+.member-head h2 { margin: 4px 0; font-size: calc(26px * var(--text-scale)); }
+.member-avatar { display: grid; place-items: center; flex: 0 0 auto; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--ink); color: #fff; color: light-dark(#fff, #151515); font-size: 30px; font-weight: 700; }
+.member-stats { margin: 0; color: #696969; color: light-dark(#696969, #929292); font-size: calc(13px * var(--text-scale)); }
+@media (max-width: 680px) {
+  .polls-grid { grid-template-columns: minmax(0, 1fr); }
+  .member-head { gap: 14px; }
+  .member-avatar { width: 56px; height: 56px; font-size: 24px; }
 }
 .side-note .poll-meta { margin: 6px 0 0; color: #8a8a8a; font-size: calc(10px * var(--text-scale)); }
 .poll-form { margin-top: 6px; }
