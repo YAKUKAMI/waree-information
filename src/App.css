@@ -1175,3 +1175,15 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   /* menu links land below the bar, not under it */
   html { scroll-padding-top: 64px; }
 }
+
+/* Line caps so long headlines don't crowd the page; the full headline is one click away at the source.
+   banner / lead / cards 3 lines, lists and video/podcast titles 2, article summaries 2. */
+.promo-content h2 span, .lead-copy h1, .story-card h3, .editorial-more-item strong, .opinion-grid .story-copy h3 {
+  display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+}
+.latest-copy strong, .media-card strong, .compact-story-row strong, .feature-podcast h2, .opinion-grid .story-copy p {
+  display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+}
+/* article summaries sat larger than their titles */
+.opinion-grid .story-copy p { font-size: calc(13px * var(--text-scale)); }
+

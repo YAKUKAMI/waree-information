@@ -380,7 +380,6 @@ function StoryCard({ story, size = 'normal', rank }: { story: Story; size?: 'nor
       <a {...storyLinkProps(story)} className="story-link">
         <div className="story-image-wrap">
           <StoryVisual story={story} loading="lazy" />
-          {size === 'large' && <span className="image-mark">{storySource(story)}</span>}
         </div>
         <div className="story-copy">
           <StoryMeta story={story} />
@@ -409,13 +408,12 @@ function LeadStory({ story }: { story: Story }) {
       <a {...storyLinkProps(story)} className="lead-link">
         <div className="lead-image-wrap">
           <StoryVisual story={story} loading="eager" fetchPriority="high" />
-          <span className="lead-image-brand">{storySource(story)}</span>
         </div>
         <div className="lead-copy">
           <StoryMeta story={story} />
           <h1>{story.title}</h1>
           <p>{story.description}</p>
-          <div className="story-stats">{story.views !== undefined ? <span className="view-count"><Eye size={13} /> {story.views}</span> : <span />}<span className="read-more">อ่านต่อที่ {storySource(story)} <ArrowUpRight size={13} /></span></div>
+          <div className="story-stats">{story.views !== undefined ? <span className="view-count"><Eye size={13} /> {story.views}</span> : <span />}<span className="read-more">อ่านต่อที่ต้นทาง <ArrowUpRight size={13} /></span></div>
         </div>
       </a>
       {story.url && <ShareButton title={story.title} url={story.url} />}

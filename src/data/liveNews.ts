@@ -179,6 +179,8 @@ export function buildSections(items: NewsItem[], videos: NewsVideo[] = [], podca
     .sort((a, b) => (b.alsoReportedBy?.length ?? 0) - (a.alsoReportedBy?.length ?? 0))
   const [lead] = take([...leadPool, ...withImageFirst], 1, [leadStory])
   const featured = take(withImageFirst, featuredStories.length, featuredStories)
+  // LATEST sits beside these and under the top banner: it lists the newest stories not already shown there
+  const shownAboveLatest = new Set(used)
   const bySection = (key: keyof typeof SECTION_CATEGORIES, fallback: Story[]) =>
     take(newest.filter((i) => i.category === SECTION_CATEGORIES[key]), fallback.length, fallback)
   const news = bySection('news', newsStories)
@@ -191,7 +193,6 @@ export function buildSections(items: NewsItem[], videos: NewsVideo[] = [], podca
   const opinion = articles.slice(1, 4).map(articleToStory)
   // the newest water article; without one, a news story that has no picture
   const topic = articles[0] ? articleToStory(articles[0]) : take(newest.filter((i) => !i.image), 1, [])[0] ?? null
-  const latest = [...newest.slice(0, 12).map(toStory), ...latestStories].slice(0, Math.max(latestStories.length, Math.min(12, newest.length)))
 
   // Banners show pictured stories that no other section shows, and the two carousels show different ones.
   const bannerItems = withImageFirst.filter((i) => i.image && !used.has(i.id))
@@ -209,6 +210,11 @@ export function buildSections(items: NewsItem[], videos: NewsVideo[] = [], podca
     }
   })
 
+  const upperBanners = bannerSet(0)
+  for (const b of upperBanners) if (b.url) shownAboveLatest.add(b.url)
+  const latestItems = newest.filter((i) => !shownAboveLatest.has(i.id) && !shownAboveLatest.has(i.url)).slice(0, 12)
+  const latest = [...latestItems.map(toStory), ...latestStories].slice(0, Math.max(latestStories.length, latestItems.length))
+
   return {
     lead,
     featured,
@@ -222,7 +228,7 @@ export function buildSections(items: NewsItem[], videos: NewsVideo[] = [], podca
     topic,
     videos: videos.map(videoToStory),
     podcast: podcasts[0] ?? null,
-    banners: bannerSet(0),
+    banners: upperBanners,
     bannersLower: bannerSet(banners.length),
     all: newest.map(toStory),
     titles: { news: SECTION_CATEGORIES.news, pop: SECTION_CATEGORIES.pop, life: SECTION_CATEGORIES.life, wealth: SECTION_CATEGORIES.wealth },
