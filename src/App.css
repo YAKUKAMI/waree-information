@@ -303,7 +303,6 @@
 .share-menu { position: absolute; top: 38px; right: 0; display: flex; flex-direction: column; min-width: 150px; padding: 6px 0; background: #fff; box-shadow: 0 10px 30px rgb(0 0 0 / 16%); }
 .share-menu a, .share-menu button { display: flex; align-items: center; gap: 6px; padding: 9px 14px; border: 0; background: none; color: var(--ink); font: inherit; font-size: calc(12px * var(--text-scale)); font-weight: 700; text-align: left; text-decoration: none; cursor: pointer; }
 .share-menu a:hover, .share-menu button:hover { background: #f1f1f0; }
-.popular-panel { margin-top: 22px; }
 .popular-panel .view-count { display: inline-flex; align-items: center; gap: 4px; }
 .story-image-wrap { position: relative; overflow: hidden; aspect-ratio: 1.65 / 1; background: #ececec; }
 .story-image-wrap img { transition: transform 420ms cubic-bezier(.2,.65,.3,1); }
@@ -447,9 +446,9 @@
 .bottom-columns .editors-panel { margin-top: 0; }
 .media-section { min-width: 0; border-top: 4px solid #171717; }
 .media-section > .section-heading { margin-top: 13px; }
-.media-feature-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 14px; }
+.media-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .media-card { min-width: 0; color: var(--ink); text-decoration: none; }
-.media-image { position: relative; aspect-ratio: 1.55 / 1; overflow: hidden; background: #ececec; }
+.media-image { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #ececec; }
 .media-image img { transition: transform 400ms ease; }
 .media-card:hover .media-image img { transform: scale(1.04); }
 .play-button { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 40px; height: 40px; transform: translate(-50%, -50%); border: 1px solid rgb(255 255 255 / 80%); border-radius: 50%; color: #fff; background: rgb(0 0 0 / 38%); backdrop-filter: blur(5px); }
@@ -595,8 +594,6 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .bottom-columns { grid-template-columns: 1fr; gap: 17px; }
   .bottom-columns > .editors-panel { display: none; }
   .media-feature-grid { grid-template-columns: 1fr 1fr; gap: 13px; }
-  .media-card-1 { grid-column: 1 / -1; }
-  .media-card-1 .media-image { aspect-ratio: 1.65 / 1; }
   .media-card > strong { font-size: calc(11px * var(--text-scale)); }
   .opinion-section { margin-inline: -16px; padding: 15px 16px 19px; }
   .opinion-grid { grid-template-columns: 1fr 1fr; gap: 12px 10px; }
@@ -702,7 +699,7 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .editorial-grid, .editorial-side-grid,
   .featured-section .editorial-side-grid,
   .opinion-grid, .media-feature-grid { grid-template-columns: 1fr; gap: 28px; }
-  .opinion-grid .story-card:first-child, .media-card-1 { grid-column: auto; }
+  .opinion-grid .story-card:first-child { grid-column: auto; }
 
   /* Sidebar panels */
   .sponsor-card { min-height: 220px; }
@@ -1076,10 +1073,23 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   position: relative; display: inline-flex; align-items: center; gap: 4px; min-height: 42px; padding: 0 9px;
   border: 0; background: none; color: #141414; font: inherit; font-size: calc(10px * var(--text-scale)); font-weight: 760; letter-spacing: .42px; white-space: nowrap; cursor: pointer;
 }
-.about-toggle svg { transition: transform 180ms ease; }
+.about-toggle { transition: color 240ms ease, background-color 240ms ease; }
+.about-toggle svg { transition: transform 300ms cubic-bezier(.4, 0, .2, 1); }
 .about-menu.is-open .about-toggle { color: #fff; background: var(--ink); }
 .about-menu.is-open .about-toggle svg { transform: rotate(180deg); }
 .about-dropdown { position: absolute; z-index: 40; top: 100%; right: 0; min-width: 210px; margin: 0; padding: 4px 16px; list-style: none; border: 1px solid #ddd; background: #fff; box-shadow: 0 14px 30px rgb(0 0 0 / 12%); }
+/* smooth open/close like apple.com: the panel unfolds from the top and the items fade in one after another */
+.about-dropdown { visibility: hidden; opacity: 0; clip-path: inset(0 0 100% 0); transition: clip-path 320ms cubic-bezier(.4, 0, .2, 1), opacity 240ms ease, visibility 0s linear 320ms; }
+.about-dropdown li { opacity: 0; transform: translateY(-4px); transition: opacity 180ms ease, transform 180ms ease; }
+.about-menu.is-open .about-dropdown { visibility: visible; opacity: 1; clip-path: inset(0 0 -40px 0); transition: clip-path 380ms cubic-bezier(.2, .8, .2, 1), opacity 200ms ease, visibility 0s; }
+.about-menu.is-open .about-dropdown li { opacity: 1; transform: none; transition: opacity 260ms ease, transform 260ms ease; }
+.about-menu.is-open .about-dropdown li:nth-child(1) { transition-delay: 60ms; }
+.about-menu.is-open .about-dropdown li:nth-child(2) { transition-delay: 100ms; }
+.about-menu.is-open .about-dropdown li:nth-child(3) { transition-delay: 140ms; }
+.about-menu.is-open .about-dropdown li:nth-child(4) { transition-delay: 180ms; }
+@media (prefers-reduced-motion: reduce) {
+  .about-dropdown, .about-dropdown li, .about-menu.is-open .about-dropdown, .about-menu.is-open .about-dropdown li { transition: none; }
+}
 .about-dropdown li + li { border-top: 1px solid #e4e4e4; }
 .about-dropdown button { display: block; width: 100%; padding: 12px 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: calc(13px * var(--text-scale)); font-weight: 700; text-align: left; cursor: pointer; }
 .about-dropdown button:hover { color: var(--accent); }
@@ -1105,6 +1115,8 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .about-menu { display: block; width: 100%; }
   .about-toggle { width: 100%; justify-content: space-between; min-height: 56px; padding: 0 22px; font-size: calc(16px * var(--text-scale)); letter-spacing: .4px; border-bottom: 1px solid #eee; }
   .about-dropdown { position: static; min-width: 0; padding: 0 22px 0 38px; border: 0; box-shadow: none; }
+  /* in the phone menu the list sits in the flow, so a closed list must take no room */
+  .about-menu:not(.is-open) .about-dropdown { display: none; }
   .about-dropdown button { min-height: 48px; font-size: calc(15px * var(--text-scale)); }
   .about-dialog { padding: 24px 18px 18px; }
   .about-dialog h2 { font-size: calc(20px * var(--text-scale)); }

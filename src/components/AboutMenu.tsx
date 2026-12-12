@@ -53,14 +53,13 @@ export default function AboutMenu({ onNavigate }: { onNavigate: () => void }) {
       <button type="button" className="about-toggle" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((o) => hovering.current || !o)}>
         ABOUT <ChevronDown size={12} aria-hidden="true" />
       </button>
-      {open && (
-        <ul className="about-dropdown">
-          <li><button type="button" onClick={() => show({ kind: 'about' })}>เกี่ยวกับเว็บ</button></li>
-          {(Object.keys(TOPICS) as ContactTopic[]).map((topic) => (
-            <li key={topic}><button type="button" onClick={() => show({ kind: 'contact', topic })}>{TOPICS[topic]}</button></li>
-          ))}
-        </ul>
-      )}
+      {/* always rendered so it can fade out as well as in; hidden (and unfocusable) by CSS while closed */}
+      <ul className="about-dropdown" aria-hidden={!open}>
+        <li><button type="button" onClick={() => show({ kind: 'about' })}>เกี่ยวกับเว็บ</button></li>
+        {(Object.keys(TOPICS) as ContactTopic[]).map((topic) => (
+          <li key={topic}><button type="button" onClick={() => show({ kind: 'contact', topic })}>{TOPICS[topic]}</button></li>
+        ))}
+      </ul>
       {/* in <body>: the mobile nav is hidden once an item is picked, which would hide the dialog too */}
       {createPortal(
         <dialog className="about-dialog" ref={dialogRef} onClose={() => setView(null)} aria-labelledby="about-dialog-title">
