@@ -37,7 +37,10 @@ export type NewsVideo = { id: string; title: string; url: string; channel: strin
 /** A water episode from a news podcast, written by scripts/fetch-news.mjs. */
 export type NewsPodcast = { id: string; title: string; show: string; url: string; audio: string; image: string | null; duration: string | null; publishedAt: string }
 
-export type NewsFeed = { updatedAt: string; sources: string[]; items: NewsItem[]; videos?: NewsVideo[]; podcasts?: NewsPodcast[] }
+/** A water feature article (explainer, long read) from an outlet in `articleSources`, written by scripts/fetch-news.mjs. */
+export type NewsArticle = { id: string; title: string; summary: string; url: string; source: string; image: string | null; publishedAt: string }
+
+export type NewsFeed = { updatedAt: string; sources: string[]; items: NewsItem[]; videos?: NewsVideo[]; podcasts?: NewsPodcast[]; articles?: NewsArticle[] }
 
 export type Banner = (typeof banners)[number] & { url?: string; image?: string }
 
@@ -51,7 +54,7 @@ export type Sections = {
   wealth: Story[]
   editors: Story[]
   opinion: Story[]
-  /** A text-only story for the "featured topic" card; null keeps its placeholder. */
+  /** The water article (or a text-only story) for the "featured topic" card; null keeps its placeholder. */
   topic: Story | null
   videos: Story[]
   /** Newest water podcast episode for the special-report band; null keeps its placeholder. */
@@ -137,8 +140,21 @@ function videoToStory(video: NewsVideo): Story {
   }
 }
 
+function articleToStory(article: NewsArticle): Story {
+  return {
+    id: `article-${article.id}`,
+    title: article.title,
+    category: 'บทความ',
+    image: article.image,
+    time: timeAgo(article.publishedAt),
+    description: article.summary,
+    source: article.source,
+    url: article.url,
+  }
+}
+
 /** Spread fetched stories over the homepage, padding with placeholders so the layout never breaks. */
-export function buildSections(items: NewsItem[], videos: NewsVideo[] = [], podcasts: NewsPodcast[] = []): Sections {
+export function buildSections(items: NewsItem[], videos: NewsVideo[] = [], podcasts: NewsPodcast[] = [], articles: NewsArticle[] = []): Sections {
   const newest = [...items].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
   const used = new Set<string>()
   const take = (pool: NewsItem[], count: number, fallback: Story[]) => {
@@ -164,7 +180,8 @@ export function buildSections(items: NewsItem[], videos: NewsVideo[] = [], podca
   const multiOutlet = newest.filter((i) => i.alsoReportedBy?.length)
   const editors = take([...multiOutlet, ...newest], editorStories.length, editorStories)
   const opinion = take(newest, opinionStories.length, opinionStories)
-  const [topic = null] = take(newest.filter((i) => !i.image), 1, [])
+  // the newest water article; without one, a news story that has no picture
+  const topic = articles[0] ? articleToStory(articles[0]) : take(newest.filter((i) => !i.image), 1, [])[0] ?? null
   const latest = [...newest.slice(0, 12).map(toStory), ...latestStories].slice(0, Math.max(latestStories.length, Math.min(12, newest.length)))
 
   const bannerItems = withImageFirst.slice(0, banners.length)
@@ -215,7 +232,7 @@ export function useLiveNews(): LiveNewsState {
         const feed = (await res.json()) as NewsFeed
         if (cancelled) return
         setState(feed.items?.length
-          ? { status: 'live', updatedAt: feed.updatedAt, sources: feed.sources ?? [], sections: buildSections(feed.items, feed.videos, feed.podcasts) }
+          ? { status: 'live', updatedAt: feed.updatedAt, sources: feed.sources ?? [], sections: buildSections(feed.items, feed.videos, feed.podcasts, feed.articles) }
           : { status: 'empty', updatedAt: feed.updatedAt, sources: feed.sources ?? [], sections: placeholderSections })
       } catch {
         if (!cancelled) setState((prev) => (prev.status === 'live' ? prev : { status: 'error', sources: [], sections: placeholderSections }))

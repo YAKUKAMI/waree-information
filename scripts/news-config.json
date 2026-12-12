@@ -42,6 +42,16 @@
     { "name": "Morning Wealth · THE STANDARD", "url": "https://anchor.fm/s/3f79955c/podcast/rss" }
   ],
   "maxPodcasts": 6,
+  "articleSources": [
+    { "name": "Greenpeace Thailand", "url": "https://www.greenpeace.org/thailand/feed/" },
+    { "name": "มูลนิธิสืบนาคะเสถียร", "url": "https://www.seub.or.th/feed/" },
+    { "name": "SDG Move", "url": "https://www.sdgmove.com/feed/" },
+    { "name": "ThaiPublica", "url": "https://thaipublica.org/feed/" },
+    { "name": "The Active", "url": "https://theactive.thaipbs.or.th/feed" }
+  ],
+  "articleKeywords": ["น้ำเสีย", "น้ำท่วม", "อุทกภัย", "ภัยแล้ง", "ขาดแคลนน้ำ", "คุณภาพน้ำ", "น้ำประปา", "น้ำบาดาล", "น้ำใต้ดิน", "น้ำดื่ม", "น้ำเค็ม", "ปนเปื้อน", "สารหนู", "แม่น้ำ", "ลุ่มน้ำ", "แหล่งน้ำ", "อ่างเก็บน้ำ", "เขื่อน", "ทะเล", "ชายฝั่ง", "ป่าชายเลน", "ปะการัง", "พะยูน", "ปลาตาย", "ขยะทะเล"],
+  "maxArticles": 6,
+  "articleMaxAgeDays": 120,
   "podcastMaxAgeDays": 180,
   "excludeSources": ["Facebook", "YouTube", "TikTok", "Instagram", "X.com", "Vietnam.vn", "NHK"],
   "keywords": [

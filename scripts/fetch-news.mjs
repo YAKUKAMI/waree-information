@@ -476,12 +476,74 @@ const podcasts = [...new Map([...previousPodcasts, ...freshPodcasts].map((e) => 
   .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
   .slice(0, config.maxPodcasts ?? 6)
 
+// ---------- 6b. water articles (features, explainers) for the "featured topic" card ----------
+// Kept across runs like podcasts: these outlets publish a water piece only now and then.
+
+const freshArticles = []
+// its own word list: place names such as "คลองวังเจ้า" would match the news list's "คลอง"
+const articleWords = config.articleKeywords ?? config.keywords
+await mapLimit(config.articleSources ?? [], 3, async (site) => {
+  try {
+    const { body } = await fetchText(site.url, 'application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.5')
+    const entries = asArray(parser.parse(body)?.rss?.channel?.item)
+    let kept = 0
+    for (const item of entries) {
+      const title = stripHtml(text(item.title))
+      const link = text(item.link)
+      // the headline itself must be about water; a passing mention in the body is not enough
+      if (!title || !link || !containsAny(title, articleWords) || containsAny(title, config.excludeKeywords ?? [])) continue
+      const published = new Date(text(item.pubDate))
+      if (Number.isNaN(published.getTime())) continue
+      freshArticles.push({
+        id: createHash('sha1').update(normalizeUrl(link)).digest('hex').slice(0, 12),
+        title,
+        summary: shorten(stripHtml(text(item.description) || text(item['content:encoded']))),
+        url: link.trim(),
+        source: site.name,
+        image: imageFromItem(item, link),
+        publishedAt: published.toISOString(),
+      })
+      kept++
+    }
+    report.push(`✓ Articles ${site.name}: ${entries.length} posts, ${kept} about water`)
+  } catch (error) {
+    report.push(`✗ Articles ${site.name}: ${error.message}`)
+  }
+})
+
+let previousArticles = []
+try {
+  previousArticles = JSON.parse(await readFile(outPath, 'utf8')).articles ?? []
+} catch {
+  /* first run */
+}
+const articleCutoff = Date.now() - (config.articleMaxAgeDays ?? 120) * 86_400_000
+// an article seen before keeps its checked picture
+const articles = [...new Map([...freshArticles, ...previousArticles].map((a) => [a.id, a])).values()]
+  .filter((a) => new Date(a.publishedAt).getTime() >= articleCutoff)
+  .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt))
+  .slice(0, config.maxArticles ?? 6)
+if (config.fetchArticleImages !== false) {
+  await mapLimit(articles.filter((a) => !a.imageChecked), 3, async (article) => {
+    try {
+      if (!article.image) {
+        const { body, finalUrl } = await fetchText(article.url, 'text/html,application/xhtml+xml')
+        article.image = imageFromHtml(body, finalUrl)
+      }
+      if (article.image && !(await showable(article.image))) article.image = null
+    } catch {
+      /* page unavailable: the card shows the headline only */
+    }
+    article.imageChecked = true
+  })
+}
+
 // ---------- 7. write ----------
 
 await mkdir(dirname(outPath), { recursive: true })
-const output = { updatedAt: new Date().toISOString(), sources: (config.sources ?? []).filter((s) => s.enabled !== false).map((s) => s.name), items, videos, podcasts }
+const output = { updatedAt: new Date().toISOString(), sources: (config.sources ?? []).filter((s) => s.enabled !== false).map((s) => s.name), items, videos, podcasts, articles }
 await writeFile(outPath, `${JSON.stringify(output, null, 2)}\n`)
 
 console.log(report.join('\n'))
-console.log(`→ ${items.length} water stories (${fresh.length} matched this run) , ${videos.length} clips and ${podcasts.length} podcast episodes written to ${outPath}`)
+console.log(`→ ${items.length} water stories (${fresh.length} matched this run) , ${videos.length} clips, ${podcasts.length} podcast episodes and ${articles.length} articles written to ${outPath}`)
 if (report.every((line) => line.startsWith('✗'))) process.exitCode = 1
