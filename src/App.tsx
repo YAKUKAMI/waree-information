@@ -481,8 +481,28 @@ function WaterDayNote() {
  *  is the event's poster (public/ads/ai-kickoff.webp, supplied by the site owner); after that it points to their homepage. Labelled as an ad and linked with rel="sponsored". */
 const AI_KICKOFF_ENDS = Date.parse('2026-12-18T21:00:00+07:00')
 
-function HamsterHubAd() {
-  if (Date.now() < AI_KICKOFF_ENDS) {
+/** 'poster' sits under the article card; 'banner', 'camp' and 'work' fill empty space lower down (desktop only). */
+function HamsterHubAd({ kind = 'poster', className = '' }: { kind?: 'poster' | 'banner' | 'camp' | 'work'; className?: string }) {
+  const kickoff = Date.now() < AI_KICKOFF_ENDS
+  if (kind === 'banner' && kickoff) {
+    return (
+      <a href="https://www.hamsterhub.co/kickoff" target="_blank" rel="sponsored noopener noreferrer" className={`ad-poster ${className}`}>
+        <img src="https://hamsterhub.co/kickoff-site/img/og.webp" alt="AI Kickoff ใช้ AI เป็นใน 2 ชั่วโมง · 18 ธันวาคม 2569 · 19:00–21:00 น. · Discord · ฟรี" width={1200} height={630} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+        <span className="ad-poster-label">โฆษณา</span>
+      </a>
+    )
+  }
+  if (kind === 'work') {
+    return (
+      <a href="https://www.hamsterhub.co/" target="_blank" rel="sponsored noopener noreferrer" className={`sponsor-card has-story ${className}`}>
+        <SponsorPhoto src="https://www.hamsterhub.co/hamtercocol/img/kk-web.webp" />
+        <span className="sponsor-label">โฆษณา · Hamster Hub</span>
+        <strong>ผลงานจริง<br />จากค่าย Hamster Hub</strong>
+        <span className="sponsor-cta">ดูผลงาน <ArrowUpRight size={12} /></span>
+      </a>
+    )
+  }
+  if (kind === 'poster' && kickoff) {
     return (
       <a href="https://www.hamsterhub.co/kickoff" target="_blank" rel="sponsored noopener noreferrer" className="ad-poster">
         <img
@@ -498,7 +518,7 @@ function HamsterHubAd() {
     )
   }
   return (
-    <a href="https://www.hamsterhub.co/" target="_blank" rel="sponsored noopener noreferrer" className="sponsor-card has-story">
+    <a href="https://www.hamsterhub.co/" target="_blank" rel="sponsored noopener noreferrer" className={`sponsor-card has-story ${className}`}>
       <SponsorPhoto src="https://www.hamsterhub.co/hamtercocol/img/kk-game.webp" />
       <span className="sponsor-label">โฆษณา · Hamster Hub</span>
       <strong>ค่ายทำเกมและเว็บ<br />ของ Hamster Hub</strong>
@@ -858,7 +878,10 @@ function App() {
                 <HamsterHubAd />
               </div>
               <LatestList />
-              <MostPopular />
+              <div className="aside-stack">
+                <MostPopular />
+                <HamsterHubAd kind="camp" className="ad-extra" />
+              </div>
             </aside>
           </section>
 
@@ -871,8 +894,14 @@ function App() {
             </div>
             <aside className="content-aside">
               <EditorsPanel />
-              <PollPanel />
-              <WaterDayNote />
+              <div className="aside-stack">
+                <PollPanel />
+                <HamsterHubAd kind="banner" className="ad-extra" />
+              </div>
+              <div className="aside-stack">
+                <WaterDayNote />
+                <HamsterHubAd kind="work" className="ad-extra" />
+              </div>
             </aside>
           </div>
 
