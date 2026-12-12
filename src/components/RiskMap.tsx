@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { createPortal } from 'react-dom'
 import { ArrowUpRight, Maximize2, MapPin, Rotate3d, RotateCcw, X } from 'lucide-react'
 import { useNews } from '../data/liveNews'
 import type { Story } from '../data/homepage'
@@ -40,9 +41,14 @@ function relatedStories(point: RiskPoint, stories: Story[]) {
   return stories.filter((s) => s.url && words.some((w) => s.title.includes(w))).slice(0, 3)
 }
 
-function PointCard({ point, related, onClose }: { point: RiskPoint; related: Story[]; onClose: () => void }) {
+// On phones the card is a bottom sheet: over the map it would hide nearly the whole small map.
+const PHONE = '(max-width: 680px)'
+const onPhoneChange = (cb: () => void) => { const mq = window.matchMedia(PHONE); mq.addEventListener('change', cb); return () => mq.removeEventListener('change', cb) }
+const usePhone = () => useSyncExternalStore(onPhoneChange, () => window.matchMedia(PHONE).matches)
+
+function PointCard({ point, related, onClose, sheet }: { point: RiskPoint; related: Story[]; onClose: () => void; sheet: boolean }) {
   return (
-    <div className="risk-card risk-popup" role="dialog" aria-label={point.name}>
+    <div className={`risk-card risk-popup${sheet ? ' is-sheet' : ''}`} role="dialog" aria-label={point.name}>
       <button type="button" className="risk-card-close" onClick={onClose} aria-label="ปิด"><X size={16} /></button>
       {point.example && <span className="risk-example-tag">ข้อมูลตัวอย่าง</span>}
       <span className="section-overline"><span className={`risk-level level-${point.level}`}>{LEVELS[point.level].label}</span> · รัศมี {point.radiusKm} กม.</span>
@@ -67,6 +73,7 @@ export default function RiskMap() {
   const host = useRef<HTMLDivElement | null>(null)
   const map = useRef<RiskMapScene<RiskPoint> | null>(null)
   const { sections } = useNews()
+  const phone = usePhone()
 
   useEffect(() => {
     let cancelled = false
@@ -122,7 +129,12 @@ export default function RiskMap() {
   const selectedPoint = points.find((p) => p.id === selected)
   useEffect(() => { map.current?.select(selectedPoint ? map.current.provinceOf(selectedPoint) : -1) }, [selectedPoint])
 
-  const focusPoint = (point: RiskPoint) => { setSelected(point.id); map.current?.zoomTo(point) }
+  const focusPoint = (point: RiskPoint) => {
+    setSelected(point.id)
+    map.current?.zoomTo(point)
+    // the list sits below the map on phones: bring the zoomed map up above the bottom sheet
+    if (phone) host.current?.closest('.risk-map-frame')?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
   const openPin = (pin: ScreenPin<RiskPoint>) => {
     if (pin.points.length === 1) focusPoint(pin.points[0])
     else { setSelected(null); map.current?.zoomToPin(pin) }
@@ -169,7 +181,9 @@ export default function RiskMap() {
           : rotated
             ? <button type="button" className="risk-reset" onClick={() => map.current?.resetAngle()}><RotateCcw size={13} /> กลับมุมเดิม</button>
             : webglAvailable && <span className="risk-hint" aria-hidden="true"><Rotate3d size={13} /> {touchFirst ? 'ใช้สองนิ้วหมุนแผนที่' : 'ลากเพื่อหมุนแผนที่'}</span>}
-        {selectedPoint && <PointCard point={selectedPoint} related={relatedStories(selectedPoint, sections.all)} onClose={() => setSelected(null)} />}
+        {selectedPoint && (phone
+          ? createPortal(<PointCard sheet point={selectedPoint} related={relatedStories(selectedPoint, sections.all)} onClose={() => setSelected(null)} />, document.body)
+          : <PointCard sheet={false} point={selectedPoint} related={relatedStories(selectedPoint, sections.all)} onClose={() => setSelected(null)} />)}
         <div className="risk-legend" aria-label="คำอธิบายสัญลักษณ์">
           {LEVEL_ORDER.map((level) => (
             <span key={level}><i style={{ background: `rgb(215 25 32 / ${LEVELS[level].dotOpacity * 100}%)` }} />{LEVELS[level].label}</span>

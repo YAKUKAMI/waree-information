@@ -437,7 +437,7 @@ function MostPopular() {
         {popular.map((story, index) => (
           <a className="latest-item is-text" {...storyLinkProps(story)} key={`${story.id}-popular`}>
             <span className="latest-number">{String(index + 1).padStart(2, '0')}</span>
-            <span className="latest-copy"><span>{storySource(story)} · {story.category}</span><strong>{story.title}</strong><small className="view-count"><Eye size={11} /> {story.views}</small></span>
+            <span className="latest-copy"><span>{storySource(story)} · {story.category}</span><strong>{story.title}</strong>{story.views && <small className="view-count"><Eye size={11} /> {story.views}</small>}</span>
           </a>
         ))}
       </div>
@@ -607,10 +607,12 @@ function FeatureBand() {
 }
 
 function OpinionSection() {
+  const articles = useNews().sections.opinion
+  if (!articles.length) return null
   return (
     <section className="opinion-section" id="opinion">
-      <SectionHeading title="OPINION" />
-      <div className="opinion-grid">{useNews().sections.opinion.map((story, index) => <StoryCard key={story.id} story={story} rank={index} />)}</div>
+      <SectionHeading title="ARTICLES" viewAll={null} />
+      <div className="opinion-grid">{articles.map((story, index) => <StoryCard key={story.id} story={story} rank={index} />)}</div>
     </section>
   )
 }
@@ -674,6 +676,8 @@ function readAllNewsRoute(): string | null | undefined {
 const compactCount = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 })
 
 /** Shows how many readers opened each story's original article, and counts clicks on any story link. */
+const MIN_SHOWN_VIEWS = 10
+
 function useStoryViews(live: LiveNewsState): LiveNewsState {
   const [views, setViews] = useState<Record<string, number>>({})
   const { sections } = live
@@ -698,7 +702,8 @@ function useStoryViews(live: LiveNewsState): LiveNewsState {
     return () => { document.removeEventListener('click', onClick); document.removeEventListener('auxclick', onClick) }
   }, [urlKey])
   return useMemo(() => {
-    const add = (s: Story) => (s.url && views[s.url] ? { ...s, views: compactCount.format(views[s.url]), viewCount: views[s.url] } : s)
+    // a count of 1 or 2 reads as an empty site: rank by it, but show the number only once it means something
+    const add = (s: Story) => (s.url && views[s.url] ? { ...s, views: views[s.url] >= MIN_SHOWN_VIEWS ? compactCount.format(views[s.url]) : undefined, viewCount: views[s.url] } : s)
     return {
       ...live,
       sections: {
@@ -785,7 +790,6 @@ function App() {
           <FeatureBand />
           <EditorialSection id="wealth" title={sections.titles.wealth} stories={sections.wealth} featured />
           <div className="bottom-columns">
-            <EditorsPanel />
             <MediaSection />
           </div>
           <OpinionSection />
