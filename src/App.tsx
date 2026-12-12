@@ -732,6 +732,15 @@ function App() {
   const { sections } = live
   useEffect(() => { void community.recordVisit() }, [])
   const [allNews, setAllNews] = useState(readAllNewsRoute)
+  // A shared link like /#poll: the browser looked for the anchor before React rendered it, so jump there
+  // once the news is in (earlier, the stories still loading above would push the section down again).
+  const landedOn = useRef(readAllNewsRoute() === undefined && window.location.hash.length > 1 ? window.location.hash.slice(1) : null)
+  useEffect(() => {
+    const id = landedOn.current
+    if (!id || live.status === 'loading') return
+    landedOn.current = null
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }))
+  }, [live.status])
   useEffect(() => {
     let current = readAllNewsRoute()
     const onHash = () => {

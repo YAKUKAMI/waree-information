@@ -686,6 +686,8 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .promo-art { opacity: .3; }
   .promo-photo { inset: 0; width: 100%; opacity: .3; -webkit-mask-image: none; mask-image: none; }
   .promo-controls { font-size: calc(14px * var(--text-scale)); gap: 10px; right: 16px; bottom: 14px; }
+  /* keep the read-more link clear of the 44px arrows on narrow phones */
+  .promo-content { padding-bottom: 50px; }
   .promo-controls button { width: 44px; height: 44px; }
 
   /* Stories: one column, generous spacing */

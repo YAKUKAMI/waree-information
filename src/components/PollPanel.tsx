@@ -76,7 +76,7 @@ export default function PollPanel() {
     <section className="side-note poll-panel" id="poll" aria-labelledby="poll-heading">
       <div className="poll-head">
         <span className="section-overline">WATER / POLL{mode === 'demo' ? ' · โหมดทดลอง' : ''}</span>
-        <span className="poll-timer" aria-live="off" title="โพลจะเปลี่ยนทุก 10 นาที">โพลใหม่ใน {formatCountdown(remaining)}</span>
+        {(polls?.length ?? 0) > 1 && <span className="poll-timer" aria-live="off" title="โพลจะเปลี่ยนทุก 10 นาที">โพลใหม่ใน {formatCountdown(remaining)}</span>}
       </div>
 
       {creating ? (
