@@ -492,17 +492,28 @@ function SectionHeading({ title, viewAll = ALL_NEWS }: { title: string; viewAll?
 }
 
 function EditorialSection({ id, title, stories, featured = false }: { id: string; title: string; stories: Story[]; featured?: boolean }) {
-  const primary = stories[0]
-  const secondary = stories.slice(1)
+  const [primary, ...rest] = stories
+  const side = rest.slice(0, 2)
+  const more = rest.slice(2)
   return (
     <section className={`editorial-section ${featured ? 'featured-section' : ''}`} id={id}>
       <SectionHeading title={title} viewAll={allNewsHref(title)} />
       <div className="editorial-grid">
         <StoryCard story={primary} size="large" />
         <div className="editorial-side-grid">
-          {secondary.map((story, index) => <StoryCard story={story} size="compact" rank={index} key={story.id} />)}
+          {side.map((story, index) => <StoryCard story={story} rank={index} key={story.id} />)}
         </div>
       </div>
+      {more.length > 0 && (
+        <div className="editorial-more">
+          {more.map((story) => (
+            <a className="editorial-more-item" {...storyLinkProps(story)} key={story.id}>
+              <small>{storySource(story)} · {story.time}</small>
+              <strong>{story.title}</strong>
+            </a>
+          ))}
+        </div>
+      )}
     </section>
   )
 }
