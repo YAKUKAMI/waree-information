@@ -22,7 +22,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; min-height: 100vh; }
+body { margin: 0; min-height: 100vh; }
 button, input { font: inherit; }
 h1, h2, h3, h4, .latest-copy strong, .compact-story-row strong { font-family: var(--font-head); }
 .primary-nav a, .section-overline, .more-link, .footer-bottom, .footer-links a { font-family: var(--font-label); }

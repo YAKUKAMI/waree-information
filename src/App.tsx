@@ -727,6 +727,33 @@ function useStoryViews(live: LiveNewsState): LiveNewsState {
   }, [live, sections, views])
 }
 
+/** Floating back-to-top: hidden near the top of the page and whenever a banner's arrows sit under it. */
+function BackToTop() {
+  const ref = useRef<HTMLAnchorElement | null>(null)
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    let frame = 0
+    const check = () => {
+      frame = 0
+      const me = ref.current?.getBoundingClientRect()
+      if (!me) return
+      const firstBanner = document.querySelector('.promo-carousel')
+      const pastFirst = firstBanner ? firstBanner.getBoundingClientRect().bottom < 0 : window.scrollY > window.innerHeight
+      const coversArrows = [...document.querySelectorAll('.promo-controls')].some((c) => {
+        const r = c.getBoundingClientRect()
+        return r.left < me.right + 8 && r.right > me.left - 8 && r.top < me.bottom + 8 && r.bottom > me.top - 8
+      })
+      setShown(pastFirst && !coversArrows)
+    }
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(check) }
+    check()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(frame) }
+  }, [])
+  return <a ref={ref} className={`back-to-top${shown ? '' : ' is-hidden'}`} href="#home" aria-label="กลับขึ้นด้านบน" tabIndex={shown ? undefined : -1} aria-hidden={!shown}><ArrowRight size={16} /></a>
+}
+
 function App() {
   const live = useStoryViews(useLiveNews())
   const { sections } = live
@@ -825,7 +852,7 @@ function App() {
           <div className="footer-bottom"><span>© 2026 · WAREE information</span><span>WATER NEWS &amp; INFORMATION</span><span>แผนที่: เส้นจังหวัด © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>, geoBoundaries · แม่น้ำ Natural Earth, OpenStreetMap</span><a href={`${import.meta.env.BASE_URL}privacy.html`}>นโยบายความเป็นส่วนตัว</a><a href="#home">BACK TO TOP <ArrowRight size={13} /></a></div>
         </footer>
       </div>
-      <a className="back-to-top" href="#home" aria-label="กลับขึ้นด้านบน"><ArrowRight size={16} /></a>
+      <BackToTop />
     </div>
     </NewsContext.Provider>
   )
