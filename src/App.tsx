@@ -271,6 +271,13 @@ function PromoPhoto({ src }: { src: string }) {
   return <img className="promo-photo" src={image.src} alt="" loading="lazy" referrerPolicy="no-referrer" decoding="async" onError={image.onError} />
 }
 
+/** The featured article's picture behind the card text; if it fails, the gradient stays on its own. */
+function SponsorPhoto({ src }: { src: string }) {
+  const image = useHotlinkedImage(src)
+  if (image.failed) return null
+  return <img className="sponsor-photo" src={image.src} alt="" loading="lazy" referrerPolicy="no-referrer" decoding="async" onError={image.onError} />
+}
+
 function storySource(story: Story) {
   return story.source ?? SOURCE_PLACEHOLDER
 }
@@ -459,8 +466,9 @@ function SponsorCard() {
   if (topic) {
     return (
       <a {...storyLinkProps(topic)} className="sponsor-card has-story">
-        <span className="sponsor-label">WATER / FEATURED TOPIC · {storySource(topic)}</span>
-        <div className="sponsor-art" aria-hidden="true"><span /><span /><span /></div>
+        {topic.image && <SponsorPhoto src={topic.image} />}
+        <span className="sponsor-label">{topic.category === 'บทความ' ? 'WATER / ARTICLE' : 'WATER / FEATURED TOPIC'} · {storySource(topic)}</span>
+        {!topic.image && <div className="sponsor-art" aria-hidden="true"><span /><span /><span /></div>}
         <strong>{topic.title}</strong>
         <span className="sponsor-cta">อ่านต่อที่ต้นทาง <ArrowUpRight size={12} /></span>
       </a>
@@ -491,6 +499,21 @@ function SectionHeading({ title, viewAll = ALL_NEWS }: { title: string; viewAll?
   )
 }
 
+/** BBC-style row of headline-only links under the picture stories. */
+function HeadlineRow({ stories }: { stories: Story[] }) {
+  if (!stories.length) return null
+  return (
+    <div className="editorial-more">
+      {stories.map((story) => (
+        <a className="editorial-more-item" {...storyLinkProps(story)} key={story.id}>
+          <small>{storySource(story)} · {story.time}</small>
+          <strong>{story.title}</strong>
+        </a>
+      ))}
+    </div>
+  )
+}
+
 function EditorialSection({ id, title, stories, featured = false }: { id: string; title: string; stories: Story[]; featured?: boolean }) {
   const [primary, ...rest] = stories
   const side = rest.slice(0, 2)
@@ -504,16 +527,7 @@ function EditorialSection({ id, title, stories, featured = false }: { id: string
           {side.map((story, index) => <StoryCard story={story} rank={index} key={story.id} />)}
         </div>
       </div>
-      {more.length > 0 && (
-        <div className="editorial-more">
-          {more.map((story) => (
-            <a className="editorial-more-item" {...storyLinkProps(story)} key={story.id}>
-              <small>{storySource(story)} · {story.time}</small>
-              <strong>{story.title}</strong>
-            </a>
-          ))}
-        </div>
-      )}
+      <HeadlineRow stories={more} />
     </section>
   )
 }
@@ -741,10 +755,13 @@ function App() {
           </section>
           <section className="top-news-layout" aria-label="ข่าวเด่น">
             <div className="top-news-main">
-              <LeadStory story={sections.lead} />
-              <div className="featured-grid">
-                {sections.featured.map((story, index) => <StoryCard story={story} key={story.id} rank={index} />)}
+              <div className="editorial-grid">
+                <LeadStory story={sections.lead} />
+                <div className="editorial-side-grid">
+                  {sections.featured.slice(0, 2).map((story, index) => <StoryCard story={story} key={story.id} rank={index} />)}
+                </div>
               </div>
+              <HeadlineRow stories={sections.featured.slice(2)} />
             </div>
             <aside className="top-news-aside">
               <SponsorCard />
