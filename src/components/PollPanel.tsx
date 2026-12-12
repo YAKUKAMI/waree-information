@@ -108,11 +108,11 @@ export default function PollPanel() {
             </>
           )}
           {user?.canVote ? (
-            <a href="#poll" onClick={(e) => { e.preventDefault(); setCreating(true) }}>ตั้งโพลใหม่ <ArrowRight size={13} /></a>
+            <a href="#poll" className="poll-create" onClick={(e) => { e.preventDefault(); setCreating(true) }}>ตั้งโพลใหม่ <ArrowRight size={13} /></a>
           ) : user ? (
             <p className="poll-meta">{VOTE_NEEDS_GOOGLE}</p>
           ) : (
-            <a href="#poll" onClick={(e) => { e.preventDefault(); openLogin('signin') }}>เข้าสู่ระบบเพื่อตั้งโพล <ArrowRight size={13} /></a>
+            <a href="#poll" className="poll-create" onClick={(e) => { e.preventDefault(); openLogin('signin') }}>เข้าสู่ระบบเพื่อตั้งโพล <ArrowRight size={13} /></a>
           )}
         </>
       )}

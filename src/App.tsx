@@ -628,12 +628,25 @@ function MediaSection() {
     { story: lifeStories[1], label: 'COMMUNITY', duration: '--:--' },
   ]
   const cards = placeholders.map((placeholder, index) => (videos[index] ? { story: videos[index], label: 'YOUTUBE', duration: null } : placeholder))
+  // a YouTube clip plays in its card (privacy-enhanced embed); a modified click still opens YouTube
+  const [playing, setPlaying] = useState<string | null>(null)
   return (
     <section className="media-section" id="video">
       <SectionHeading title="VIDEO" viewAll={allNewsHref(VIDEO_TAB)} />
       <div className="media-feature-grid">
-        {cards.map(({ story, label, duration }, index) => (
-          <motion.a className={`media-card media-card-${index + 1}`} {...storyLinkProps(story, '#video')} key={story.id} whileHover={{ y: -4 }}>
+        {cards.map(({ story, label, duration }, index) => playing === story.id ? (
+          <div className={`media-card media-card-${index + 1}`} key={story.id}>
+            <div className="media-image">
+              <iframe src={`https://www.youtube-nocookie.com/embed/${story.id.slice('yt-'.length)}?autoplay=1&rel=0`} title={story.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+            </div>
+            <span className="media-label">{storySource(story)} · {label}</span>
+            <strong><a className="media-title-link" href={story.url} target="_blank" rel="noopener noreferrer">{story.title}</a></strong>
+          </div>
+        ) : (
+          <motion.a
+            className={`media-card media-card-${index + 1}`} {...storyLinkProps(story, '#video')} key={story.id} whileHover={{ y: -4 }}
+            onClick={label === 'YOUTUBE' ? (e) => { if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); setPlaying(story.id) } } : undefined}
+          >
             <div className="media-image"><StoryVisual story={story} loading="lazy" /><span className="play-button"><Play size={17} fill="currentColor" /></span>{duration && <span className="media-duration">{duration}</span>}</div>
             <span className="media-label">{storySource(story)} · {label}</span>
             <strong>{story.title}</strong>

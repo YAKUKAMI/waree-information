@@ -470,6 +470,8 @@
 .media-card { min-width: 0; color: var(--ink); text-decoration: none; }
 .media-image { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #ececec; background: light-dark(#ececec, #262626); }
 .media-image img { transition: transform 400ms ease; }
+.media-image iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.media-title-link { color: inherit; text-decoration: none; }
 .media-card:hover .media-image img { transform: scale(1.04); }
 .play-button { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 40px; height: 40px; transform: translate(-50%, -50%); border: 1px solid rgb(255 255 255 / 80%); border-radius: 50%; color: #fff; background: rgb(0 0 0 / 38%); backdrop-filter: blur(5px); }
 .media-duration { position: absolute; right: 8px; bottom: 8px; padding: 4px 5px; color: #fff; background: rgb(0 0 0 / 65%); font-size: calc(8px * var(--text-scale)); }
@@ -943,6 +945,14 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .poll-option.is-mine .poll-bar { background: rgb(8 125 138 / 20%); }
 .poll-label, .poll-pct { position: relative; }
 .poll-pct { font-weight: 700; font-variant-numeric: tabular-nums; }
+.side-note.poll-panel { padding: 22px; }
+.poll-panel h3 { margin-bottom: 10px; line-height: 1.4; }
+/* links stack instead of sitting side by side; the create link is a black button so it is easy to find */
+.poll-panel > a { display: flex; width: fit-content; }
+.poll-panel > a.poll-create {
+  margin-top: 16px; padding: 10px 14px; color: #fff; color: light-dark(#fff, #151515);
+  background: #171717; background: light-dark(#171717, #ececec);
+}
 .side-note .poll-meta { margin: 6px 0 0; color: #8a8a8a; font-size: calc(10px * var(--text-scale)); }
 .poll-form { margin-top: 6px; }
 .poll-form label { display: block; margin: 8px 0; }
@@ -1203,6 +1213,9 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .lead-copy h1, .top-news-layout .story-card h3, .editorial-more-item strong, .lead-copy > p, .latest-copy strong, .media-card strong, .compact-story-row strong, .feature-podcast h2, .opinion-grid .story-copy p {
   display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
 }
+/* more air between a card's picture and its text, and between headline lines (Thai vowels and tone marks stack) */
+.story-card:not(.story-compact):not(.is-text) .story-copy { padding-top: 14px; }
+.story-card .story-copy h3 { margin-top: 8px; line-height: 1.55; }
 /* article summaries sat larger than their titles */
 .opinion-grid .story-copy p { font-size: calc(13px * var(--text-scale)); }
 
