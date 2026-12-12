@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T16:57:16.150Z",
+  "updatedAt": "2026-12-12T16:58:10.041Z",
   "sources": [
     "มติชน",
     "ประชาชาติธุรกิจ",
@@ -624,7 +624,8 @@
       "imageChecked": true,
       "relatedTried": true,
       "imageFromCategory": true,
-      "id": "4f50f3ec6176"
+      "id": "4f50f3ec6176",
+      "imageVerified": "https://content-images.thaipbs.or.th/imgpx1/unsafe/rt:fill/el:1/s:1200:630/q:90/aHR0cHM6Ly9vbmVjbXMudGhhaXBicy5vci50aC9tZWRpYS9xdHloSlJqQ0p1RXFBdjJ2SUhpU0h3cVBTMWgzT1lyc01jSzRFTE9nSm5uVE1tdzhmbmNaUWVoLmpwZw==.jpg"
     },
     {
       "title": "เร่งหาสาเหตุ! ‘ปลาตายเกลื่อน’ริมถนนสุรินทร์–ลำดวน นอภ.นำทีมเก็บตัวอย่างน้ำ-คาดรู้ผลใน 2 สัปดาห์",
@@ -1540,6 +1541,22 @@
       "imageVerified": "https://storage-wp.naewna.com/2026/12/%E0%B8%A1%E0%B8%97.-DEPA-%E0%B8%AD%E0%B8%9A%E0%B8%88.jpg"
     },
     {
+      "title": "สธ.เชียงราย คัดกรองสุขภาพ ร.ร.น้ำบาดาลมีสารหนู พบ ครู-น.ร.ยังไม่ได้รับพิษ เร่งหาแหล่งน้ำใหม่",
+      "summary": "สธ.เชียงราย คัดกรองสุขภาพนักเรียน–ครูโรงเรียนผาขวางวิทย…",
+      "url": "https://www.matichon.co.th/region/news_6008169",
+      "source": "มติชน ภูมิภาค",
+      "sourceUrl": "https://www.matichon.co.th",
+      "category": "มลพิษทางน้ำ",
+      "image": "https://www.matichon.co.th/wp-content/uploads/2026/12/65413625132.jpg",
+      "publishedAt": "2026-12-09T07:55:10.000Z",
+      "firstSeenAt": "2026-12-12T16:57:50.465Z",
+      "alsoReportedBy": [
+        "มติชนออนไลน์"
+      ],
+      "imageVerified": "https://www.matichon.co.th/wp-content/uploads/2026/12/65413625132.jpg",
+      "id": "13b0137c36cc"
+    },
+    {
       "title": "“รัดเกล้า” อภิปรายซัดรัฐบาลรับมือน้ำท่วม-สารพิษล้มเหลว",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5IV3pEWGtvNDRvTmtJaHpNRXIydWxMeWVqbk5LS2tBR0J2bHZHSTdWSk9JOWVydFRqbmRhWFNhc3hfMVRuVnhacU9tRFRsSFNveE9F?oc=5",
@@ -2393,7 +2410,8 @@
       "publishedAt": "2026-12-07T03:50:37.000Z",
       "firstSeenAt": "2026-12-12T16:56:54.507Z",
       "imageChecked": true,
-      "id": "3d5570bb3e4a"
+      "id": "3d5570bb3e4a",
+      "imageVerified": "https://content-images.thaipbs.or.th/imgpx1/unsafe/rt:fill/el:1/s:1200:630/q:90/aHR0cHM6Ly9vbmVjbXMudGhhaXBicy5vci50aC9tZWRpYS9xdHloSlJqQ0p1RXFBaERhYnRXRkRhS3d5Y3diOHphQjFRRmE4UElWazJRN29kZlJEbERvZ3pULmpwZw==.jpg"
     },
     {
       "title": "“ยศชนัน” ดึงอังกฤษร่วมแกะรอยเหมืองแร่เมียนมา จับมืออ๊อกซ์ฟอร์ด–SCG วิจัยวัสดุดูดซับสารหนู",
@@ -2473,25 +2491,6 @@
       "relatedTried": true,
       "id": "381a6f1ebd3b",
       "imageVerified": "http://www.bing.com/th?id=ONUT.7mLWGBAzAxQXTOhvY_DG5Q&pid=News"
-    },
-    {
-      "title": "ภาคใต้ ฝนตกหนัก เฝ้าระวังน้ำท่วมซ้ำ",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBlY01XR3VxLVBLWGs4TEJhanFpZjJoTG9fc2F0d0E3enRwYkhfaWxfV0pkVEdWRXdiYUlsVHpEWmxwR2ZaV29kQWs0UQ?oc=5",
-      "source": "ช่อง 7",
-      "sourceUrl": "https://www.ch7.com/",
-      "category": "น้ำท่วม",
-      "image": "http://www.bing.com/th?id=ONUT.X87LsqKC_-m9_FKTQ_d38Q&pid=News",
-      "publishedAt": "2026-12-06T02:59:59.000Z",
-      "firstSeenAt": "2026-12-12T16:52:52.360Z",
-      "alsoReportedBy": [
-        "Thai PBS"
-      ],
-      "imageChecked": true,
-      "imageRelated": true,
-      "relatedTried": true,
-      "id": "25ae18d3a97a",
-      "imageVerified": "http://www.bing.com/th?id=ONUT.X87LsqKC_-m9_FKTQ_d38Q&pid=News"
     }
   ],
   "videos": [
