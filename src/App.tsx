@@ -24,7 +24,7 @@ import {
   X,
 } from 'lucide-react'
 import { navItems, type Story, SOURCE_PLACEHOLDER } from './data/homepage'
-import { type LiveNewsState, NewsContext, timeAgo, useLiveNews, useNews } from './data/liveNews'
+import { type Banner, type LiveNewsState, NewsContext, timeAgo, useLiveNews, useNews } from './data/liveNews'
 import { useAuth } from './lib/auth'
 import { community } from './lib/community'
 import MemberPanel from './components/MemberPanel'
@@ -196,18 +196,16 @@ function SiteHeader() {
   )
 }
 
-function PromoCarousel({ initialIndex = 0 }: { initialIndex?: number }) {
-  const [active, setActive] = useState(initialIndex)
+function PromoCarousel({ banners }: { banners: Banner[] }) {
+  const [active, setActive] = useState(0)
   const reduceMotion = useReducedMotion()
   const swiperRef = useRef<SwiperInstance | null>(null)
-  const { banners } = useNews().sections
 
   return (
     <section className="promo-carousel" aria-label="แนะนำเรื่องเด่น">
       <Swiper
         className="promo-swiper"
         modules={[Autoplay, A11y]}
-        initialSlide={initialIndex}
         loop
         speed={650}
         autoplay={reduceMotion ? false : { delay: 6500, disableOnInteraction: false, pauseOnMouseEnter: true }}
@@ -746,7 +744,7 @@ function App() {
       <div className="site-container">
         <SiteHeader />
         {allNews !== undefined ? <main><AllNewsPage category={allNews} /></main> : <main>
-          <div className="hero-promo-row"><PromoCarousel /></div>
+          <div className="hero-promo-row"><PromoCarousel banners={sections.banners} /></div>
           <section className="editorial-section risk-section" id="risk-map">
             <SectionHeading title="แผนที่จุดเสี่ยง" viewAll={null} />
             <Suspense fallback={<div className="risk-map-layout"><div className="risk-map-frame"><div className="risk-map-canvas" /></div></div>}>
@@ -770,7 +768,7 @@ function App() {
             </aside>
           </section>
 
-          <PromoCarousel initialIndex={1} />
+          <PromoCarousel banners={sections.bannersLower} />
           <div className="content-columns">
             <div className="primary-content">
               <EditorialSection id="news" title={sections.titles.news} stories={sections.news} />

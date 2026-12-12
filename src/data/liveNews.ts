@@ -60,6 +60,8 @@ export type Sections = {
   /** Newest water podcast episode for the special-report band; null keeps its placeholder. */
   podcast: NewsPodcast | null
   banners: Banner[]
+  /** the second carousel, further down the page */
+  bannersLower: Banner[]
   all: Story[]
   /** Section headings; the anchors (#news, #pop …) stay the same. */
   titles: { news: string; pop: string; life: string; wealth: string }
@@ -86,6 +88,7 @@ export const placeholderSections: Sections = {
   videos: [],
   podcast: null,
   banners,
+  bannersLower: banners,
   all: allStories,
   titles: { news: 'NEWS', pop: 'POP', life: 'LIFE', wealth: 'WEALTH' },
 }
@@ -184,9 +187,10 @@ export function buildSections(items: NewsItem[], videos: NewsVideo[] = [], podca
   const topic = articles[0] ? articleToStory(articles[0]) : take(newest.filter((i) => !i.image), 1, [])[0] ?? null
   const latest = [...newest.slice(0, 12).map(toStory), ...latestStories].slice(0, Math.max(latestStories.length, Math.min(12, newest.length)))
 
-  const bannerItems = withImageFirst.slice(0, banners.length)
-  const liveBanners: Banner[] = banners.map((placeholder, index) => {
-    const item = bannerItems[index]
+  // Banners show pictured stories that no other section shows, and the two carousels show different ones.
+  const bannerItems = withImageFirst.filter((i) => i.image && !used.has(i.id))
+  const bannerSet = (offset: number): Banner[] => banners.map((placeholder, index) => {
+    const item = bannerItems[offset + index]
     if (!item) return placeholder
     return {
       ...placeholder,
@@ -212,7 +216,8 @@ export function buildSections(items: NewsItem[], videos: NewsVideo[] = [], podca
     topic,
     videos: videos.map(videoToStory),
     podcast: podcasts[0] ?? null,
-    banners: liveBanners,
+    banners: bannerSet(0),
+    bannersLower: bannerSet(banners.length),
     all: newest.map(toStory),
     titles: { news: SECTION_CATEGORIES.news, pop: SECTION_CATEGORIES.pop, life: SECTION_CATEGORIES.life, wealth: SECTION_CATEGORIES.wealth },
   }
