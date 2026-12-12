@@ -1171,7 +1171,7 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* desktop and tablet: the menu bar follows the page; the logo row above it scrolls away */
 @media (min-width: 681px) {
-  .site-header { position: sticky; top: calc(-1 * var(--nav-offset, 144px)); z-index: 20; background: #f4f4f3; }
+  .site-header { position: sticky; top: calc(-1 * var(--nav-offset, 144px)); z-index: 20; background: #fff; } /* same white as .site-container */
   /* menu links land below the bar, not under it */
   html { scroll-padding-top: 64px; }
 }
