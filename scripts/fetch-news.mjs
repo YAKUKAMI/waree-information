@@ -600,6 +600,7 @@ if (config.fetchArticleImages !== false) {
 // ---------- 6c. journals and newsletters (วารสาร/จุลสาร) ----------
 // Agencies issue these rarely and many only as PDFs, so there is no age limit: hand-picked links from `journalLinks`
 // plus whatever the agency feeds in `journalFeeds` list (their search feeds for "วารสาร", "จดหมายข่าว"...).
+// pcd.go.th refuses GitHub Actions, so its issues are also copied into `journalLinks`; the feed adds new ones when reachable.
 
 const freshJournals = []
 await mapLimit(config.journalFeeds ?? [], 2, async (site) => {
