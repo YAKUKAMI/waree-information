@@ -477,23 +477,32 @@ function WaterDayNote() {
     </div>
   )
 }
-/** Paid placement for Hamster Hub (hamsterhub.co). Their AI KICKSTARTER 3 camp runs 11–13 Dec 2026; after it ends the
- *  card points to their homepage instead. Labelled as an ad and linked with rel="sponsored". */
-const AIKICK3_ENDS = Date.parse('2026-12-14T00:00:00+07:00')
+/** Paid placement for Hamster Hub (hamsterhub.co). Until their free AI Kickoff session ends (18 Dec 2026, 21:00) the card
+ *  is the event's poster (public/ads/ai-kickoff.webp, supplied by the site owner); after that it points to their homepage. Labelled as an ad and linked with rel="sponsored". */
+const AI_KICKOFF_ENDS = Date.parse('2026-12-18T21:00:00+07:00')
 
 function HamsterHubAd() {
-  const camp = Date.now() < AIKICK3_ENDS
+  if (Date.now() < AI_KICKOFF_ENDS) {
+    return (
+      <a href="https://www.hamsterhub.co/kickoff" target="_blank" rel="sponsored noopener noreferrer" className="ad-poster">
+        <img
+          src={`${import.meta.env.BASE_URL}ads/ai-kickoff.webp`}
+          alt="AI Kickoff ใช้ AI เป็นใน 2 ชั่วโมง ฟรี · 18 ธันวาคม 2569 เวลา 19:00–21:00 น. · เรียนออนไลน์ผ่าน Discord · hamsterhub.co/kickoff"
+          width={701}
+          height={878}
+          loading="lazy"
+          decoding="async"
+        />
+        <span className="ad-poster-label">โฆษณา</span>
+      </a>
+    )
+  }
   return (
-    <a
-      href={camp ? 'https://www.hamsterhub.co/aikick3' : 'https://www.hamsterhub.co/'}
-      target="_blank"
-      rel="sponsored noopener noreferrer"
-      className="sponsor-card has-story"
-    >
+    <a href="https://www.hamsterhub.co/" target="_blank" rel="sponsored noopener noreferrer" className="sponsor-card has-story">
       <SponsorPhoto src="https://www.hamsterhub.co/hamtercocol/img/kk-game.webp" />
       <span className="sponsor-label">โฆษณา · Hamster Hub</span>
-      <strong>{camp ? <>AI KICKSTARTER 3<br />ค่ายทำเกมเว็บใน 3 วัน · 11–13 ธ.ค. ออนไลน์ผ่าน Discord</> : <>ค่ายทำเกมและเว็บ<br />ของ Hamster Hub</>}</strong>
-      <span className="sponsor-cta">{camp ? 'ดูรายละเอียดค่าย' : 'ดูกิจกรรม'} <ArrowUpRight size={12} /></span>
+      <strong>ค่ายทำเกมและเว็บ<br />ของ Hamster Hub</strong>
+      <span className="sponsor-cta">ดูกิจกรรม <ArrowUpRight size={12} /></span>
     </a>
   )
 }

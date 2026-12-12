@@ -349,6 +349,9 @@
 /* the side panels sit in a row under the stories, so the stories get the full width (BBC layout) */
 .top-news-aside { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
 .aside-stack { display: grid; gap: 24px; align-content: start; }
+.ad-poster { position: relative; display: block; }
+.ad-poster img { display: block; width: 100%; height: auto; }
+.ad-poster-label { position: absolute; top: 8px; right: 8px; padding: 2px 6px; color: #fff; background: rgb(0 0 0 / 55%); font-size: calc(9px * var(--text-scale)); letter-spacing: .5px; }
 .sponsor-card { position: relative; display: flex; min-height: 218px; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 13px 15px; color: #fff; background: linear-gradient(145deg, #262626, #575653 55%, #a38c7d); text-decoration: none; }
 .sponsor-label { position: relative; z-index: 1; font-size: calc(8px * var(--text-scale)); letter-spacing: 1px; opacity: .85; }
 .sponsor-card strong { position: relative; z-index: 1; align-self: flex-end; max-width: 190px; font-size: calc(22px * var(--text-scale)); font-weight: 560; letter-spacing: -.4px; line-height: 1.05; text-align: right; }
