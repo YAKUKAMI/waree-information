@@ -610,7 +610,7 @@ function OpinionSection() {
   return (
     <section className="opinion-section" id="opinion">
       <SectionHeading title="OPINION" />
-      <div className="opinion-grid">{useNews().sections.opinion.map((story, index) => <StoryCard key={story.id} story={story} size={index === 0 ? 'large' : 'normal'} rank={index} />)}</div>
+      <div className="opinion-grid">{useNews().sections.opinion.map((story, index) => <StoryCard key={story.id} story={story} rank={index} />)}</div>
     </section>
   )
 }
