@@ -1015,6 +1015,7 @@ button.poll-create { display: inline-flex; align-items: center; gap: 7px; paddin
 .risk-map-layout { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 24px; align-items: stretch; }
 /* isolation keeps the legend's and card's z-indexes inside the map, below header popovers */
 .risk-map-frame { position: relative; isolation: isolate; min-height: 600px; overflow: hidden; }
+@media (min-width: 681px) { .risk-map-frame { scroll-margin-top: 60px; } } /* keeps the card clear of the sticky menu bar when a list item brings the map back up */
 .risk-map-canvas { position: absolute; inset: 0; cursor: grab; user-select: none; }
 .risk-map-canvas:active { cursor: grabbing; }
 .risk-map-canvas canvas { display: block; width: 100%; height: 100%; }

@@ -28,8 +28,8 @@ export default function MemberPanel() {
         <strong>สวัสดี {user.name}</strong>
         <p>{mode === 'demo' ? 'โหมดทดลอง: บัญชีและโพลเก็บไว้ในเบราว์เซอร์นี้เท่านั้น' : user.email}</p>
         <div className="member-actions">
-          <a href="#polls" onClick={(e) => { e.preventDefault(); closeLogin(); void community.ensureProfile().then((h) => { window.location.hash = `#member/${h}` }, () => { window.location.hash = '#polls' }) }}>โปรไฟล์ของฉัน</a>
-          <a href="#polls" onClick={closeLogin}>โพลทั้งหมด</a>
+          <a href="#polls" onClick={(e) => { e.preventDefault(); closeLogin(false); void community.ensureProfile().then((h) => { window.location.hash = `#member/${h}` }, () => { window.location.hash = '#polls' }) }}>โปรไฟล์ของฉัน</a>
+          <a href="#polls" onClick={() => closeLogin(false)}>โพลทั้งหมด</a>
           <button type="button" onClick={() => { void community.signOut(); closeLogin() }}>ออกจากระบบ</button>
         </div>
       </>

@@ -140,15 +140,18 @@ export default function RiskMap() {
 
   const selectedPoint = points.find((p) => p.id === selected)
   useEffect(() => { map.current?.select(selectedPoint ? map.current.provinceOf(selectedPoint) : -1) }, [selectedPoint])
-  // The card closes on Escape (focus returns to what opened it), when the reader opens the menu or moves to
-  // another section, and when the map scrolls out of view, so a bottom sheet never sits over other content.
-  const hasSelection = Boolean(selectedPoint)
+  // The card closes on Escape or its X (focus returns to the point that opened it), when the reader uses the header
+  // (menu, search, account) or moves to another section, and when the map scrolls out of view, so a bottom sheet
+  // never sits over other content.
+  const selectedId = selectedPoint?.id
+  const opener = useRef<HTMLElement | null>(null)
+  const closeCard = () => { setSelected(null); if (opener.current?.isConnected) opener.current.focus({ preventScroll: true }) }
   useEffect(() => {
-    if (!hasSelection) return
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
-    const close = (refocus: boolean) => { setSelected(null); if (refocus && opener?.isConnected) opener.focus() }
+    if (!selectedId) return
+    opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const close = (refocus: boolean) => { setSelected(null); if (refocus && opener.current?.isConnected) opener.current.focus() }
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(true) }
-    const onClick = (e: MouseEvent) => { if ((e.target as Element).closest('.menu-toggle, .primary-nav a, .about-toggle')) close(false) }
+    const onClick = (e: Event) => { if ((e.target as Element).closest('.site-header')) close(false) }
     const onHash = () => close(false)
     // the first report is the starting state (on phones the map may still be scrolling into view)
     let wasVisible: boolean | null = null
@@ -160,15 +163,20 @@ export default function RiskMap() {
     if (frame) observer.observe(frame)
     document.addEventListener('keydown', onKey)
     document.addEventListener('click', onClick, true)
+    document.addEventListener('focusin', onClick)
     window.addEventListener('hashchange', onHash)
-    return () => { observer.disconnect(); document.removeEventListener('keydown', onKey); document.removeEventListener('click', onClick, true); window.removeEventListener('hashchange', onHash) }
-  }, [hasSelection])
+    return () => {
+      observer.disconnect(); document.removeEventListener('keydown', onKey); document.removeEventListener('click', onClick, true)
+      document.removeEventListener('focusin', onClick); window.removeEventListener('hashchange', onHash)
+    }
+  }, [selectedId])
 
   const focusPoint = (point: RiskPoint) => {
     setSelected(point.id)
     map.current?.zoomTo(point)
-    // the list sits below the map on phones: bring the zoomed map up above the bottom sheet
-    if (phone) host.current?.closest('.risk-map-frame')?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    // the list sits below the map on phones and tablets: bring the zoomed map (and the card in it) back on screen
+    const frame = host.current?.closest('.risk-map-frame')
+    if (frame && (phone || frame.getBoundingClientRect().top < 60)) frame.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
   }
   const openPin = (pin: ScreenPin<RiskPoint>) => {
     if (pin.points.length === 1) focusPoint(pin.points[0])
@@ -217,8 +225,8 @@ export default function RiskMap() {
             ? <button type="button" className="risk-reset" onClick={() => map.current?.resetAngle()}><RotateCcw size={13} /> กลับมุมเดิม</button>
             : webglAvailable && <span className="risk-hint" aria-hidden="true"><Rotate3d size={13} /> {touchFirst ? 'ใช้สองนิ้วหมุนแผนที่' : 'ลากเพื่อหมุนแผนที่'}</span>}
         {selectedPoint && (phone
-          ? createPortal(<PointCard sheet point={selectedPoint} related={relatedStories(selectedPoint, sections.all)} onClose={() => setSelected(null)} />, document.body)
-          : <PointCard sheet={false} point={selectedPoint} related={relatedStories(selectedPoint, sections.all)} onClose={() => setSelected(null)} />)}
+          ? createPortal(<PointCard sheet point={selectedPoint} related={relatedStories(selectedPoint, sections.all)} onClose={closeCard} />, document.body)
+          : <PointCard sheet={false} point={selectedPoint} related={relatedStories(selectedPoint, sections.all)} onClose={closeCard} />)}
         <div className="risk-legend" aria-label="คำอธิบายสัญลักษณ์">
           {LEVEL_ORDER.map((level) => (
             <span key={level}><i style={{ background: LEVELS[level].color, borderColor: LEVELS[level].color }} />{LEVELS[level].label}</span>

@@ -61,6 +61,21 @@ function currentNavHref() {
   return navItems.some((item) => item.href === hash) ? hash : '#home'
 }
 
+/** Caps a drop-down at the room left below its top edge, so its last item and its buttons stay reachable on short (landscape) screens. */
+function useFitBelow<T extends HTMLElement>(open: boolean) {
+  const ref = useRef<T | null>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!open || !el) return
+    const fit = () => { el.style.maxHeight = `${Math.max(120, window.innerHeight - el.getBoundingClientRect().top - 16)}px`; el.style.overflowY = 'auto' }
+    fit()
+    window.addEventListener('resize', fit)
+    window.addEventListener('scroll', fit, { passive: true })
+    return () => { window.removeEventListener('resize', fit); window.removeEventListener('scroll', fit) }
+  }, [open])
+  return ref
+}
+
 function SiteHeader() {
   const [query, setQuery] = useState('')
   const phone = usePhone()
@@ -85,7 +100,11 @@ function SiteHeader() {
     if (!resultsOpen) return
     const close = () => setResultsOpen(false)
     const onDown = (e: MouseEvent) => { if (!(e.target as Element).closest('.search-wrap')) close() }
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close() }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      if (document.activeElement?.closest('.search-results')) document.querySelector<HTMLInputElement>('.search-wrap input')?.focus()
+      close()
+    }
     document.addEventListener('mousedown', onDown)
     document.addEventListener('keydown', onKey)
     window.addEventListener('hashchange', close)
@@ -107,17 +126,28 @@ function SiteHeader() {
   const allStories = sections.all
   useEffect(() => {
     if (!menuOpen) return
-    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setMenuOpen(false) }
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') { setMenuOpen(false); document.querySelector<HTMLElement>('.menu-toggle')?.focus() } }
+    // turning the phone sideways swaps in the wide menu bar, which has no close button: drop the phone menu and its scroll lock
+    const wide = window.matchMedia('(min-width: 681px)')
+    const onWide = () => { if (wide.matches) setMenuOpen(false) }
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', onKey)
-    return () => { document.body.style.overflow = previous; window.removeEventListener('keydown', onKey) }
+    wide.addEventListener('change', onWide)
+    return () => { document.body.style.overflow = previous; window.removeEventListener('keydown', onKey); wide.removeEventListener('change', onWide) }
   }, [menuOpen])
+  useEffect(() => {
+    if (!mobileSearchOpen) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMobileSearchOpen(false); document.querySelector<HTMLElement>('.mobile-search-toggle')?.focus() } }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [mobileSearchOpen])
   useEffect(() => {
     if (!memberOpen) return
     // the header toggles handle their own clicks; closing here too would reopen the popover
     const close = (e: MouseEvent | KeyboardEvent) => {
-      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !(e.target as Element).closest('.member-popover, .login-link, .account-button, .signup-link')) closeLogin()
+      if (e instanceof KeyboardEvent) { if (e.key === 'Escape') closeLogin() }
+      else if (!(e.target as Element).closest('.member-popover, .login-link, .account-button, .signup-link')) closeLogin(false)
     }
     document.addEventListener('mousedown', close)
     document.addEventListener('keydown', close)
@@ -138,6 +168,18 @@ function SiteHeader() {
     }).slice(0, 5)
   }, [query, allStories])
   const noMatch = query.trim().length >= 2 && results.length === 0
+  const resultsRef = useFitBelow<HTMLDivElement>(resultsOpen && (results.length > 0 || noMatch))
+  const mobileSearchRef = useFitBelow<HTMLDivElement>(mobileSearchOpen)
+  const memberBodyRef = useFitBelow<HTMLDivElement>(memberOpen)
+  // only one header layer (menu, search, account box) is open at a time
+  const openMember = (view: 'signin' | 'signup') => { setMenuOpen(false); setMobileSearchOpen(false); setResultsOpen(false); toggleLogin(view) }
+  // keyboard: arrow keys move between the search box and its results
+  const onSearchKeys = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
+    const items = [...e.currentTarget.querySelectorAll<HTMLElement>('input, .search-results a')]
+    const next = items[items.indexOf(document.activeElement as HTMLElement) + (e.key === 'ArrowDown' ? 1 : -1)]
+    if (next) { e.preventDefault(); next.focus() }
+  }
 
   return (
     <header className="site-header" ref={headerRef}>
@@ -151,6 +193,7 @@ function SiteHeader() {
             setMenuOpen((open) => !open)
             setMobileSearchOpen(false)
             setResultsOpen(false)
+            closeLogin(false)
           }}
         >
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
@@ -166,18 +209,20 @@ function SiteHeader() {
             onClick={() => {
               setMobileSearchOpen((open) => !open)
               setMenuOpen(false)
+              closeLogin(false)
             }}
           >
             <Search size={17} />
           </button>
-          <div className="search-wrap">
+          {/* focus leaving the search group folds the results; relatedTarget is null when a click doesn't move focus (Safari links) */}
+          <div className="search-wrap" onKeyDown={onSearchKeys} onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setResultsOpen(false) }}>
             <label className="search-box">
               <span className="sr-only">ค้นหาข่าว</span>
               <input
                 type="search"
                 value={query}
                 onChange={(event) => { setQuery(event.target.value); setResultsOpen(true) }}
-                onFocus={() => setResultsOpen(true)}
+                onFocus={() => { setResultsOpen(true); setMenuOpen(false); if (memberOpen) closeLogin(false) }}
                 placeholder={phone ? 'ค้นหา' : 'Search stories'}
               />
               <Search size={17} aria-hidden="true" />
@@ -185,6 +230,7 @@ function SiteHeader() {
             <AnimatePresence>
               {resultsOpen && (results.length > 0 || noMatch) && (
                 <motion.div
+                  ref={resultsRef}
                   className="search-results"
                   initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -205,22 +251,22 @@ function SiteHeader() {
             </AnimatePresence>
           </div>
           {!user && (
-            <button className="text-button signup-link" type="button" onClick={() => toggleLogin('signup')}>
+            <button className="text-button signup-link" type="button" onClick={() => openMember('signup')}>
               SIGN UP
             </button>
           )}
-          <button className="login-link" type="button" aria-expanded={memberOpen} onClick={() => toggleLogin('signin')}>
+          <button className="login-link" type="button" aria-expanded={memberOpen} onClick={() => openMember('signin')}>
             <UserRound size={16} aria-hidden="true" />
             <span>{user ? user.name : 'LOG IN'}</span>
           </button>
-          <button className="icon-button account-button" type="button" aria-label={user ? `บัญชี ${user.name}` : 'เข้าสู่ระบบ'} aria-expanded={memberOpen} onClick={() => toggleLogin('signin')}>
+          <button className="icon-button account-button" type="button" aria-label={user ? `บัญชี ${user.name}` : 'เข้าสู่ระบบ'} aria-expanded={memberOpen} onClick={() => openMember('signin')}>
             <UserRound size={20} />
           </button>
           <AnimatePresence>
             {memberOpen && (
               <motion.div className="member-popover" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
-                <button type="button" className="member-popover-close" aria-label="ปิด" onClick={closeLogin}><X size={16} /></button>
-                <MemberPanel />
+                <button type="button" className="member-popover-close" aria-label="ปิด" onClick={() => closeLogin()}><X size={16} /></button>
+                <div ref={memberBodyRef}><MemberPanel /></div>
               </motion.div>
             )}
           </AnimatePresence>
@@ -236,7 +282,7 @@ function SiteHeader() {
       </nav>
       <AnimatePresence>
         {mobileSearchOpen && (
-          <motion.div className="mobile-search-panel" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
+          <motion.div ref={mobileSearchRef} className="mobile-search-panel" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
             <label className="search-box">
               <span className="sr-only">ค้นหาข่าว</span>
               <input autoFocus type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ค้นหาข่าว" />
@@ -896,7 +942,8 @@ function useStoryViews(live: LiveNewsState): LiveNewsState {
 function scrollToPageTop(event: React.MouseEvent) {
   event.preventDefault()
   window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-  document.querySelector<HTMLElement>('.site-header a, .site-header button')?.focus({ preventScroll: true })
+  // the first header control actually shown (the phone menu button is hidden on wide screens)
+  ;[...document.querySelectorAll<HTMLElement>('.site-header a, .site-header button')].find((el) => el.getClientRects().length > 0)?.focus({ preventScroll: true })
 }
 
 /** Floating back-to-top: hidden near the top of the page and whenever a banner's arrows, a share button or the risk map and its list sit under it. */
@@ -919,9 +966,16 @@ function BackToTop() {
     }
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(check) }
     check()
+    const resized = new ResizeObserver(onScroll)
+    resized.observe(document.body)
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
-    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(frame) }
+    document.addEventListener('transitionend', onScroll)
+    document.addEventListener('animationend', onScroll)
+    return () => {
+      resized.disconnect(); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll)
+      document.removeEventListener('transitionend', onScroll); document.removeEventListener('animationend', onScroll); cancelAnimationFrame(frame)
+    }
   }, [])
   return <a ref={ref} className={`back-to-top${shown ? '' : ' is-hidden'}`} href="#home" onClick={scrollToPageTop} aria-label="กลับขึ้นด้านบน" tabIndex={shown ? undefined : -1} aria-hidden={!shown}><ArrowRight size={16} /></a>
 }

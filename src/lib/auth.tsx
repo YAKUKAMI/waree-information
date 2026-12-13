@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { community, type User } from './community'
 
 type LoginView = 'signin' | 'signup'
@@ -10,7 +10,8 @@ type AuthState = {
   loginOpen: boolean
   loginView: LoginView
   openLogin: (view?: LoginView) => void
-  closeLogin: () => void
+  /** restore (default): go back to where the box was opened from (scroll position and the button that opened it) */
+  closeLogin: (restore?: boolean) => void
   toggleLogin: (view?: LoginView) => void
   setLoginView: (view: LoginView) => void
   /** A Google/Facebook sign-in came back with an error (Supabase adds ?error=… to the URL). */
@@ -39,20 +40,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setLoginOpen(true)
   }, [oauthFailed])
 
+  // Where the box was opened from, so closing it takes the reader back there (scroll position and focus).
+  const returnTo = useRef<{ el: HTMLElement | null; y: number | null } | null>(null)
+  const smooth = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')
   // The sign-in box hangs under the header buttons, which scroll away on tablets and desktops (only the menu bar sticks):
   // opened from further down the page (e.g. the poll), go to the top first so the whole box is on screen.
   const openLogin = useCallback((view: LoginView = 'signin') => {
-    if (window.scrollY > 0 && !window.matchMedia('(max-width: 680px)').matches) {
-      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
-    }
+    const jump = window.scrollY > 0 && !window.matchMedia('(max-width: 680px)').matches
+    returnTo.current = { el: document.activeElement instanceof HTMLElement ? document.activeElement : null, y: jump ? window.scrollY : null }
+    if (jump) window.scrollTo({ top: 0, behavior: smooth() })
     setLoginView(view)
     setLoginOpen(true)
   }, [])
-  const closeLogin = useCallback(() => setLoginOpen(false), [])
+  const closeLogin = useCallback((restore = true) => {
+    setLoginOpen(false)
+    const back = returnTo.current
+    returnTo.current = null
+    if (!restore || !back) return
+    if (back.y !== null) window.scrollTo({ top: back.y, behavior: smooth() })
+    if (back.el?.isConnected) back.el.focus({ preventScroll: true })
+  }, [])
   const toggleLogin = useCallback((view: LoginView = 'signin') => {
-    setLoginOpen((open) => !(open && view === loginView))
+    if (loginOpen && view === loginView) { closeLogin(false); return }
+    if (!loginOpen) returnTo.current = { el: document.activeElement instanceof HTMLElement ? document.activeElement : null, y: null }
     setLoginView(view)
-  }, [loginView])
+    setLoginOpen(true)
+  }, [loginOpen, loginView, closeLogin])
 
   const value = useMemo(
     () => ({ user, ready, mode: community.mode, loginOpen, loginView, openLogin, closeLogin, toggleLogin, setLoginView, oauthFailed }),
