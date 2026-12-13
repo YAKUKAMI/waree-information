@@ -184,11 +184,16 @@ export function buildSections(items: NewsItem[], videos: NewsVideo[] = [], podca
   const used = new Set<string>()
   const take = (pool: NewsItem[], count: number, fallback: Story[]) => {
     const picked: Story[] = []
+    const pictures = new Set<string>()
     for (const item of pool) {
       if (picked.length >= count) break
       if (used.has(item.id)) continue
       used.add(item.id)
-      picked.push(toStory(item))
+      const story = toStory(item)
+      // a borrowed picture already shown in this section would repeat next to a different story: show it as text instead
+      if (story.image && pictures.has(story.image)) picked.push({ ...story, image: null, imageRelated: false, imageFromCategory: false })
+      else picked.push(story)
+      if (story.image) pictures.add(story.image)
     }
     return [...picked, ...fallback.slice(picked.length, count)]
   }

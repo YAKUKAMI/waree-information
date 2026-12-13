@@ -403,7 +403,7 @@ function StoryCard({ story, size = 'normal', rank }: { story: Story; size?: 'nor
         <div className="story-copy">
           <StoryMeta story={story} />
           <h3>{story.title}</h3>
-          {story.description && <p>{story.description}</p>}
+          {story.description && story.description.trim() !== story.title.trim() && <p>{story.description}</p>}
           <div className="story-stats">
             {story.views !== undefined ? <span className="view-count"><Eye size={12} /> {story.views}</span> : <span />}
             <span className="read-more">อ่านต่อที่ต้นทาง <ArrowUpRight size={12} /></span>
@@ -836,7 +836,7 @@ function useStoryViews(live: LiveNewsState): LiveNewsState {
   }, [live, sections, views])
 }
 
-/** Floating back-to-top: hidden near the top of the page and whenever a banner's arrows sit under it. */
+/** Floating back-to-top: hidden near the top of the page and whenever a banner's arrows, a share button or the risk map and its list sit under it. */
 function BackToTop() {
   const ref = useRef<HTMLAnchorElement | null>(null)
   const [shown, setShown] = useState(false)
@@ -848,7 +848,7 @@ function BackToTop() {
       if (!me) return
       const firstBanner = document.querySelector('.promo-carousel')
       const pastFirst = firstBanner ? firstBanner.getBoundingClientRect().bottom < 0 : window.scrollY > window.innerHeight
-      const coversArrows = [...document.querySelectorAll('.promo-controls')].some((c) => {
+      const coversArrows = [...document.querySelectorAll('.promo-controls, .share-button, .risk-map-frame, .risk-list')].some((c) => {
         const r = c.getBoundingClientRect()
         return r.left < me.right + 8 && r.right > me.left - 8 && r.top < me.bottom + 8 && r.bottom > me.top - 8
       })
