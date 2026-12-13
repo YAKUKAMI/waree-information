@@ -49,5 +49,16 @@
     </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- Cloudflare Web Analytics (visits by country, page, device; no cookies, no IP stored). Only on the live
+         domain, so local development doesn't count as visits. -->
+    <script>
+      if (location.hostname === 'wareeiformation.com') {
+        var cf = document.createElement('script')
+        cf.defer = true
+        cf.src = 'https://static.cloudflareinsights.com/beacon.min.js'
+        cf.setAttribute('data-cf-beacon', '{"token": "47d5a6b0c005427a8c5d3db5f2ed11ab"}')
+        document.body.appendChild(cf)
+      }
+    </script>
   </body>
 </html>
