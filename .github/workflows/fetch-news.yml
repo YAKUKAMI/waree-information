@@ -33,22 +33,13 @@ jobs:
         if: github.event_name != 'push'
         run: npm run fetch-news
 
-      # Once a day from 07:00 Bangkok time (the script skips other runs). A Gemini error must not stop the news update.
-      - name: Daily AI summary
-        if: github.event_name != 'push'
-        continue-on-error: true
-        run: node scripts/daily-summary.mjs
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-
       - name: Commit news.json if it changed
         if: github.event_name != 'push'
         run: |
-          git add public/news.json
-          [ -f public/daily-summary.json ] && git add public/daily-summary.json
-          if ! git diff --cached --quiet; then
+          if ! git diff --quiet -- public/news.json; then
             git config user.name "water-news-bot"
             git config user.email "water-news-bot@users.noreply.github.com"
+            git add public/news.json
             git commit -m "Update water news [skip ci]"
             git push
           fi

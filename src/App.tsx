@@ -34,7 +34,6 @@ import PollPanel from './components/PollPanel'
 import CommunityPoll from './components/CommunityPoll'
 import { usePhone } from './lib/usePhone'
 import AboutMenu from './components/AboutMenu'
-import DailySummary from './components/DailySummary'
 import SocialIcons from './components/SocialIcons'
 import ShareButton from './components/ShareButton'
 import { nextWaterDay } from './data/waterDays'
@@ -1062,7 +1061,6 @@ function App() {
           : route?.page === 'polls' ? <main><PollsPage /></main>
           : route?.page === 'member' ? <main><MemberPage handle={route.handle} key={route.handle} /></main> : <main>
           <div className="hero-promo-row"><PromoCarousel banners={sections.banners} /></div>
-          <DailySummary />
           <section className="editorial-section risk-section" id="risk-map">
             <SectionHeading title="แผนที่จุดเสี่ยง" viewAll={null} />
             <Suspense fallback={<div className="risk-map-layout"><div className="risk-map-frame"><div className="risk-map-canvas" /></div></div>}>
