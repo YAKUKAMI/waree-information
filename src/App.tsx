@@ -49,6 +49,18 @@ function Brand() {
   )
 }
 
+/** Menu item for the current address: pages map to their menu item, homepage anchors to theirs, anything else to HOME. */
+function currentNavHref() {
+  const hash = window.location.hash
+  if (hash === '#polls' || hash.startsWith('#member/')) return '#polls'
+  if (hash.startsWith(ALL_NEWS)) {
+    let category = ''
+    try { category = decodeURIComponent(hash.slice(ALL_NEWS.length + 1)) } catch { /* malformed: treat as all news */ }
+    return category === JOURNAL_TAB ? '#journal' : category === VIDEO_TAB ? '#video' : '#news'
+  }
+  return navItems.some((item) => item.href === hash) ? hash : '#home'
+}
+
 function SiteHeader() {
   const [query, setQuery] = useState('')
   const phone = usePhone()
@@ -63,10 +75,35 @@ function SiteHeader() {
     observer.observe(header)
     return () => observer.disconnect()
   }, [])
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   const { user, loginOpen: memberOpen, toggleLogin, closeLogin } = useAuth()
   const { sections } = useNews()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
+  // results fold away when the reader goes elsewhere (outside click, menu, another section, Escape); the query stays
+  const [resultsOpen, setResultsOpen] = useState(false)
+  useEffect(() => {
+    if (!resultsOpen) return
+    const close = () => setResultsOpen(false)
+    const onDown = (e: MouseEvent) => { if (!(e.target as Element).closest('.search-wrap')) close() }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close() }
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey)
+    window.addEventListener('hashchange', close)
+    return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey); window.removeEventListener('hashchange', close) }
+  }, [resultsOpen])
+  // which menu item matches the page or homepage section in the address bar
+  const [activeHref, setActiveHref] = useState(currentNavHref)
+  useEffect(() => {
+    const update = () => setActiveHref(currentNavHref())
+    window.addEventListener('hashchange', update)
+    return () => window.removeEventListener('hashchange', update)
+  }, [])
+  // the sign-in box takes focus when it opens, so keyboard users land in the form
+  useEffect(() => {
+    if (!memberOpen) return
+    const frame = requestAnimationFrame(() => document.querySelector<HTMLElement>('.member-popover input, .member-popover button:not(.member-popover-close)')?.focus({ preventScroll: true }))
+    return () => cancelAnimationFrame(frame)
+  }, [memberOpen])
   const allStories = sections.all
   useEffect(() => {
     if (!menuOpen) return
@@ -113,6 +150,7 @@ function SiteHeader() {
           onClick={() => {
             setMenuOpen((open) => !open)
             setMobileSearchOpen(false)
+            setResultsOpen(false)
           }}
         >
           {menuOpen ? <X size={21} /> : <Menu size={21} />}
@@ -138,13 +176,14 @@ function SiteHeader() {
               <input
                 type="search"
                 value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder={phone ? 'ค้นหาข่าว' : 'Search stories'}
+                onChange={(event) => { setQuery(event.target.value); setResultsOpen(true) }}
+                onFocus={() => setResultsOpen(true)}
+                placeholder={phone ? 'ค้นหา' : 'Search stories'}
               />
               <Search size={17} aria-hidden="true" />
             </label>
             <AnimatePresence>
-              {(results.length > 0 || noMatch) && (
+              {resultsOpen && (results.length > 0 || noMatch) && (
                 <motion.div
                   className="search-results"
                   initial={{ opacity: 0, y: -8 }}
@@ -152,11 +191,11 @@ function SiteHeader() {
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.18 }}
                   role="listbox"
-                  aria-label="ผลการค้นหาในข้อมูลตัวอย่าง"
+                  aria-label="ผลการค้นหาข่าว"
                 >
-                  <span className="search-results-label">{noMatch ? `ไม่พบข่าวที่ตรงกับ “${query.trim()}”` : 'LOCAL RESULTS'}</span>
+                  <span className="search-results-label">{noMatch ? `ไม่พบข่าวที่ตรงกับ “${query.trim()}”` : 'ผลการค้นหาข่าว'}</span>
                   {results.map((story) => (
-                    <a {...storyLinkProps(story)} key={story.id} onClick={() => setQuery('')}>
+                    <a {...storyLinkProps(story)} key={story.id} onClick={() => { setQuery(''); setResultsOpen(false) }}>
                       <span>{story.title}<small className="search-source">{storySource(story)}</small></span>
                       <ArrowUpRight size={14} />
                     </a>
@@ -180,6 +219,7 @@ function SiteHeader() {
           <AnimatePresence>
             {memberOpen && (
               <motion.div className="member-popover" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
+                <button type="button" className="member-popover-close" aria-label="ปิด" onClick={closeLogin}><X size={16} /></button>
                 <MemberPanel />
               </motion.div>
             )}
@@ -188,7 +228,7 @@ function SiteHeader() {
       </div>
       <nav className={`primary-nav ${menuOpen ? 'is-open' : ''}`} aria-label="เมนูหลัก">
         {navItems.map((item, index) => (
-          <a className={index === 0 ? 'is-active' : ''} href={item.href} key={item.label} onClick={() => setMenuOpen(false)}>
+          <a className={item.href === activeHref ? 'is-active' : ''} aria-current={item.href === activeHref ? (index === 0 || item.href === '#polls' ? 'page' : 'location') : undefined} href={item.href} key={item.label} onClick={() => setMenuOpen(false)}>
             {item.label}
           </a>
         ))}
@@ -198,7 +238,7 @@ function SiteHeader() {
         {mobileSearchOpen && (
           <motion.div className="mobile-search-panel" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
             <label className="search-box">
-              <span className="sr-only">ค้นหาในข้อมูลตัวอย่าง</span>
+              <span className="sr-only">ค้นหาข่าว</span>
               <input autoFocus type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="ค้นหาข่าว" />
               <Search size={17} aria-hidden="true" />
             </label>
@@ -732,9 +772,25 @@ function JournalSection() {
 const PAGE_SIZE = 24
 
 /** All fetched stories, one tab per category plus the YouTube clips. */
+/** Per category: how many stories were loaded, restored when the reader comes back to it. */
+const allNewsMemory = new Map<string, number>()
+
 function AllNewsPage({ category }: { category: string | null }) {
   const { status, sections } = useNews()
-  const [shown, setShown] = useState(PAGE_SIZE)
+  const memoryKey = category ?? ''
+  const [shown, setShownState] = useState(() => allNewsMemory.get(memoryKey) ?? PAGE_SIZE)
+  const setShown = (update: (n: number) => number) => setShownState((n) => {
+    const next = update(n)
+    allNewsMemory.set(memoryKey, next)
+    return next
+  })
+  // the tab row scrolls sideways on phones: keep the selected tab on screen, also when arriving from a link
+  const tabsRef = useRef<HTMLElement | null>(null)
+  useEffect(() => {
+    const row = tabsRef.current
+    const current = row?.querySelector<HTMLElement>('[aria-current="page"]')
+    if (row && current) row.scrollLeft = current.offsetLeft - row.offsetLeft - (row.clientWidth - current.offsetWidth) / 2
+  }, [memoryKey, status])
   const counts = new Map<string, number>()
   for (const story of sections.all) counts.set(story.category, (counts.get(story.category) ?? 0) + 1)
   const tabs = [...CATEGORY_ORDER.filter((c) => counts.has(c)), ...[...counts.keys()].filter((c) => !CATEGORY_ORDER.includes(c))]
@@ -750,16 +806,16 @@ function AllNewsPage({ category }: { category: string | null }) {
           <h2 id="all-news-title">{title}</h2>
         </div>
       </div>
-      <nav className="all-news-tabs" aria-label="หมวดข่าว">
-        <a href={allNewsHref()} aria-current={category === null ? 'page' : undefined} onClick={() => setShown(PAGE_SIZE)}>ทั้งหมด <span>{sections.all.length}</span></a>
+      <nav className="all-news-tabs" aria-label="หมวดข่าว" ref={tabsRef}>
+        <a href={allNewsHref()} aria-current={category === null ? 'page' : undefined}>ทั้งหมด <span>{sections.all.length}</span></a>
         {tabs.map((tab) => (
-          <a href={allNewsHref(tab)} aria-current={category === tab ? 'page' : undefined} key={tab} onClick={() => setShown(PAGE_SIZE)}>{tab} <span>{counts.get(tab)}</span></a>
+          <a href={allNewsHref(tab)} aria-current={category === tab ? 'page' : undefined} key={tab}>{tab} <span>{counts.get(tab)}</span></a>
         ))}
         {sections.videos.length > 0 && (
-          <a href={allNewsHref(VIDEO_TAB)} aria-current={category === VIDEO_TAB ? 'page' : undefined} onClick={() => setShown(PAGE_SIZE)}>{VIDEO_TAB} <span>{sections.videos.length}</span></a>
+          <a href={allNewsHref(VIDEO_TAB)} aria-current={category === VIDEO_TAB ? 'page' : undefined}>{VIDEO_TAB} <span>{sections.videos.length}</span></a>
         )}
         {sections.journals.length > 0 && (
-          <a href={allNewsHref(JOURNAL_TAB)} aria-current={category === JOURNAL_TAB ? 'page' : undefined} onClick={() => setShown(PAGE_SIZE)}>{JOURNAL_TAB} <span>{sections.journals.length}</span></a>
+          <a href={allNewsHref(JOURNAL_TAB)} aria-current={category === JOURNAL_TAB ? 'page' : undefined}>{JOURNAL_TAB} <span>{sections.journals.length}</span></a>
         )}
       </nav>
       {status === 'live' && stories.length === 0 && <p className="all-news-empty">ยังไม่มีข่าวในหมวดนี้</p>}
@@ -836,6 +892,13 @@ function useStoryViews(live: LiveNewsState): LiveNewsState {
   }, [live, sections, views])
 }
 
+/** Back-to-top links scroll the page being read (all-news category, polls…) instead of switching to the homepage. */
+function scrollToPageTop(event: React.MouseEvent) {
+  event.preventDefault()
+  window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  document.querySelector<HTMLElement>('.site-header a, .site-header button')?.focus({ preventScroll: true })
+}
+
 /** Floating back-to-top: hidden near the top of the page and whenever a banner's arrows, a share button or the risk map and its list sit under it. */
 function BackToTop() {
   const ref = useRef<HTMLAnchorElement | null>(null)
@@ -848,7 +911,7 @@ function BackToTop() {
       if (!me) return
       const firstBanner = document.querySelector('.promo-carousel')
       const pastFirst = firstBanner ? firstBanner.getBoundingClientRect().bottom < 0 : window.scrollY > window.innerHeight
-      const coversArrows = [...document.querySelectorAll('.promo-controls, .share-button, .risk-map-frame, .risk-list')].some((c) => {
+      const coversArrows = [...document.querySelectorAll('.promo-controls, .share-button, .risk-map-frame, .risk-list, .poll-option')].some((c) => {
         const r = c.getBoundingClientRect()
         return r.left < me.right + 8 && r.right > me.left - 8 && r.top < me.bottom + 8 && r.bottom > me.top - 8
       })
@@ -860,7 +923,7 @@ function BackToTop() {
     window.addEventListener('resize', onScroll)
     return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(frame) }
   }, [])
-  return <a ref={ref} className={`back-to-top${shown ? '' : ' is-hidden'}`} href="#home" aria-label="กลับขึ้นด้านบน" tabIndex={shown ? undefined : -1} aria-hidden={!shown}><ArrowRight size={16} /></a>
+  return <a ref={ref} className={`back-to-top${shown ? '' : ' is-hidden'}`} href="#home" onClick={scrollToPageTop} aria-label="กลับขึ้นด้านบน" tabIndex={shown ? undefined : -1} aria-hidden={!shown}><ArrowRight size={16} /></a>
 }
 
 function App() {
@@ -879,6 +942,15 @@ function App() {
   }, [live.status])
   useEffect(() => {
     let current = readRoute()
+    // Reading position of each all-news history entry, kept in history.state so Back/Forward can return to it
+    // (a clicked category link creates a fresh entry without one and starts at the top).
+    let saveTimer = 0
+    const onScroll = () => {
+      if (readRoute()?.page !== 'all-news') return
+      window.clearTimeout(saveTimer)
+      saveTimer = window.setTimeout(() => window.history.replaceState({ ...window.history.state, scrollY: window.scrollY }, ''), 150)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
     const onHash = () => {
       const next = readRoute()
       const leftAllNews = current !== undefined && next === undefined
@@ -887,11 +959,17 @@ function App() {
       // switching pages should jump, not run the page-wide smooth scroll (index.css) across the new page;
       // menu links within the homepage keep the browser's smooth scroll.
       // the homepage sections are not in the DOM while the all-news page is shown, so scroll after it renders
-      if (leftAllNews) requestAnimationFrame(() => document.querySelector(window.location.hash || '#home')?.scrollIntoView({ behavior: 'instant' }))
-      else if (next !== undefined) window.scrollTo({ top: 0, behavior: 'instant' })
+      if (leftAllNews) {
+        const id = window.location.hash.slice(1) || 'home'
+        requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }))
+      }
+      else if (next !== undefined) {
+        const saved = next.page === 'all-news' ? (window.history.state as { scrollY?: number } | null)?.scrollY : undefined
+        requestAnimationFrame(() => window.scrollTo({ top: saved ?? 0, behavior: 'instant' }))
+      }
     }
     window.addEventListener('hashchange', onHash)
-    return () => window.removeEventListener('hashchange', onHash)
+    return () => { window.removeEventListener('hashchange', onHash); window.removeEventListener('scroll', onScroll); window.clearTimeout(saveTimer) }
   }, [])
   const { user, openLogin } = useAuth()
   // The member popover lives in the header, which only sticks to the screen on phones: go to the top first.
@@ -904,7 +982,7 @@ function App() {
     <div className="site-shell" id="home">
       <div className="site-container">
         <SiteHeader />
-        {route?.page === 'all-news' ? <main><AllNewsPage category={route.category} /></main>
+        {route?.page === 'all-news' ? <main><AllNewsPage category={route.category} key={route.category ?? ''} /></main>
           : route?.page === 'polls' ? <main><PollsPage /></main>
           : route?.page === 'member' ? <main><MemberPage handle={route.handle} key={route.handle} /></main> : <main>
           <div className="hero-promo-row"><PromoCarousel banners={sections.banners} /></div>
@@ -967,13 +1045,13 @@ function App() {
           <CommunityPoll />
         </main>}
         <footer className="site-footer" id="footer">
-          <div className="footer-main"><Brand /><p>ศูนย์รวมข่าวสารและข้อมูลสถานการณ์น้ำ</p><div className="footer-links"><a href="#risk-map">Map</a><a href="#news">News</a><a href="#video">Video</a><a href="#events">Poll</a></div></div>
+          <div className="footer-main"><Brand /><p>ศูนย์รวมข่าวสารและข้อมูลสถานการณ์น้ำ</p><div className="footer-links"><a href="#risk-map">Map</a><a href="#news">News</a><a href="#video">Video</a><a href="#polls">Poll</a></div></div>
           <div className="follow-strip">
             <span>FOLLOW US</span>
             <SocialIcons className="follow-icons" />
             <button type="button" className="membership-link" onClick={openMembership}>MEMBERSHIP <ArrowUpRight size={13} /></button>
           </div>
-          <div className="footer-bottom"><span>© 2026 · WAREE information</span><span>WATER NEWS &amp; INFORMATION</span><span>แผนที่: เส้นจังหวัด © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>, geoBoundaries · แม่น้ำ Natural Earth, OpenStreetMap</span><a href={`${import.meta.env.BASE_URL}privacy.html`}>นโยบายความเป็นส่วนตัว</a><a href="#home">BACK TO TOP <ArrowRight size={13} /></a></div>
+          <div className="footer-bottom"><span>© 2026 · WAREE information</span><span>WATER NEWS &amp; INFORMATION</span><span>แผนที่: เส้นจังหวัด © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>, geoBoundaries · แม่น้ำ Natural Earth, OpenStreetMap</span><a href={`${import.meta.env.BASE_URL}privacy.html`}>นโยบายความเป็นส่วนตัว</a><a href="#home" onClick={scrollToPageTop}>BACK TO TOP <ArrowRight size={13} /></a></div>
         </footer>
       </div>
       <BackToTop />

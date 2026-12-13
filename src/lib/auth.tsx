@@ -39,7 +39,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setLoginOpen(true)
   }, [oauthFailed])
 
-  const openLogin = useCallback((view: LoginView = 'signin') => { setLoginView(view); setLoginOpen(true) }, [])
+  // The sign-in box hangs under the header buttons, which scroll away on tablets and desktops (only the menu bar sticks):
+  // opened from further down the page (e.g. the poll), go to the top first so the whole box is on screen.
+  const openLogin = useCallback((view: LoginView = 'signin') => {
+    if (window.scrollY > 0 && !window.matchMedia('(max-width: 680px)').matches) {
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    }
+    setLoginView(view)
+    setLoginOpen(true)
+  }, [])
   const closeLogin = useCallback(() => setLoginOpen(false), [])
   const toggleLogin = useCallback((view: LoginView = 'signin') => {
     setLoginOpen((open) => !(open && view === loginView))

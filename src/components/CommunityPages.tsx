@@ -71,7 +71,7 @@ export function PollsPage() {
     <section className="editorial-section all-news polls-page" aria-labelledby="polls-title">
       <a href="#home" className="all-news-back"><ArrowLeft size={14} /> กลับหน้าแรก</a>
       <div className="section-heading"><div><h2 id="polls-title">โพลจากสมาชิก</h2></div></div>
-      <p className="polls-intro">คำถามเรื่องน้ำที่สมาชิกตั้งไว้ โหวตได้โพลละหนึ่งครั้ง ผลโหวตแสดงหลังโหวต · {mode === 'supabase' ? VOTE_NEEDS_GOOGLE : 'โหมดทดลอง: เก็บไว้ในเบราว์เซอร์นี้เท่านั้น'}</p>
+      <p className="polls-intro">คำถามเรื่องน้ำที่สมาชิกตั้งไว้ โหวตได้โพลละหนึ่งครั้ง ผลโหวตแสดงหลังโหวต (หน้าโปรไฟล์ของผู้ตั้งโพลแสดงผลรวมของโพลที่เขาตั้ง) · {mode === 'supabase' ? VOTE_NEEDS_GOOGLE : 'โหมดทดลอง: เก็บไว้ในเบราว์เซอร์นี้เท่านั้น'}</p>
       <div className="polls-actions">
         {creating ? null : user?.canVote ? (
           <button type="button" className="poll-create" onClick={() => setCreating(true)}>ตั้งโพลใหม่ <ArrowRight size={13} /></button>

@@ -140,6 +140,29 @@ export default function RiskMap() {
 
   const selectedPoint = points.find((p) => p.id === selected)
   useEffect(() => { map.current?.select(selectedPoint ? map.current.provinceOf(selectedPoint) : -1) }, [selectedPoint])
+  // The card closes on Escape (focus returns to what opened it), when the reader opens the menu or moves to
+  // another section, and when the map scrolls out of view, so a bottom sheet never sits over other content.
+  const hasSelection = Boolean(selectedPoint)
+  useEffect(() => {
+    if (!hasSelection) return
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const close = (refocus: boolean) => { setSelected(null); if (refocus && opener?.isConnected) opener.focus() }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(true) }
+    const onClick = (e: MouseEvent) => { if ((e.target as Element).closest('.menu-toggle, .primary-nav a, .about-toggle')) close(false) }
+    const onHash = () => close(false)
+    // the first report is the starting state (on phones the map may still be scrolling into view)
+    let wasVisible: boolean | null = null
+    const frame = host.current?.closest('.risk-map-frame')
+    const observer = new IntersectionObserver(([entry]) => {
+      if (wasVisible && !entry.isIntersecting) close(false)
+      wasVisible = entry.isIntersecting
+    })
+    if (frame) observer.observe(frame)
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('click', onClick, true)
+    window.addEventListener('hashchange', onHash)
+    return () => { observer.disconnect(); document.removeEventListener('keydown', onKey); document.removeEventListener('click', onClick, true); window.removeEventListener('hashchange', onHash) }
+  }, [hasSelection])
 
   const focusPoint = (point: RiskPoint) => {
     setSelected(point.id)
