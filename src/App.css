@@ -1092,7 +1092,7 @@ button.poll-create { display: inline-flex; align-items: center; gap: 7px; paddin
   display: grid; grid-template-columns: 14px minmax(0, 1fr) 16px; gap: 10px; align-items: center;
   width: 100%; padding: 11px 0; border: 0; border-bottom: 1px solid #e8e8e8; border-bottom: 1px solid light-dark(#e8e8e8, #333); background: none; color: var(--ink); text-align: left; cursor: pointer;
 }
-.risk-item:hover strong, .risk-item.is-active strong { color: #d71920; }
+.risk-item:hover strong, .risk-item.is-active strong { color: var(--accent); } /* site teal, not red: red read as "high risk" on watch-level points */
 .risk-item svg { color: #999; }
 .risk-dot { width: 14px; height: 14px; border-radius: 50%; }
 .risk-dot.level-high { background: #d71920; }
