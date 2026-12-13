@@ -433,16 +433,30 @@ function StoryVisual({
   className = '',
   loading = 'lazy',
   fetchPriority,
+  note = false,
 }: {
   story: Story
   className?: string
   loading?: 'eager' | 'lazy'
   fetchPriority?: 'high' | 'low' | 'auto'
+  /** label the picture on top of it; story and lead cards put it under the picture instead (ImageNote) */
+  note?: boolean
 }) {
   if (!story.image) return <CategoryArt story={story} className={className} />
   const image = <RemoteImage story={story} className={className} src={story.image} loading={loading} fetchPriority={fetchPriority} />
-  const note = story.imageRelated ? 'ภาพจากข่าวที่เกี่ยวข้อง' : story.imageFromCategory ? `ภาพประกอบจากข่าว${story.category}` : null
-  return note ? <>{image}<span className="image-related-label">{note}</span></> : image
+  const text = note && imageNoteText(story)
+  return text ? <>{image}<span className="image-related-label">{text}</span></> : image
+}
+
+function imageNoteText(story: Story) {
+  if (!story.image) return null
+  return story.imageRelated ? 'ภาพจากข่าวที่เกี่ยวข้อง' : story.imageFromCategory ? `ภาพประกอบจากข่าว${story.category}` : null
+}
+
+/** Caption under a borrowed picture: on top of it, the label hid words printed in the source image. */
+function ImageNote({ story }: { story: Story }) {
+  const text = imageNoteText(story)
+  return text ? <span className="image-caption">{text}</span> : null
 }
 
 // Stories without a usable photo get an illustration for their category, clearly labelled as one.
@@ -483,8 +497,11 @@ function StoryCard({ story, size = 'normal', rank }: { story: Story; size?: 'nor
       whileHover={reduceMotion ? undefined : { y: -4 }}
     >
       <a {...storyLinkProps(story)} className="story-link">
-        <div className="story-image-wrap">
-          <StoryVisual story={story} loading="lazy" />
+        <div className="story-figure">
+          <div className="story-image-wrap">
+            <StoryVisual story={story} loading="lazy" />
+          </div>
+          <ImageNote story={story} />
         </div>
         <div className="story-copy">
           <StoryMeta story={story} />
@@ -514,6 +531,7 @@ function LeadStory({ story }: { story: Story }) {
         <div className="lead-image-wrap">
           <StoryVisual story={story} loading="eager" fetchPriority="high" />
         </div>
+        <ImageNote story={story} />
         <div className="lead-copy">
           <StoryMeta story={story} />
           <h1>{story.title}</h1>
@@ -689,16 +707,19 @@ function EditorialSection({ id, title, stories, featured = false }: { id: string
   const [primary, ...rest] = stories
   const side = rest.slice(0, 2)
   const more = rest.slice(2)
+  // a lone extra headline goes under the lead story, filling the gap left beside the taller side cards
+  const single = more.length === 1
   return (
     <section className={`editorial-section ${featured ? 'featured-section' : ''}`} id={id}>
       <SectionHeading title={title} viewAll={allNewsHref(title)} />
-      <div className="editorial-grid">
+      <div className={`editorial-grid${single ? ' has-single-more' : ''}`}>
         <StoryCard story={primary} size="large" />
         <div className="editorial-side-grid">
           {side.map((story, index) => <StoryCard story={story} rank={index} key={story.id} />)}
         </div>
+        {single && <HeadlineRow stories={more} />}
       </div>
-      <HeadlineRow stories={more} />
+      {!single && <HeadlineRow stories={more} />}
     </section>
   )
 }
@@ -750,7 +771,7 @@ function MediaSection() {
             className={`media-card media-card-${index + 1}`} {...storyLinkProps(story, '#video')} key={story.id} whileHover={{ y: -4 }}
             onClick={label === 'YOUTUBE' ? (e) => { if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); setPlaying(story.id) } } : undefined}
           >
-            <div className="media-image"><StoryVisual story={story} loading="lazy" /><span className="play-button"><Play size={17} fill="currentColor" /></span>{duration && <span className="media-duration">{duration}</span>}</div>
+            <div className="media-image"><StoryVisual story={story} loading="lazy" note /><span className="play-button"><Play size={17} fill="currentColor" /></span>{duration && <span className="media-duration">{duration}</span>}</div>
             <span className="media-label">{storySource(story)} · {label}</span>
             <strong>{story.title}</strong>
           </motion.a>
