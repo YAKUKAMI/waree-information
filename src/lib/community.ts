@@ -123,7 +123,7 @@ class SupabaseBackend implements CommunityBackend {
   private toUser(u: { id: string; email?: string; is_anonymous?: boolean; app_metadata?: Record<string, unknown>; user_metadata?: Record<string, unknown> } | null | undefined): User | null {
     // older guest votes came from anonymous sessions; the site treats those as signed out
     if (!u || u.is_anonymous) return null
-    const name = String(u.user_metadata?.display_name ?? u.user_metadata?.full_name ?? u.user_metadata?.name ?? '').trim() || (u.email ?? 'สมาชิก').split('@')[0]
+    const name = String(u.user_metadata?.display_name ?? u.user_metadata?.full_name ?? u.user_metadata?.name ?? '').trim() || 'สมาชิก' // never the part of the email before @: the name is shown publicly
     const providers = u.app_metadata?.providers
     return { id: u.id, name, email: u.email, canVote: Array.isArray(providers) && providers.includes('google') }
   }

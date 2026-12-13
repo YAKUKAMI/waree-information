@@ -315,6 +315,14 @@ async function showable(url) {
   }
 }
 
+// The site is served over HTTPS, where browsers upgrade (or block) http:// pictures anyway. Store https://
+// so the feed never lists an insecure image (Bing News thumbnails come back as http://www.bing.com/th?...).
+// Done before the check below, so a picture with no HTTPS version is dropped there.
+function httpsImages(list) {
+  for (const story of list) if (typeof story.image === 'string' && story.image.startsWith('http://')) story.image = `https://${story.image.slice(7)}`
+}
+httpsImages(items)
+
 // ---------- 3b. drop pictures browsers will not show on another site (checked once per picture) ----------
 
 if (config.fetchArticleImages !== false) {
@@ -635,6 +643,8 @@ const journals = [...new Map([...(config.journalLinks ?? []), ...freshJournals, 
   .slice(0, config.maxJournals ?? 12)
 
 // ---------- 7. write ----------
+
+for (const list of [items, videos, podcasts, articles]) httpsImages(list)
 
 await mkdir(dirname(outPath), { recursive: true })
 const output = { updatedAt: new Date().toISOString(), sources: (config.sources ?? []).filter((s) => s.enabled !== false).map((s) => s.name), items, videos, podcasts, articles, journals }
