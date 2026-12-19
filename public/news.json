@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T17:43:26.921Z",
+  "updatedAt": "2026-12-19T21:24:20.315Z",
   "sources": [
     "มติชน",
     "ประชาชาติธุรกิจ",
@@ -35,7 +35,8 @@
       "imageChecked": true,
       "relatedTried": true,
       "imageFromCategory": true,
-      "id": "0126f18e843a"
+      "id": "0126f18e843a",
+      "imageVerified": "https://storage-wp.thaipost.net/2026/12/1000168899.jpg"
     },
     {
       "title": "ชง ‘ทูตจีน’ สอบ 5เหมืองรัฐฉาน ต้นตอ ‘สารพิษ’",
@@ -195,13 +196,16 @@
       "relatedTried": true,
       "imageFromCategory": true,
       "id": "e3b096d4e0b2",
-      "imageVerified": "https://www.prachachat.net/wp-content/uploads/2026/12/%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%9D%E0%B8%A513.jpg"
+      "imageVerified": "https://www.prachachat.net/wp-content/uploads/2026/12/%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%9D%E0%B8%A513.jpg",
+      "alsoReportedBy": [
+        "TrueID"
+      ]
     },
     {
       "title": "การประปาส่วนภูมิภาค เปิดตัวโครงการ “เพื่อนชวนเพื่อน” ส่งต่อสิทธิประโยชน์รับปีใหม่ 2570 ชวนเพื่อนใช้น้ำประปา รับ e-Wallet มูลค่า 50 บาทต่อราย ส่วนผู้ถูกชวนรับส่วนลดค่าติดตั้งประปา 15%",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5WU28wVmdkV2VsRm03RXJ3NkIyaU1YcnQwWU1VYTB4a0t2bEdyVFIzdUg3cWNyM3RQRW9WSV9uRElWZVhES1laZVZXR1NXN1o3VndZ?oc=5",
-      "source": "สวพ.FM91",
+      "source": "สว พ. FM 91",
       "sourceUrl": "https://www.fm91bkk.com/",
       "category": "น้ำประปา-น้ำดื่ม",
       "image": "https://www.thaipr.net/wp-content/uploads/2026/01/202512241535480004450-5c8fc1d4.jpg",
@@ -279,7 +283,8 @@
       "imageChecked": true,
       "imageRelated": true,
       "relatedTried": true,
-      "id": "023c71d62ef2"
+      "id": "023c71d62ef2",
+      "imageVerified": "https://www.thaipr.net/wp-content/uploads/2026/04/S__1163298-06c77275.jpg"
     },
     {
       "title": "กรมพัฒนาที่ดิน ลงพื้นที่เชียงราย เก็บตัวอย่างดินเสี่ยงปนเปื้อนตรวจสอบ",
@@ -383,6 +388,22 @@
       "imageFromCategory": true,
       "id": "ad965a4aee05",
       "imageVerified": "https://assets.sbs.com.au/dims4/default/34145ed/2147483647/strip/true/crop/8256x4644+0+7/resize/1280x720!/quality/90/?url=https%3A%2F%2Fsbs-au-brightspot.s3.ap-southeast-2.amazonaws.com%2Fd7%2F9d%2F8ac89c4a4b35a568dcccc3f9db69%2Fgettyimages-974664126.jpg"
+    },
+    {
+      "title": "เจอต้นเหตุน้ำท่วมกรุงเทพฯ แล้ว! #workpoint23 #โต๊ะนี้มีจอง",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zNjU2emZ4ZXR3V1phUFc4dkVPa0N1Vk9mZF90U0hHcFFkbkRzUHUzQVlVMXRJRGU1RlROWkVYUFRWMDFQUmg1SWVGZEpISXF1c29XZXRORXQwQQ?oc=5",
+      "source": "Workpoint TV",
+      "sourceUrl": "https://www.workpointtv.com/",
+      "category": "น้ำท่วม",
+      "image": "https://resource.nationtv.tv/uploads/images/md/2026/12/l2SaSzcsktc6qq4QobEs.webp",
+      "publishedAt": "2026-12-18T23:28:15.000Z",
+      "firstSeenAt": "2026-12-16T04:22:46.717Z",
+      "imageChecked": true,
+      "relatedTried": true,
+      "imageFromCategory": true,
+      "id": "d467dae33fff",
+      "imageVerified": "https://resource.nationtv.tv/uploads/images/md/2026/12/l2SaSzcsktc6qq4QobEs.webp"
     },
     {
       "title": "กทม. ปลดล็อกงบสมทบเยียวยาน้ำท่วม เร่งโอนเงินบ่ายนี้ ตั้งเป้าเคลียร์จบใน 2 สัปดาห์",
@@ -2115,22 +2136,6 @@
       "id": "c2bd0137770d"
     },
     {
-      "title": "เจอต้นเหตุน้ำท่วมกรุงเทพฯ แล้ว! #workpoint23 #โต๊ะนี้มีจอง | Shorts",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9zNjU2emZ4ZXR3V1phUFc4dkVPa0N1Vk9mZF90U0hHcFFkbkRzUHUzQVlVMXRJRGU1RlROWkVYUFRWMDFQUmg1SWVGZEpISXF1c29XZXRORXQwQQ?oc=5",
-      "source": "Workpoint TV",
-      "sourceUrl": "https://www.workpointtv.com/",
-      "category": "น้ำท่วม",
-      "image": "https://resource.nationtv.tv/uploads/images/md/2026/12/l2SaSzcsktc6qq4QobEs.webp",
-      "publishedAt": "2026-12-15T06:02:14.000Z",
-      "firstSeenAt": "2026-12-16T04:22:46.717Z",
-      "imageChecked": true,
-      "relatedTried": true,
-      "imageFromCategory": true,
-      "id": "d467dae33fff",
-      "imageVerified": "https://resource.nationtv.tv/uploads/images/md/2026/12/l2SaSzcsktc6qq4QobEs.webp"
-    },
-    {
       "title": "‘เทวฤทธิ์’ เสนอ 4 มาตรการแก้สารพิษ ‘พรชัย’ ตัดเกรด 3 กระทรวง อุตสาหกรรมสอบตก",
       "summary": "สว. บี้ รัฐบาลเร่งแก้สารพิษข้ามพรมแดน ‘เทวฤทธิ์’ เสนอ 4…",
       "url": "https://www.matichon.co.th/politics/news_6014662",
@@ -2333,7 +2338,8 @@
       "firstSeenAt": "2026-12-15T08:43:20.604Z",
       "alsoReportedBy": [
         "Thai PBS",
-        "ผู้จัดการออนไลน์"
+        "ผู้จัดการออนไลน์",
+        "ข่าวสด"
       ],
       "imageChecked": true,
       "id": "106176e9915c",
@@ -2370,22 +2376,21 @@
       "imageVerified": "https://s.isanook.com/ns/0/ud/1983/9915466/1newnewnewnewnewnewnew-thumbn.jpg?ip/crop/w1200h700/q80/jpg"
     },
     {
-      "title": "“ภัทรพงศ์” ลงพื้นที่นครสวรรค์ - พิจิตร เดินหน้าแก้ปัญหาเส้นทางคมนาคมและน้ำท่วมอย่างยั่งยืน มุ่งส่งเสริมการมีส่วนร่วมของประชาชนในโครงการทางหลวง สอดรับกับความต้องการของคนพื้นที่",
+      "title": "“ภัทรพงศ์” ลงพื้นที่นครสวรรค์ - พิจิตร เดินหน้าแก้ปัญหาเส้นทางคมนาคมและน้ำท่วมอย่างยั่งยืน มุ่งส่งเสริมการมีส่วนร่วมของประชาชนในโครงการทางหลวง สอดรับกับความต้องการของคนพื้นที่ | สวพ.FM91",
       "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE8xVDZ6Zk9RVks1SmZra0NJWkZFX0xxY2s4aHRDNkVkb184Vi1mVmFQSHNNRHBPbDloQ3ZqUHpDYjJEa21fbl92WmN1WVZTQQ?oc=5",
-      "source": "สวพ.FM91",
-      "sourceUrl": "https://fm91bkk.com/",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE05b3ZDQ0tFY0dRT0owVmV6ZUJpQ3VYXzhnWjBldGdMLWdzeTZaaTNkX1dvOG5mVC0ydHhaSERZa1JGWlFJUzEzNTNTdWtxdE92Q0dTZkRR?oc=5",
+      "source": "LINE TODAY",
+      "sourceUrl": "https://today.line.me/",
       "category": "น้ำท่วม",
       "image": "https://resource.nationtv.tv/uploads/images/md/2026/12/jhkYos8CM1HkukwA97to.webp",
-      "publishedAt": "2026-12-14T17:08:11.000Z",
-      "firstSeenAt": "2026-12-15T08:43:20.606Z",
+      "publishedAt": "2026-12-14T17:16:49.000Z",
+      "firstSeenAt": "2026-12-19T21:24:01.231Z",
       "alsoReportedBy": [
-        "ภูมิใจ ไทย",
-        "LINE TODAY"
+        "สวพ.FM91"
       ],
       "imageFromCategory": true,
       "imageVerified": "https://resource.nationtv.tv/uploads/images/md/2026/12/jhkYos8CM1HkukwA97to.webp",
-      "id": "9bf48a2d8e02"
+      "id": "93630cb295fa"
     },
     {
       "title": "เมียนมาเร่งสร้างพนังกั้นน้ำแม่สาย ฝ่ายไทยหวั่นรุกล้ำ-น้ำท่วมซ้ำซาก ชาวบ้านผวา",
