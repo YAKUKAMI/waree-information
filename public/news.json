@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T13:17:33.575Z",
+  "updatedAt": "2026-12-19T17:43:26.921Z",
   "sources": [
     "มติชน",
     "ประชาชาติธุรกิจ",
@@ -23,6 +23,40 @@
   ],
   "items": [
     {
+      "title": "Risk Map \"ปราจีนโมเดล\" ล้างสารปนเปื้อน อุตสาหกรรมขยะพิษ",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBxY2FWb1B6aXc0cnNNQkIzYldIODZXSmQ2aXIteG1rd2tfd2s1NmRWbVlZUnhTbGFpNjNGQXp4bDZYbzZPTk9hYWhHYU1wQVJiTjdKblQzX2hDNXZ5aFVDck5KcFdZODhvRVFBcnQ4YXl6eGl2S01saUV3?oc=5",
+      "source": "Thai PBS",
+      "sourceUrl": "https://www.thaipbs.or.th/",
+      "category": "มลพิษทางน้ำ",
+      "image": "https://storage-wp.thaipost.net/2026/12/1000168899.jpg",
+      "publishedAt": "2026-12-19T17:05:36.000Z",
+      "firstSeenAt": "2026-12-19T17:43:04.691Z",
+      "imageChecked": true,
+      "relatedTried": true,
+      "imageFromCategory": true,
+      "id": "0126f18e843a"
+    },
+    {
+      "title": "ชง ‘ทูตจีน’ สอบ 5เหมืองรัฐฉาน ต้นตอ ‘สารพิษ’",
+      "summary": "รัฐบาลไทยกางหลักฐานวิทยาศาสตร์ ชงทูตจีนตรวจสอบ 5 เหมืองในรัฐฉาน ต้นตอมลพิษข้ามแดน พร้อมจ่อขยายผลระดับรัฐบาลต่อเนื่อง รัฐบาลเดินหน้า “ปราจีนบุรีโมเดล",
+      "url": "https://www.thaipost.net/one-newspaper/1131688/",
+      "source": "ไทยโพสต์",
+      "sourceUrl": "https://www.thaipost.net",
+      "category": "มลพิษทางน้ำ",
+      "image": "https://storage-wp.thaipost.net/2026/06/S__1260896280.jpg",
+      "publishedAt": "2026-12-19T17:01:12.000Z",
+      "firstSeenAt": "2026-12-19T17:43:04.690Z",
+      "alsoReportedBy": [
+        "thansettakij",
+        "ททบ. 5",
+        "Thaipost.net",
+        "Thai PBS"
+      ],
+      "imageVerified": "https://storage-wp.thaipost.net/2026/06/S__1260896280.jpg",
+      "id": "00a291b1d6a0"
+    },
+    {
       "title": "ท่อน้ำประปาแตก กลางนิวยอร์ก ทำถนนทรุดเป็นหลุมยักษ์ สั่งอพยพประชาชน",
       "summary": "เกิดเหตุ ท่อน้ำประปาแตก กลางถนนในนครนิวยอร์ก สหรัฐฯ ส่งผลให้ถนนเกิดหลุมยุบขนาดใหญ่ เจ้าหน้าที่สั่งอพยพประชาชนออกจากอาคาร เบื้องต้นมีผู้ได้รับบาดเจ็บ 1 ราย วันที่ 19 ธ.ค. 69 เอพี รายงานเหตุการณ์ระทึกที่เกิดขึ้นในสหรัฐฯ…",
       "url": "https://www.khaosod.co.th/around-the-world-news/news_10507585",
@@ -30,11 +64,24 @@
       "sourceUrl": "https://www.khaosod.co.th",
       "category": "น้ำประปา-น้ำดื่ม",
       "image": "https://www.khaosod.co.th/wpapp/uploads/2026/12/AP26352802926160191251.jpg",
-      "publishedAt": "2026-12-19T11:51:27.000Z",
+      "publishedAt": "2026-12-19T12:30:27.000Z",
       "firstSeenAt": "2026-12-19T13:17:02.974Z",
       "alsoReportedBy": [],
       "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/AP26352802926160191251.jpg",
       "id": "6b73c6747876"
+    },
+    {
+      "title": "ณพลเดช ชื่นชม ยศชนัน ผนึก ก.เกษตรฯ แก้สารพิษลุ่มน้ำกก-สาย ชงโมเดลแม่น้ำไรน์ ประยุกต์ใช้สู้วิกฤต",
+      "summary": "",
+      "url": "https://www.matichon.co.th/politics/news_6019973",
+      "source": "มติชน",
+      "sourceUrl": "https://www.matichon.co.th",
+      "category": "มลพิษทางน้ำ",
+      "image": "https://www.matichon.co.th/wp-content/uploads/2026/12/633723.jpg",
+      "publishedAt": "2026-12-19T11:05:14.000Z",
+      "firstSeenAt": "2026-12-19T17:43:04.690Z",
+      "imageVerified": "https://www.matichon.co.th/wp-content/uploads/2026/12/633723.jpg",
+      "id": "f88adbad3164"
     },
     {
       "title": "ภาค ปชช. – นักอนุรักษ์ จี้เขื่อน 90 ล้าน! ชี้ตลิ่งไม่กัดเซาะเท่าที่ควร หวั่นกระทบป่าจาก-สัตว์ป่าคุ้มครอง",
@@ -74,12 +121,14 @@
       "publishedAt": "2026-12-19T09:18:00.000Z",
       "firstSeenAt": "2026-12-19T13:17:02.976Z",
       "alsoReportedBy": [
-        "กรมประชาสัมพันธ์"
+        "กรมประชาสัมพันธ์",
+        "สยามรัฐ"
       ],
       "imageRelated": true,
       "imageChecked": true,
       "relatedTried": true,
-      "id": "a65ca77ea909"
+      "id": "a65ca77ea909",
+      "imageVerified": "https://www.bing.com/th?id=ONUT.b95JImj0YEvZhzj89NX-Qg&pid=News"
     },
     {
       "title": "สลด ดินถล่ม ทับคนงานวางท่อประตูน้ำเขื่อน พยุหะคีรี ดับ 2 สาหัส 1",
@@ -129,7 +178,8 @@
       "imageChecked": true,
       "imageRelated": true,
       "relatedTried": true,
-      "id": "1331a1b9ef3d"
+      "id": "1331a1b9ef3d",
+      "imageVerified": "https://www.bing.com/th?id=ONUT.9vJAuIIOQGPWYmF5w5D32Q&pid=News"
     },
     {
       "title": "วิกฤตขาดแคลนน้ำ ขยายตัวทั่วโลก ซ้ำเติมความเหลื่อมล้ำในสังคม",
@@ -144,7 +194,8 @@
       "imageChecked": true,
       "relatedTried": true,
       "imageFromCategory": true,
-      "id": "e3b096d4e0b2"
+      "id": "e3b096d4e0b2",
+      "imageVerified": "https://www.prachachat.net/wp-content/uploads/2026/12/%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%9D%E0%B8%A513.jpg"
     },
     {
       "title": "การประปาส่วนภูมิภาค เปิดตัวโครงการ “เพื่อนชวนเพื่อน” ส่งต่อสิทธิประโยชน์รับปีใหม่ 2570 ชวนเพื่อนใช้น้ำประปา รับ e-Wallet มูลค่า 50 บาทต่อราย ส่วนผู้ถูกชวนรับส่วนลดค่าติดตั้งประปา 15%",
@@ -177,7 +228,8 @@
       "imageChecked": true,
       "relatedTried": true,
       "imageFromCategory": true,
-      "id": "a968b4de7ddd"
+      "id": "a968b4de7ddd",
+      "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/korat-2.jpg"
     },
     {
       "title": "เกษตรฯ-อว. เร่ง 4 มาตรการ คุมสารปนเปื้อนลุ่มน้ำกก-สาย ตรวจเข้มผลผลิตเกษตร",
@@ -211,7 +263,23 @@
       "imageChecked": true,
       "relatedTried": true,
       "imageFromCategory": true,
-      "id": "32afd5623bae"
+      "id": "32afd5623bae",
+      "imageVerified": "https://storage-wp.thaipost.net/2026/12/1000168899.jpg"
+    },
+    {
+      "title": "กปน. จับมือ ShopeePay ยกเว้นค่าบริการจ่ายบิลค่าน้ำประปา เมื่อชำระผ่านแอปฯ ShopeePay ตั้งแต่ บัดนี้ ถึง 31 มี.ค. 70",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9kRXhFeXpNYWJHV2xQbTFGQWVqSkg2QkZWSTVJRXJoY0pjcVlFUlV6QUQ1cGdTYUZFMXBXNkp6bUVacDl5aWJ1b0xNQktSd0FpRHg4emtyWQ?oc=5",
+      "source": "thailandplus",
+      "sourceUrl": "https://www.thailandplus.tv/",
+      "category": "น้ำประปา-น้ำดื่ม",
+      "image": "https://www.thaipr.net/wp-content/uploads/2026/04/S__1163298-06c77275.jpg",
+      "publishedAt": "2026-12-19T06:02:01.000Z",
+      "firstSeenAt": "2026-12-19T17:43:04.692Z",
+      "imageChecked": true,
+      "imageRelated": true,
+      "relatedTried": true,
+      "id": "023c71d62ef2"
     },
     {
       "title": "กรมพัฒนาที่ดิน ลงพื้นที่เชียงราย เก็บตัวอย่างดินเสี่ยงปนเปื้อนตรวจสอบ",
@@ -301,24 +369,6 @@
       "id": "f732d7f26593"
     },
     {
-      "title": "ไทยชงจีนสอบ 5 เหมืองรัฐฉาน หลังสารหนูแม่น้ำสายพุ่ง 28 เท่า กระทบ 2 หมื่นครัวเรือน",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE41Z1R5dGJIRmRMQ0t3NEtQX0NCWUsxcWRoeHpZSGVsR2tlQWFCWFF1UmJrVUhaVVdBaEx2cFp0QlFKdHZSOVc0VmZqemtLaktNem95c3pn?oc=5",
-      "source": "thansettakij",
-      "sourceUrl": "https://www.thansettakij.com/",
-      "category": "มลพิษทางน้ำ",
-      "image": "https://www.matichon.co.th/wp-content/uploads/2026/12/messag5.jpg",
-      "publishedAt": "2026-12-19T03:18:00.000Z",
-      "firstSeenAt": "2026-12-19T06:18:39.354Z",
-      "alsoReportedBy": [
-        "ททบ. 5",
-        "Thaipost.net",
-        "มติชน"
-      ],
-      "imageVerified": "https://www.matichon.co.th/wp-content/uploads/2026/12/messag5.jpg",
-      "id": "9ec13c0e2602"
-    },
-    {
       "title": "คนไทยมั่นใจได้ น้ำประปาไทยสะอาด ? | มีเรื่องต้องคุย",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPRXBJY1NpeUlqOXJyNVUyT1NPYURnejdhUExpM3JkOURvZUtQUXVMeUxsZHZBRGJZNnhlcC1Qb0haeHFqX1d6Nzh1NzRnM1JaSk4tTWdnRHVZNUZGTk5YbXlRNzdGT3d4dGNtWnhhVV9wX0FKWkMtanBqaDNJSTNyT3hsdkFxNEFKWWc?oc=5",
@@ -331,7 +381,8 @@
       "imageChecked": true,
       "relatedTried": true,
       "imageFromCategory": true,
-      "id": "ad965a4aee05"
+      "id": "ad965a4aee05",
+      "imageVerified": "https://assets.sbs.com.au/dims4/default/34145ed/2147483647/strip/true/crop/8256x4644+0+7/resize/1280x720!/quality/90/?url=https%3A%2F%2Fsbs-au-brightspot.s3.ap-southeast-2.amazonaws.com%2Fd7%2F9d%2F8ac89c4a4b35a568dcccc3f9db69%2Fgettyimages-974664126.jpg"
     },
     {
       "title": "กทม. ปลดล็อกงบสมทบเยียวยาน้ำท่วม เร่งโอนเงินบ่ายนี้ ตั้งเป้าเคลียร์จบใน 2 สัปดาห์",
@@ -485,7 +536,8 @@
       "publishedAt": "2026-12-18T12:11:19.000Z",
       "firstSeenAt": "2026-12-19T13:17:02.976Z",
       "imageChecked": true,
-      "id": "6b1a38afa8b3"
+      "id": "6b1a38afa8b3",
+      "imageVerified": "https://img.siamrath.co.th/assets/3aa4ef44-a4c8-4d04-8f4a-616dcd73051e?width=1200&quality=85&format=webp"
     },
     {
       "title": "อนุทิน เตรียมลงพื้นที่จริง ดูเขื่อนดักตะกอนกัมพูชา ทำชายฝั่งไทยหาย",
@@ -728,7 +780,8 @@
       "firstSeenAt": "2026-12-18T15:47:49.131Z",
       "alsoReportedBy": [
         "ผู้จัดการออนไลน์",
-        "Thansettakij"
+        "Thansettakij",
+        "thansettakij"
       ],
       "imageFromCategory": true,
       "imageVerified": "https://resource.nationtv.tv/uploads/images/md/2026/12/Y3jb2qMVKPVP9kxUqhN8.webp",
@@ -765,20 +818,6 @@
       "firstSeenAt": "2026-12-18T08:21:44.699Z",
       "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/RU.jpg",
       "id": "adf0ba884c48"
-    },
-    {
-      "title": "\"ยศชนัน\" ชงทูตจีนสอบ 50 เหมืองต้นตอสารหนูลุ่มน้ำกก-น้ำสาย",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1xZEUtTGN5LXF6elc3MWRzUldjdlZfT21PYVp2OXI1SF9OeXczUi1hODJ0Z21CTWhqOVNMOEF2cUd6N252UGtmMjhqSVg0bHl1dDdlaXlGMjE?oc=5",
-      "source": "Thai PBS",
-      "sourceUrl": "https://www.thaipbs.or.th/",
-      "category": "มลพิษทางน้ำ",
-      "image": "https://content-images.thaipbs.or.th/imgpx1/unsafe/rt:fill/el:1/s:1200:630/q:90/aHR0cHM6Ly9vbmVjbXMudGhhaXBicy5vci50aC9tZWRpYS9xdHloSlJqQ0p1RXE4eU11WkR4SWFsTUpCdWo3TkRoTENXNFJJQldmSjlSTVhpRWxzcDU3R2lSLmpwZw==.jpg",
-      "publishedAt": "2026-12-18T05:37:34.000Z",
-      "firstSeenAt": "2026-12-18T08:21:44.699Z",
-      "imageChecked": true,
-      "id": "849f34f861af",
-      "imageVerified": "https://content-images.thaipbs.or.th/imgpx1/unsafe/rt:fill/el:1/s:1200:630/q:90/aHR0cHM6Ly9vbmVjbXMudGhhaXBicy5vci50aC9tZWRpYS9xdHloSlJqQ0p1RXE4eU11WkR4SWFsTUpCdWo3TkRoTENXNFJJQldmSjlSTVhpRWxzcDU3R2lSLmpwZw==.jpg"
     },
     {
       "title": "เหมืองทองอัครา พาพิสูจน์เหตุน้ำเน่าในนาข้าว ใกล้บ่อกักเก็บหางแร่ ยันไม่รั่วซึม ไม่พบไซยาไนด์",
@@ -898,7 +937,8 @@
       "imageChecked": true,
       "relatedTried": true,
       "imageFromCategory": true,
-      "id": "07b9ec87ae83"
+      "id": "07b9ec87ae83",
+      "imageVerified": "https://www.banmuang.co.th/uploads/news/img/l/501083_th.jpg"
     },
     {
       "title": "บุกตรวจ 3 โรงงานรีไซเคิลปราจีนบุรี พบเสี่ยงปนเปื้อนโลหะหนัก เตรียมดำเนินคดี | The Bangkok Insight",
@@ -1236,7 +1276,8 @@
       "imageChecked": true,
       "imageRelated": true,
       "relatedTried": true,
-      "id": "59946cdcc203"
+      "id": "59946cdcc203",
+      "imageVerified": "https://resource.nationtv.tv/uploads/images/md/2026/12/F6pj4oeKMHQdHcG8HVw0.webp"
     },
     {
       "title": "ชาวบ้านกระสังร้องตรวจน้ำเน่าเสีย 'ห้วยก้านเหลือง' หวั่นสารปนเปื้อนจากฟาร์มหมู",
@@ -1470,7 +1511,8 @@
       "publishedAt": "2026-12-16T10:03:00.000Z",
       "firstSeenAt": "2026-12-19T13:17:02.976Z",
       "imageChecked": true,
-      "id": "b5a512212204"
+      "id": "b5a512212204",
+      "imageVerified": "https://mpics2.mgronline.com/pics/Images/569000012034201.JPEG"
     },
     {
       "title": "นายกอบจ.พะเยา ลุยแจกปุ๋ยอินทรีย์ ช่วยเกษตรกร 2 ตำบล พร้อมเร่งขุดลอกลำน้ำลาว รับมือภัยแล้งระยะยาว",
@@ -1845,7 +1887,8 @@
       "publishedAt": "2026-12-15T10:05:06.000Z",
       "firstSeenAt": "2026-12-19T13:17:02.976Z",
       "imageChecked": true,
-      "id": "4ba4eab30901"
+      "id": "4ba4eab30901",
+      "imageVerified": "https://media.kaohoon.com/wp-content/uploads/2026/12/BLA_2026-12-15_news.jpg"
     },
     {
       "title": "‘ยศชนัน’ ยัน คุยเหมืองเมียนมาตัวต่อตัว สกัดต้นตอพิษสารหนูปนเปื้อนแม่น้ำ",
@@ -2395,47 +2438,6 @@
       "imageFromCategory": true,
       "id": "3fafa1d3e5be",
       "imageVerified": "https://www.prachachat.net/wp-content/uploads/2026/12/%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%9D%E0%B8%A513.jpg"
-    },
-    {
-      "title": "กฟผ. ยัน แผ่นดินไหว อ.บ้านนาสาร จ.สุราษฎร์ธานี ไม่กระทบเขื่อนรัชชประภา",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBWc3U3eVZUV3lTNW5HVVVHeUpGczB1Xy1GaFpNaU9naFkybV9BNF9KSlJFNVloOXNIVXFwY2hKbnhONU4tcmt6Yy1jbDVBUU5VYzloNEZ3?oc=5",
-      "source": "อมรินทร์ทีวี ช่อง 34",
-      "sourceUrl": "https://www.amarintv.com/",
-      "category": "แหล่งน้ำ",
-      "image": "https://www.bing.com/th?id=ONUT.0VqtyTt3ohscqvuS1itSXw&pid=News",
-      "publishedAt": "2026-12-14T14:15:00.000Z",
-      "firstSeenAt": "2026-12-15T08:43:20.607Z",
-      "alsoReportedBy": [
-        "Head Topics",
-        "Thairath.co.th",
-        "www.thairath.co.th"
-      ],
-      "imageRelated": true,
-      "imageChecked": true,
-      "relatedTried": true,
-      "id": "1d214933d6bf",
-      "imageVerified": "https://www.bing.com/th?id=ONUT.0VqtyTt3ohscqvuS1itSXw&pid=News"
-    },
-    {
-      "title": "ผลตรวจล่าสุด 4 พื้นที่ จ.ปราจีนบุรี ตอกย้ำ การปนเปื้อนในแหล่งอาหาร I ตรงประเด็น",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5EQkhERTg0TW9KbERSZTc2eDBUN2VBX0Q1R3RZQ3JKcmx1Q2QxZjFLZko0ZlNNLTcyNVp1OUJxZjZteUF6bUNQaHFsR3pKaU9WVTM1SHpqSEkta2tWejF2bVNR?oc=5",
-      "source": "The Active",
-      "sourceUrl": "https://theactive.thaipbs.or.th/",
-      "category": "มลพิษทางน้ำ",
-      "image": "https://mpics2.mgronline.com/pics/Images/569000011926501.JPEG",
-      "publishedAt": "2026-12-14T14:01:56.000Z",
-      "firstSeenAt": "2026-12-15T08:43:20.604Z",
-      "imageChecked": true,
-      "relatedTried": true,
-      "imageFromCategory": true,
-      "id": "9fe63b138fa0",
-      "imageVerified": "https://mpics2.mgronline.com/pics/Images/569000011926501.JPEG",
-      "alsoReportedBy": [
-        "LINE TODAY",
-        "one31.net"
-      ]
     }
   ],
   "videos": [
