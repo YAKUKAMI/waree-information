@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T18:29:13.881Z",
+  "updatedAt": "2026-12-20T22:28:15.459Z",
   "sources": [
     "มติชน",
     "ประชาชาติธุรกิจ",
@@ -48,7 +48,8 @@
       "imageChecked": true,
       "relatedTried": true,
       "imageFromCategory": true,
-      "id": "46c4cbcee694"
+      "id": "46c4cbcee694",
+      "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/korat-2.jpg"
     },
     {
       "title": "จับตามรสุม! สทนช. เตือน ใต้ฝนหนัก 21–25 ธ.ค. เช็กน้ำในเขื่อนล่าสุด",
@@ -63,7 +64,8 @@
       "imageChecked": true,
       "imageRelated": true,
       "relatedTried": true,
-      "id": "b48741db5bc3"
+      "id": "b48741db5bc3",
+      "imageVerified": "https://www.bing.com/th?id=ONUT.kmHqawNGmw0ifOWUvwrx1A&pid=News"
     },
     {
       "title": "“เขื่อน” ไม่ใช่แค่ที่กักเก็บน้ำแต่เป็นแหล่งผลิตไฟฟ้าได้",
@@ -392,6 +394,21 @@
       "imageFromCategory": true,
       "id": "17108f5a83e8",
       "imageVerified": "https://www.matichon.co.th/wp-content/uploads/2026/12/1200.1-91.jpg"
+    },
+    {
+      "title": "ถอนกำลัง #รถสะเทินน้ำสะเทินบก ภายหลังจาก #น้ำท่วมแม่สาย จ.เชียงราย เริ่มลดระดับลง #ข่าวออนไลน์7HD",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxNa0xCOHJIcVlQaWRQNkVyS3d0clY2azh6b1VhRDBudGFrY2UwVkpqWERwYUV1OTNNbzRfWF8xSU5ER3YyVEUwaUVQXzh5Nm1ySUd2RmY2RGZOVGpSSHNCZmlVRlIxMmJDWlY3Q09KNHVrOGxpaDYzcTdHUVJvNkxPajJweTA0NTliWW5KejhPSzktTmxwUWJienBRdGFLdlFpRktDM3R4WTZuYnkyR0ZLTEd2a18zUXAxQ2RURnE5T3pLa1NLRFdKOGhtdUc0WHRqVm5VTGw2SEF0dGItUU5PY29ZXzB6VlpqV3p1YW45cUpIcW4zYmpSa01uNzBhX0w5NVNROEFwMjluRl9KaHA0Um8zN2NjSTgyQUhDQ1dTNmRzVl9NdWFkRkZEcw?oc=5",
+      "source": "www.ch7.com",
+      "sourceUrl": "https://www.ch7.com/",
+      "category": "น้ำท่วม",
+      "image": "https://resource.nationtv.tv/uploads/images/md/2026/12/Y3jb2qMVKPVP9kxUqhN8.webp",
+      "publishedAt": "2026-12-19T23:17:03.000Z",
+      "firstSeenAt": "2026-12-20T22:27:55.755Z",
+      "imageChecked": true,
+      "relatedTried": true,
+      "imageFromCategory": true,
+      "id": "e73ae87edea5"
     },
     {
       "title": "ชง ‘ทูตจีน’ สอบ 5เหมืองรัฐฉาน ต้นตอ ‘สารพิษ’",
@@ -1311,7 +1328,8 @@
       "imageChecked": true,
       "relatedTried": true,
       "imageFromCategory": true,
-      "id": "5ea80be24211"
+      "id": "5ea80be24211",
+      "imageVerified": "https://resource.nationtv.tv/uploads/images/md/2026/12/Y3jb2qMVKPVP9kxUqhN8.webp"
     },
     {
       "title": "ผู้เชี่ยวชาญUN จี้หยุดเหมืองแร่ อย่างน้อยครึ่งปี",
@@ -2363,7 +2381,7 @@
       "id": "7c1f4592fcb3"
     },
     {
-      "title": "สวนไทรโยค หลังน้ำท่วม เปิดเต็มรูปแบบแล้ว! ห้องสวย วิวดี ราคาเริ่มต้น 1,800",
+      "title": "สวนไทรโยค หลังน้ำท่วม เปิดบริการแล้ว ห้องพัก 12 แบบ",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiuANBVV95cUxPYTRwLTJuY05YV1NSTlRqbWdHQXc3VjNNbkV5OUtmZE50YWJaR3FkX25wbnFMT1hNX0ZvSF9pRDBLN2FYSUQwTFdLZDdIWG9IaDVJRE82bE1JVG41bVh6dkRYemV5UWItdGNLckgtMXEtd041RjhaaVFEcjFUV1NRdjB6RXAzRkdaZkhOYkp0MFdkNFllM2ZwNGlxWUZUUXdQcDlDZ2VYX1BkNGxtU0V3YmVtbFBObDZUSUp1M1hGRG5MSXIyMHBzWnF6Z21nVE1Ta05XSXRyT1pKSDJfV3hBZmJXSFlyMEZEWmV2RVVRY3k4Sm02eWZtZ2U1UEFJYWJDVE1PMzgtbFRqNVlyejZ3UHB1TVdxVUNVTDA3SV83bndiY185V0daYUpkNG16U1lyY2FSdlc0eml1ZGwzc2JyQm13VUhVUk05S3dhU25yT1Y5QnZzcnJUWU1GU254NDVhVUhwbzJKV013cW9IWFNBTlZrNXRHazZQN0xkUVpwMU5taXE4WFZxSk1UYk5ucVRkT0ZXQXhESjhKRDNHVjJwODhpOHFUWU9VTzd4QlZzMUp0UE9JQThETw?oc=5",
       "source": "tripgether.com",
@@ -2407,21 +2425,6 @@
       "relatedTried": true,
       "id": "4e929d60e945",
       "imageVerified": "https://www.thaipr.net/wp-content/uploads/2026/12/Feature_Image_ThaiPR.png"
-    },
-    {
-      "title": "15 ธ.ค. 69! “น้ำประปาไม่ไหล” 13 จุด ตามแผนตัดบรรจบท่อส่งน้ำดิบ",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPcUlENTVqTVlkZUl6RDZvR2tFTGV0elVwRGVfM0FEZ0s2MVUyczVTYnRoaEdpVFRQYjk3N3A3QWhXZl9mLWxZUXJkM0M5endERi01NWJYVmFUeF8xazJrblhCdE1GQ0xJZzNZNHpUWG5udlRrbV9faXk3LWFUbXY4X2Q3dmVwUEdyM1E?oc=5",
-      "source": "pptvhd36",
-      "sourceUrl": "https://www.pptvhd36.com/",
-      "category": "น้ำประปา-น้ำดื่ม",
-      "image": "https://www.bing.com/th?id=ONUT.36SnYDATkQ4Iyt0VCbLjJQ&pid=News",
-      "publishedAt": "2026-12-15T07:27:00.000Z",
-      "firstSeenAt": "2026-12-19T00:34:17.116Z",
-      "alsoReportedBy": [],
-      "imageRelated": true,
-      "imageVerified": "https://www.bing.com/th?id=ONUT.36SnYDATkQ4Iyt0VCbLjJQ&pid=News",
-      "id": "a62ecf6d9256"
     }
   ],
   "videos": [
