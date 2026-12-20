@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T21:24:20.315Z",
+  "updatedAt": "2026-12-20T01:02:23.048Z",
   "sources": [
     "มติชน",
     "ประชาชาติธุรกิจ",
@@ -222,18 +222,19 @@
     {
       "title": "ลำปาง สถานการณ์น้ำเขื่อนกิ่วลม-กิ่วคอหมา ภาพรวมยังอยู่ในเกณฑ์ปกติ คุณภาพน้ำเป็นไปตามมาตรฐานที่กำหนด",
       "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBYX3BvaExtUkVxYW9VbHRnamllOWFjU0NWRVlnS2Q4T01UWW14SGRFTVNlbW96NEZRd2dYc1FCR2d2TUpOUXBtazVUMEhIb1dfdnFNWUlxbGtKZFFDdlYxX1dmR3pUYWlGNDNBZ0VYMzg1N3hrU1E?oc=5",
-      "source": "กรมประชาสัมพันธ์",
-      "sourceUrl": "https://prd.go.th/",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB6d20wSDRvN0lNY2l1c1VoOXFXdENEWW5GSWdKeVh3N3JKWXhmc2VCMmQ4Y2haTzBBeTY1WnltZWNibWZaQnNvNjNaeURCLVc4TnB4ZlV2NGhwbWVqTndIRUltck5ZTDdZMTh0Tw?oc=5",
+      "source": "NBT CONNEXT",
+      "sourceUrl": "https://thainews.prd.go.th/",
       "category": "แหล่งน้ำ",
       "image": "https://www.khaosod.co.th/wpapp/uploads/2026/12/korat-2.jpg",
-      "publishedAt": "2026-12-19T07:41:33.000Z",
-      "firstSeenAt": "2026-12-19T13:17:02.976Z",
-      "imageChecked": true,
-      "relatedTried": true,
+      "publishedAt": "2026-12-19T07:42:19.000Z",
+      "firstSeenAt": "2026-12-20T01:02:04.270Z",
+      "alsoReportedBy": [
+        "กรมประชาสัมพันธ์"
+      ],
       "imageFromCategory": true,
-      "id": "a968b4de7ddd",
-      "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/korat-2.jpg"
+      "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/korat-2.jpg",
+      "id": "8e637eca7071"
     },
     {
       "title": "เกษตรฯ-อว. เร่ง 4 มาตรการ คุมสารปนเปื้อนลุ่มน้ำกก-สาย ตรวจเข้มผลผลิตเกษตร",
@@ -269,6 +270,21 @@
       "imageFromCategory": true,
       "id": "32afd5623bae",
       "imageVerified": "https://storage-wp.thaipost.net/2026/12/1000168899.jpg"
+    },
+    {
+      "title": "\"กสทช.\" พร้อม รับมือระบบสื่อสารช่วงน้ำท่วมได้แน่นอน",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE8zX05Xb0dUeUZsTTI2TUlLWmNjNXp6cnEtR1VrMEtLUlVRTzVPT2h1SGI0aHdxRGE5cFc0UWZjVFUyRDBzOTNvMHg5aVByYjN0WGttd3V1WQ?oc=5",
+      "source": "Thai PBS",
+      "sourceUrl": "https://www.thaipbs.or.th/",
+      "category": "น้ำท่วม",
+      "image": "https://resource.nationtv.tv/uploads/images/md/2026/12/Y3jb2qMVKPVP9kxUqhN8.webp",
+      "publishedAt": "2026-12-19T06:20:17.000Z",
+      "firstSeenAt": "2026-12-20T01:02:04.268Z",
+      "imageChecked": true,
+      "relatedTried": true,
+      "imageFromCategory": true,
+      "id": "1b11968ca21b"
     },
     {
       "title": "กปน. จับมือ ShopeePay ยกเว้นค่าบริการจ่ายบิลค่าน้ำประปา เมื่อชำระผ่านแอปฯ ShopeePay ตั้งแต่ บัดนี้ ถึง 31 มี.ค. 70",
@@ -917,6 +933,19 @@
       "imageVerified": "https://www.bing.com/th?id=ONUT.rWLSZ7fhKibd1DujCup98A&pid=News"
     },
     {
+      "title": "ชาวสีป้อหวั่น ‘แม่น้ำตู’ ปนเปื้อนสารพิษ หลังนักลงทุนจีนแห่นำเครื่องจักรมาขุดหาทองคำ",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE91WWlXMnhNdElWam5BcnJKNjNBRXR2UUtMWnUyYzA0WXJ5RjhlMU9QS1hoV29EVE5qNzI4akpMUmpsN0ZQV0xLcWpxR1VENFl2cFc2a0I5ZVdSSXdlcmxDQ29R?oc=5",
+      "source": "ผู้จัดการออนไลน์",
+      "sourceUrl": "https://mgronline.com/",
+      "category": "มลพิษทางน้ำ",
+      "image": "https://mpics2.mgronline.com/pics/Images/569000012075901.JPEG",
+      "publishedAt": "2026-12-18T01:12:00.000Z",
+      "firstSeenAt": "2026-12-20T01:02:04.268Z",
+      "imageChecked": true,
+      "id": "2a4b36bdbdf0"
+    },
+    {
       "title": "ผลนิติเวชยืนยัน เจคอป หนุ่มอินฟลูฯ ชาวเดนมาร์ก ไม่ได้ถูกฆาตกรรม ไม่พบสารพิษ ญาติไม่ติดใจ",
       "summary": "ปิดคดีดัง! ‘เจคอป’ อินฟลูฯ หนุ่มเดนมาร์ก ผู…",
       "url": "https://www.matichon.co.th/region/news_6017771",
@@ -1439,23 +1468,6 @@
       "imageFromCategory": true,
       "id": "304a8f2b6540",
       "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/watertank.jpg"
-    },
-    {
-      "title": "แม่น้ำกกเริ่มดีขึ้น แต่แม่น้ำสายยังเผชิญสารหนู เปิดหลักฐาน 17 เหมืองต้องสงสัย สู่โจทย์ฟื้นฟูลุ่มน้ำอย่างน้อย 5 ปี",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5ka3M1OEVIWVM1elU2Zk5FUzB3c2VmWE9ES0gzZzBzU2JDZWtkV3ZNRUQ1N2JKdXcyb29KTGNIZ3lTRXZTbjlBQ0NtNm5oVEU5Z3YzcXNtVWl0dmRYVjFELUhMSmpNQkNMME56M3dn?oc=5",
-      "source": "thestandard.co",
-      "sourceUrl": "https://thestandard.co/",
-      "category": "มลพิษทางน้ำ",
-      "image": "https://ichef.bbci.co.uk/news/1200/branded_thai/f1f1/live/1b6aa550-63c0-11f0-af20-030418be2ca5.jpg",
-      "publishedAt": "2026-12-16T17:16:58.000Z",
-      "firstSeenAt": "2026-12-09T13:45:43.991Z",
-      "id": "3a850137b2ad",
-      "imageChecked": true,
-      "relatedChecked": true,
-      "imageRelated": true,
-      "relatedTried": true,
-      "imageVerified": "https://ichef.bbci.co.uk/news/1200/branded_thai/f1f1/live/1b6aa550-63c0-11f0-af20-030418be2ca5.jpg"
     },
     {
       "title": "“เปิ้ล-จูน” จิตอาสา! ตั้งโรงทานแจกอาหาร-น้ำดื่ม ประชาชนร่วมถวายดอกไม้จันทน์ | tvpoolonline.com",
@@ -2028,7 +2040,7 @@
       "imageVerified": "https://ichef.bbci.co.uk/news/1200/branded_thai/976c/live/9030af90-de91-11f1-93e1-3b657b665bcf.jpg"
     },
     {
-      "title": "สวนไทรโยค หลังน้ำท่วม เปิดเต็มรูปแบบแล้ว! ห้องสวย วิวดี ราคาเริ่มต้น 1,800",
+      "title": "สวนไทรโยค หลังน้ำท่วม เปิดบริการแล้ว ห้องพัก 12 แบบ",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiuANBVV95cUxPYTRwLTJuY05YV1NSTlRqbWdHQXc3VjNNbkV5OUtmZE50YWJaR3FkX25wbnFMT1hNX0ZvSF9pRDBLN2FYSUQwTFdLZDdIWG9IaDVJRE82bE1JVG41bVh6dkRYemV5UWItdGNLckgtMXEtd041RjhaaVFEcjFUV1NRdjB6RXAzRkdaZkhOYkp0MFdkNFllM2ZwNGlxWUZUUXdQcDlDZ2VYX1BkNGxtU0V3YmVtbFBObDZUSUp1M1hGRG5MSXIyMHBzWnF6Z21nVE1Ta05XSXRyT1pKSDJfV3hBZmJXSFlyMEZEWmV2RVVRY3k4Sm02eWZtZ2U1UEFJYWJDVE1PMzgtbFRqNVlyejZ3UHB1TVdxVUNVTDA3SV83bndiY185V0daYUpkNG16U1lyY2FSdlc0eml1ZGwzc2JyQm13VUhVUk05S3dhU25yT1Y5QnZzcnJUWU1GU254NDVhVUhwbzJKV013cW9IWFNBTlZrNXRHazZQN0xkUVpwMU5taXE4WFZxSk1UYk5ucVRkT0ZXQXhESjhKRDNHVjJwODhpOHFUWU9VTzd4QlZzMUp0UE9JQThETw?oc=5",
       "source": "tripgether.com",
@@ -2427,22 +2439,6 @@
       "imageFromCategory": true,
       "id": "4156c3a6a420",
       "imageVerified": "https://www.banmuang.co.th/uploads/news/img/l/501461_th.jpg"
-    },
-    {
-      "title": "กรมทรัพยากรน้ำ เตรียมพร้อมรับมือภัยแล้ง ปี 2569/2570 เน้นเฝ้าระวังพื้นที่เสี่ยง พร้อมช่วยเหลือประชาชนอย่างทันท่วงที",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1QQW13eDJ6WjN4TXhfRE5Ra3E2XzBtbzhFTDVvc3ZKNEI3NHZ5dDZMeTRHTUdnbUlSb2VFTlNDMUtpZUdQQ09DMjBsNEtHWmFjU3RGbHlSQWhxUV8xNVlOYmxpOXp2QQ?oc=5",
-      "source": "Thaipost.net",
-      "sourceUrl": "https://www.thaipost.net/",
-      "category": "ภัยแล้ง",
-      "image": "https://www.prachachat.net/wp-content/uploads/2026/12/%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%9D%E0%B8%A513.jpg",
-      "publishedAt": "2026-12-14T14:47:06.000Z",
-      "firstSeenAt": "2026-12-16T04:22:46.717Z",
-      "imageChecked": true,
-      "relatedTried": true,
-      "imageFromCategory": true,
-      "id": "3fafa1d3e5be",
-      "imageVerified": "https://www.prachachat.net/wp-content/uploads/2026/12/%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%9D%E0%B8%A513.jpg"
     }
   ],
   "videos": [
