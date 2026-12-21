@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T22:28:15.459Z",
+  "updatedAt": "2026-12-21T02:12:46.730Z",
   "sources": [
     "มติชน",
     "ประชาชาติธุรกิจ",
@@ -22,6 +22,35 @@
     "Google News: แหล่งน้ำ"
   ],
   "items": [
+    {
+      "title": "‘กวีเหลวไหลแท้’ แซะ ‘เท้ง-ไอซ์’ ดำนาหรือลุยน้ำท่วม!",
+      "summary": "เพจ 'กวีเหลวไหลแท้' เหน็บภาพคนพรรคประชาชนลงพื้นที่ทำนา ชี้แต่งตัวเหมือนไปช่วยผู้ประสบอุทกภัยมากกว่า",
+      "url": "https://www.thaipost.net/x-cite-news/1132120/",
+      "source": "ไทยโพสต์",
+      "sourceUrl": "https://www.thaipost.net",
+      "category": "น้ำท่วม",
+      "image": "https://storage-wp.thaipost.net/2026/12/rii8lh.jpeg",
+      "publishedAt": "2026-12-21T01:38:01.000Z",
+      "firstSeenAt": "2026-12-21T02:12:26.177Z",
+      "alsoReportedBy": [],
+      "imageVerified": "https://storage-wp.thaipost.net/2026/12/rii8lh.jpeg",
+      "id": "cb958e5529cc"
+    },
+    {
+      "title": "นักเศรษฐศาสตร์เตือน ’เอลนีโญ’ เขย่าเศรษฐกิจไทย ภัยแล้งลามธุรกิจทั้งห่วงโซ่",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE04cVc1MHJEUEwwbkkzazI3eUtMRURhT1VOajZaZ21GdXBLclplZ1g4OFZPUEdXMmdYcVFEclNCR2o5RGN4cG9HdmxlZEVOaXY1QVFORGtNN1JnUQ?oc=5",
+      "source": "bangkokbiznews",
+      "sourceUrl": "https://www.bangkokbiznews.com/",
+      "category": "ภัยแล้ง",
+      "image": "https://www.bing.com/th?id=ONUT.SKkDOA75xp9FItpteYaOLw&pid=News",
+      "publishedAt": "2026-12-20T23:00:00.000Z",
+      "firstSeenAt": "2026-12-21T02:12:26.178Z",
+      "imageChecked": true,
+      "imageRelated": true,
+      "relatedTried": true,
+      "id": "784ddbae5e9a"
+    },
     {
       "title": "ช่วยไม่ทัน ลุงขับกระบะตระเวนรับซื้อของเก่า เสียหลักพุ่งลงคลองจมมิดกู้ภัยปั๊มยื้อชีวิตไม่เป็นผล",
       "summary": "ช่วยไม่ทัน ลุง 65 ขับรถกระบะตระเวนรับซื้อของเก่า เสียหลักพุ่งลงคลองจมมิด ชาวบ้านลงไปช่วยพาขึ้นฝั่งแต่ไม่มีชีพจรแล้ว กู้ภัยปั๊มยื้อชีวิตไม่เป็นผล เมื่อเวลา 20.00 น. วันที่ 20 ธ.ค.2569 ร.ต.อ.หญิงปวิชญา ทองกระสัน รอง…",
@@ -408,7 +437,8 @@
       "imageChecked": true,
       "relatedTried": true,
       "imageFromCategory": true,
-      "id": "e73ae87edea5"
+      "id": "e73ae87edea5",
+      "imageVerified": "https://resource.nationtv.tv/uploads/images/md/2026/12/Y3jb2qMVKPVP9kxUqhN8.webp"
     },
     {
       "title": "ชง ‘ทูตจีน’ สอบ 5เหมืองรัฐฉาน ต้นตอ ‘สารพิษ’",
@@ -1657,7 +1687,7 @@
       "title": "ชาวบ้านกระสังร้องตรวจน้ำเน่าเสีย 'ห้วยก้านเหลือง' หวั่นสารปนเปื้อนจากฟาร์มหมู",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA1UVRoaEk0MUJEb2RUMGlrLTUyc2dvbnFuYVg0bWE5SDhDSGV5QlRjck9Db0RFN3ZadDRkMmpHanJHVTJnNlBNcGd6TUUyc3JweGZkMzZsTGoxOWM?oc=5",
-      "source": "Thaipost.net",
+      "source": "ไทยโพสต์",
       "sourceUrl": "https://www.thaipost.net/",
       "category": "มลพิษทางน้ำ",
       "image": "https://www.khaosod.co.th/wpapp/uploads/2026/12/Fears-of-dangerous-toxic-substances.jpg",
@@ -2395,39 +2425,25 @@
       "imageFromCategory": true,
       "id": "5e2c1cbe7055",
       "imageVerified": "https://resource.nationtv.tv/uploads/images/md/2026/12/jhkYos8CM1HkukwA97to.webp"
-    },
-    {
-      "title": "ปี 2027 โลกร้อนสุด ในประวัติศาสตร์ อุณหภูมิพุ่ง 1.7°C ไทยหนาวไม่นาน ร้อนจัด-น้ำท่วม",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9uLUVZVnU2dUF2alVOLUktbTFDTmtjUVlLT3pZTEVGdG5TeHVXN1F2UHJBVjhQS0RVcGdBcjVsRTFGR1FtaWRPR1hSZW5NQjdSRkhGMlFaMWVWenhQNy1kNi1EZ1laZF9ram5OQjZQcGhyQ28?oc=5",
-      "source": "springnews",
-      "sourceUrl": "https://www.springnews.co.th/",
-      "category": "น้ำท่วม",
-      "image": "https://image.springnews.co.th/uploads/images/md/2026/12/Ld1dBdRXbEIiGEKZ9U1C.webp",
-      "publishedAt": "2026-12-15T07:44:00.000Z",
-      "firstSeenAt": "2026-12-15T08:43:20.606Z",
-      "imageChecked": true,
-      "id": "93c9180d223a",
-      "imageVerified": "https://image.springnews.co.th/uploads/images/md/2026/12/Ld1dBdRXbEIiGEKZ9U1C.webp"
-    },
-    {
-      "title": "ยูนิเซฟส่งมอบ “กล่องมหัศจรรย์” ฟื้นฟูการเรียนรู้ของเด็กเล็กหลังน้ำท่วม",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMi8AZBVV95cUxOVDNIWmV1QWJiNEpWY3dJVFVvMEROb2E3cDhrWUQydWdNbFl5aC1MVDBRYXlDSGVfeWhsemZuWWpjdXFaZmpIeTBaMkM3bWFaTjlCREtVQzJCYzVWbkVIallhd3JvYXlRVThrY3JOaHhDeTMxbmRqNUZmU0xERUY3MGZkVVNNZHg3NElmR1paTnViWmtVOTVzbU5qNms3TDhpdTBoREJZTk1RUk1KSUFaZE9ubURiUUpGc3p1aUZRZXNlaDc0OUgtM3JvclU4NFlWbTR3ektteDNVeHBETTQxNm9LZ2dia1QycUsxY3F4Q2N4SXlrQ0JPU3dNSEdEb0lKaVJvYURicUdNeWM4d2oxOS1FY0ptc0pJbFNDTERjVjRnTnBtY3pHR1VoQzBqTGNFQ3p4ajdhcGxOX0ZNaEh3eDNNRlpIekZKWDVBLUFSR1ZZdWJ0eXhVZ0U1RTR3Y2xNaWtSOUw3eVFvVUVCV1owSDY0S2R3dHV6OWNBQWYtVll2MmtDSUR5Z0xaVGplMGZMaHpiVzZibmcwVnF3Qnl6VzdKT1BVOERBUmVLaGRGUFdIbWxTbFBtUHZZM3pCV2xuVWF3NjBWaFhNclNDbmdWc0ZDbWkwWWZDYjVtazU2SXcxN1Q2MXlIT3MyTzBiYW1lSVg4dmJzSHhCU3VQTHNMdzZIRE5BVUhPM25TbzVFQklRZzhkMW1FcG9RLXNEN0FiOFlCbzMyTEppblMyXzc0enAyUzJPTFY1aDE4OWNaRGJZMzJWQ0VZVk9KY1FVYkxucWZnSTdJM01aOGFsR25oUk5sT2pYS05mNDBuY2JSUkdLYm1NQzlSSlgwNkRzQm1kRWRhNVNXUFZaYmlqb2pxYjhiNy14MnZnX1FfcDdHdnN1Y2c0dFFWc1RxYlFDZU1kbDZlemRfZ0xPLS1WUXRXSkZIVzVsWEw5ZkpKUkVHQnMwenRJMDlwLUVNeEZDbGFFTmFhbFFQbWwtM29kTHlnUFVTOTJrS0JEc3F6bkxnaEpjdmhrVUp6YmhxOFd3dzlmMW80QWwya1U5akRwcllna0VhWXptMXZzM3hkd0UtT2FzanBSWnpXQ0xFNmsxWDYycm9US2dGeGFqSDFuTTMteUozZVpVeXhRZTZhUTFIMHpVWVNnZjZWNk9rcU45RF91?oc=5",
-      "source": "Unicef",
-      "sourceUrl": "https://www.unicef.org/",
-      "category": "น้ำท่วม",
-      "image": "https://www.thaipr.net/wp-content/uploads/2026/12/Feature_Image_ThaiPR.png",
-      "publishedAt": "2026-12-15T07:28:16.000Z",
-      "firstSeenAt": "2026-12-15T08:43:20.605Z",
-      "imageChecked": true,
-      "imageRelated": true,
-      "relatedTried": true,
-      "id": "4e929d60e945",
-      "imageVerified": "https://www.thaipr.net/wp-content/uploads/2026/12/Feature_Image_ThaiPR.png"
     }
   ],
   "videos": [
+    {
+      "id": "gHrJK3TpOrs",
+      "title": "ส่งท้ายปีม้าไฟดุ! ไหม้บ้านริมคลองดับ 1-เผาอาคารเรียน 100 ปี | ข่าวอรุณอมรินทร์ | 21/12/69",
+      "url": "https://www.youtube.com/watch?v=gHrJK3TpOrs",
+      "channel": "อมรินทร์ทีวี",
+      "thumbnail": "https://i.ytimg.com/vi/gHrJK3TpOrs/hqdefault.jpg",
+      "publishedAt": "2026-12-21T01:55:08.000Z"
+    },
+    {
+      "id": "LM8i-T5aoAs",
+      "title": "สสจ.สระแก้ว ยัน! ไม่พบสารหนู ชาวบ้านใกล้บ่อขยะ ตรวจเลือดวัวควายซ้ำ | วันใหม่ ไทยพีบีเอส | 21 ธ.ค. 69",
+      "url": "https://www.youtube.com/watch?v=LM8i-T5aoAs",
+      "channel": "Thai PBS",
+      "thumbnail": "https://i.ytimg.com/vi/LM8i-T5aoAs/hqdefault.jpg",
+      "publishedAt": "2026-12-21T00:35:50.000Z"
+    },
     {
       "id": "pxI2a1huK_A",
       "title": "ชาวบ้านร้องตรวจสอบ ลักลอบทิ้งสารพิษในบ่อดิน | ข่าวภาคค่ำ",
@@ -2507,22 +2523,6 @@
       "channel": "ข่าวช่องวัน",
       "thumbnail": "https://i.ytimg.com/vi/_OWq4y3MvEg/hqdefault.jpg",
       "publishedAt": "2026-12-19T12:57:00.000Z"
-    },
-    {
-      "id": "yRzq5ZrgdOk",
-      "title": "รัฐพร้อมรับซื้อ \"ข้าวปนเปื้อน\" ไปทำลาย | สำนักข่าววันนิวส์",
-      "url": "https://www.youtube.com/watch?v=yRzq5ZrgdOk",
-      "channel": "ข่าวช่องวัน",
-      "thumbnail": "https://i.ytimg.com/vi/yRzq5ZrgdOk/hqdefault.jpg",
-      "publishedAt": "2026-12-19T09:51:31.000Z"
-    },
-    {
-      "id": "i4zArm4H1nE",
-      "title": "ชาวนาแม่สายฟังข้อเสนอ \"ยศชนัน\"ก่อนตัดสินใจทำนาปรัง หวั่นข้าวปนเปื้อนโลหะหนัก",
-      "url": "https://www.youtube.com/watch?v=i4zArm4H1nE",
-      "channel": "ThaiPBS North",
-      "thumbnail": "https://i.ytimg.com/vi/i4zArm4H1nE/hqdefault.jpg",
-      "publishedAt": "2026-12-19T04:53:13.000Z"
     }
   ],
   "podcasts": [
