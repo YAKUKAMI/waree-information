@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T18:49:09.453Z",
+  "updatedAt": "2026-12-24T23:30:31.853Z",
   "sources": [
     "มติชน",
     "ประชาชาติธุรกิจ",
@@ -22,6 +22,37 @@
     "Google News: แหล่งน้ำ"
   ],
   "items": [
+    {
+      "title": "น่าน – สพด.น่านลุยสันติสุข! สำรวจพื้นที่เสี่ยงภัยแล้ง ดันสูบน้ำโซลาร์เซลล์ช่วยเกษตรกร",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1rY1BCZWJBRERVQlVQNUJRMC0yODFpenZ1MnRMTW5WamdvcnZUdUxTVzBNQXd3ZzROR0sxR3JqMzlvaGtBX1IyTmdIWk5sNzQ?oc=5",
+      "source": "www.topnews.co.th",
+      "sourceUrl": "https://www.topnews.co.th/",
+      "category": "ภัยแล้ง",
+      "image": "https://mpics2.mgronline.com/pics/Images/569000011810401.JPEG",
+      "publishedAt": "2026-12-24T19:18:43.000Z",
+      "firstSeenAt": "2026-12-24T23:30:05.888Z",
+      "imageChecked": true,
+      "relatedTried": true,
+      "imageFromCategory": true,
+      "id": "be1a08f3ca49"
+    },
+    {
+      "title": "กาญจนบุรี : กฟผ. เขื่อนวชิราลงกรณ จัดการประชุมสัมมนา “การบริหารจัดการน้ำเขื่อนวชิราลงกรณ ประจำปี 2569–2570”",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4xdG5IeUlWNEtXcUs1blpJc0dvaVMtaDNyWkdITFRDcDVsekNfU3NQTGxiZGt4dS10dzg1S19ybU9QQUZQelFxOERTSzhXZm5aRWVQWA?oc=5",
+      "source": "ทอล์คนิวส์ ออนไลน์",
+      "sourceUrl": "https://www.talknewsonline.com/",
+      "category": "แหล่งน้ำ",
+      "image": "https://storage-wp.thaipost.net/2026/12/475323.jpg",
+      "publishedAt": "2026-12-24T18:57:42.000Z",
+      "firstSeenAt": "2026-12-23T02:26:51.984Z",
+      "imageChecked": true,
+      "relatedTried": true,
+      "imageFromCategory": true,
+      "id": "701777b96312",
+      "imageVerified": "https://storage-wp.thaipost.net/2026/12/475323.jpg"
+    },
     {
       "title": "กาฬสินธุ์ จัดใหญ่! “มโนแลนด์” เทศกาลดนตรีข้ามปี ริมอ่างเก็บน้ำห้วยมโน ขนทัพศิลปินดังร่วมเคาท์ดาวน์ รับปีใหม่ 2570 ท่ามกลางลมหนาวภูพาน",
       "summary": "",
@@ -69,7 +100,23 @@
       "imageChecked": true,
       "imageRelated": true,
       "relatedTried": true,
-      "id": "1c0475fd3e97"
+      "id": "1c0475fd3e97",
+      "imageVerified": "https://www.bing.com/th?id=ONUT.lECjyoqZ2BovLjNcEXbzTQ&pid=News"
+    },
+    {
+      "title": "ยายจุดธูปบนบานขอน้ำประปาใช้",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFA2eS01Uk9ORjNxNmkxUENzV19MaXdKRVQ1bDVnSEpfLThaNEdWeGJnNnJYN3hkdW5GTEtHeVFBamt3YmdiTjBv?oc=5",
+      "source": "ช่อง 7",
+      "sourceUrl": "https://www.ch7.com/",
+      "category": "น้ำประปา-น้ำดื่ม",
+      "image": "https://assets.sbs.com.au/dims4/default/34145ed/2147483647/strip/true/crop/8256x4644+0+7/resize/1280x720!/quality/90/?url=https%3A%2F%2Fsbs-au-brightspot.s3.ap-southeast-2.amazonaws.com%2Fd7%2F9d%2F8ac89c4a4b35a568dcccc3f9db69%2Fgettyimages-974664126.jpg",
+      "publishedAt": "2026-12-24T14:58:00.000Z",
+      "firstSeenAt": "2026-12-24T23:30:05.887Z",
+      "alsoReportedBy": [],
+      "imageFromCategory": true,
+      "imageVerified": "https://assets.sbs.com.au/dims4/default/34145ed/2147483647/strip/true/crop/8256x4644+0+7/resize/1280x720!/quality/90/?url=https%3A%2F%2Fsbs-au-brightspot.s3.ap-southeast-2.amazonaws.com%2Fd7%2F9d%2F8ac89c4a4b35a568dcccc3f9db69%2Fgettyimages-974664126.jpg",
+      "id": "710e0643f4c8"
     },
     {
       "title": "น้ำป่าโบลิเวียซัด! คนงานติดในเหมือง 27 ชีวิต | Workpoint News Daily | 24 ธ.ค.69",
@@ -131,26 +178,11 @@
         "ข่าวสด",
         "pptvhd36",
         "ช่อง3",
-        "มติชนออนไลน์"
+        "มติชนออนไลน์",
+        "Matichon Online"
       ],
       "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/pj.jpg",
       "id": "2c325e3f9b44"
-    },
-    {
-      "title": "ยายจุดธูปบนบานขอน้ำประปาใช้",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1fdmF2WmFVSHF2S09LaEtwcldpWnR6OURzbFhYVHFxNXRpY2JKSmVVaTZmazFBVzU0SlBFeXU4N1pQcnh5aTduSFJ6Zw?oc=5",
-      "source": "ช่อง 7",
-      "sourceUrl": "https://www.ch7.com/",
-      "category": "น้ำประปา-น้ำดื่ม",
-      "image": "https://assets.sbs.com.au/dims4/default/34145ed/2147483647/strip/true/crop/8256x4644+0+7/resize/1280x720!/quality/90/?url=https%3A%2F%2Fsbs-au-brightspot.s3.ap-southeast-2.amazonaws.com%2Fd7%2F9d%2F8ac89c4a4b35a568dcccc3f9db69%2Fgettyimages-974664126.jpg",
-      "publishedAt": "2026-12-24T10:32:35.000Z",
-      "firstSeenAt": "2026-12-24T11:34:08.306Z",
-      "imageChecked": true,
-      "relatedTried": true,
-      "imageFromCategory": true,
-      "id": "0303262d2b3c",
-      "imageVerified": "https://assets.sbs.com.au/dims4/default/34145ed/2147483647/strip/true/crop/8256x4644+0+7/resize/1280x720!/quality/90/?url=https%3A%2F%2Fsbs-au-brightspot.s3.ap-southeast-2.amazonaws.com%2Fd7%2F9d%2F8ac89c4a4b35a568dcccc3f9db69%2Fgettyimages-974664126.jpg"
     },
     {
       "title": "จี้ เร่งหาสาเหตุปลากระชังตาย-น้ำปนเปื้อน-เยียวยาเกษตรกร ปราจีนบุรี I ตรงประเด็น",
@@ -418,6 +450,23 @@
       "id": "31ec5a4a94dd"
     },
     {
+      "title": "ฆ่าอำพรางเช็กบิล? “ลุงมัด” ถูกยิงดับท้ายอ่างเก็บน้ำ เร่งคลี่ปมสังหาร | 23 ธ.ค. 69 | ไทยรัฐนิวส์โชว์",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPZDdReFBwX3BNOC11RTR2SzFvSDNmZFRjakFjT1BXbWxOZXE4NHJibUN2QV9PdEZ2NHBiSFlFekxnQnRBOWdHVzkyVG5NSzZGeWhKYnlQb3JXMUkzemM5UHp6NzlNQms4S1ZMbzAzLU5EQlR5a3JkemZWdnpRMDNOQkJXUENPUzZM?oc=5",
+      "source": "Thairath",
+      "sourceUrl": "https://www.thairath.co.th/",
+      "category": "แหล่งน้ำ",
+      "image": "https://www.khaosod.co.th/wpapp/uploads/2026/12/anutinkmare1.jpg",
+      "publishedAt": "2026-12-23T23:11:00.000Z",
+      "firstSeenAt": "2026-12-24T23:30:05.888Z",
+      "alsoReportedBy": [
+        "Thairath.co.th"
+      ],
+      "imageFromCategory": true,
+      "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/anutinkmare1.jpg",
+      "id": "728a08d5a8e6"
+    },
+    {
       "title": "วิกฤตปราจีนฯ แฉพบสารหนู ในข้าว-ประปา จี้เร่งแก้ปัญหา",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5aREQ2R0V6MEdxMk9NTWNXMFNEMkw0Q0owWG9NcXRueWg4M3FUX1hxdVVKN1BLc1pUam9NZy1YOFlfNEE5NmlCazdhUEUzeXVheUhPZ2dLUjVCdw?oc=5",
@@ -436,23 +485,6 @@
         "pptvhd36"
       ],
       "imageVerified": "https://storage-wp.naewna.com/2026/12/S__47341746_0.jpg"
-    },
-    {
-      "title": "ฆ่าอำพรางเช็กบิล? “ลุงมัด” ถูกยิงดับท้ายอ่างเก็บน้ำ เร่งคลี่ปมสังหาร | 23 ธ.ค. 69 | ไทยรัฐนิวส์โชว์",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNdzB6Q25YR3BTc0x5c3lNT1RHRXM3aEFaYzhJQmxHaGJYblQtaUh4Q3hWX1dPOWJBUzdvcnJERDdSRElNVXVNU25lczJrM2l4aHBGVHVCSXFWX3ZBRnl3bDBMZUgxOV9mWHEyUHNQWW4xQi1tak5hNkROYmZMVG5vLXNxMzRtam9q?oc=5",
-      "source": "Thairath.co.th",
-      "sourceUrl": "https://www.thairath.co.th/",
-      "category": "แหล่งน้ำ",
-      "image": "https://www.khaosod.co.th/wpapp/uploads/2026/12/anutinkmare1.jpg",
-      "publishedAt": "2026-12-23T15:11:00.000Z",
-      "firstSeenAt": "2026-12-23T17:24:17.348Z",
-      "imageChecked": true,
-      "relatedTried": true,
-      "imageFromCategory": true,
-      "id": "7fc11ffb234d",
-      "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/anutinkmare1.jpg",
-      "alsoReportedBy": []
     },
     {
       "title": "ทำไมแผ่นดินไทยหาย 3,000 ตร.ม. เปิดปมเขื่อนกัมพูชาที่หาดเล็ก",
@@ -585,6 +617,19 @@
       "id": "cddb2ba2c510"
     },
     {
+      "title": "AIS ผนึก การประปาส่วนภูมิภาค ขยายจุดรับทิ้ง E-Waste 245 แห่ง ครอบคลุม 74 จังหวัด",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5YVHNrY2d4VFNqeU8tWGZBTUVQMHJTQlhKaDdEQVB2ZGhpUXJ2Wk8xMFBwM3Zjc2VtUmtya00wNTVzcFZFOXRJb0hBdGNNOEZkN3dZ?oc=5",
+      "source": "Positioningmag",
+      "sourceUrl": "https://positioningmag.com/",
+      "category": "น้ำประปา-น้ำดื่ม",
+      "image": "https://www.banmuang.co.th/uploads/news/img/l/502307_th.jpg",
+      "publishedAt": "2026-12-23T11:13:34.000Z",
+      "firstSeenAt": "2026-12-24T23:30:05.887Z",
+      "imageChecked": true,
+      "id": "8c80daf7d4cd"
+    },
+    {
       "title": "ซีพีพลิกโจทย์อนุรักษ์ทะเลสู่การพัฒนาเศรษฐกิจฐานราก ชูบ้านคลองกำต้นแบบสร้างสมดุลธรรมชาติ–เศรษฐกิจ–คุณภาพชีวิต",
       "summary": "กระบี่ – ชาวบ้านคลองกำบนเกาะกลาง ต.คลองประสงค์ อ.เมืองกระบี่ จ.กระบี่ ร่วมกับเครือเจริญโภคภัณฑ์ (ซีพี) และภาคีเครือข่าย พัฒนา “คลองกำโมเดล” ตามแนวคิดเศรษฐกิจสีน้ำเงิน (Blue Economy) ผ่านโครงการ “SEACOSYSTEM…",
       "url": "https://www.khaosod.co.th/economics/news_10511391",
@@ -664,7 +709,8 @@
       "imageChecked": true,
       "imageRelated": true,
       "relatedTried": true,
-      "id": "992c6c347262"
+      "id": "992c6c347262",
+      "imageVerified": "https://storage-wp.naewna.com/2026/12/S__47341746_0.jpg"
     },
     {
       "title": "เสียงเปลี่ยนเมือง - จากสารหนูในน้ำ สู่การเฝ้าระวังประปาชุมชนเชียงของ",
@@ -867,6 +913,21 @@
       ],
       "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/anutinkmare1.jpg",
       "id": "3a66f14eccda"
+    },
+    {
+      "title": "กมธ.พัฒนาการเมืองฯ ดัน “ปราจีนบุรีโมเดล” ต้นแบบแก้ปัญหามลพิษ จี้รัฐเร่งตรวจสารพิษปนเปื้อนข้าว-น้ำประปา",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1WRzBTcDlBdmhNUGhOckhoUkowRzhJLVJrVGdteG9kWmIxbUFuUnU0QWVuSnRhRS1LMUpNa3VpaVdFTldoaDRTZkhGNXljVG1DdjBTUjYydl9PZ3FNUmc?oc=5",
+      "source": "ช่อง3",
+      "sourceUrl": "https://ch3plus.com/",
+      "category": "มลพิษทางน้ำ",
+      "image": "https://storage-wp.naewna.com/2026/12/S__47341746_0.jpg",
+      "publishedAt": "2026-12-23T08:30:40.000Z",
+      "firstSeenAt": "2026-12-24T23:30:05.887Z",
+      "imageChecked": true,
+      "relatedTried": true,
+      "imageFromCategory": true,
+      "id": "5aa8decea1e6"
     },
     {
       "title": "“สุชาติ” รมว.ทส. ลงพื้นที่ตราดพร้อมนายกฯ ตรวจเขื่อนดักตะกอนหลักเขต 73 เร่งแก้ปัญหาชายฝั่ง-ฟื้นฟูทรัพยากร ย้ำ ทส. พร้อมหนุนภารกิจความมั่นคงชายแดน",
@@ -1138,22 +1199,6 @@
       "id": "76ea84b212a2"
     },
     {
-      "title": "กาญจนบุรี : กฟผ. เขื่อนวชิราลงกรณ จัดการประชุมสัมมนา “การบริหารจัดการน้ำเขื่อนวชิราลงกรณ ประจำปี 2569–2570”",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4xdG5IeUlWNEtXcUs1blpJc0dvaVMtaDNyWkdITFRDcDVsekNfU3NQTGxiZGt4dS10dzg1S19ybU9QQUZQelFxOERTSzhXZm5aRWVQWA?oc=5",
-      "source": "ทอล์คนิวส์ ออนไลน์",
-      "sourceUrl": "https://www.talknewsonline.com/",
-      "category": "แหล่งน้ำ",
-      "image": "https://storage-wp.thaipost.net/2026/12/475323.jpg",
-      "publishedAt": "2026-12-23T02:20:56.000Z",
-      "firstSeenAt": "2026-12-23T02:26:51.984Z",
-      "imageChecked": true,
-      "relatedTried": true,
-      "imageFromCategory": true,
-      "id": "701777b96312",
-      "imageVerified": "https://storage-wp.thaipost.net/2026/12/475323.jpg"
-    },
-    {
       "title": "TOA รวมพลังจิตอาสาฟื้นฟูบ้านหลังน้ำลด พร้อมจัดทำคู่มือซ่อมแซมบ้านหลังน้ำท่วม",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9GSHNlR0x6RTNEejJZLXE3bUlwMWI2RVRuaVJoV2VrV3JsS0lRV24xOHd2U0k3YVVkYklJUzI1VHBRVkl0TElsSnR3c29wYTlOV19SRTZnSEpNeWVBWVVUdQ?oc=5",
@@ -1230,7 +1275,8 @@
       "imageChecked": true,
       "imageRelated": true,
       "relatedTried": true,
-      "id": "3b70749e7172"
+      "id": "3b70749e7172",
+      "imageVerified": "https://www.thebangkokinsight.com/wp-content/uploads/2026/12/%E0%B8%8D%E0%B8%B5%E0%B9%88%E0%B8%9B%E0%B8%B8%E0%B9%88%E0%B8%99%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%96%E0%B9%88%E0%B8%B2%E0%B8%A2%E0%B8%AB%E0%B8%99%E0%B9%89%E0%B8%B2%E0%B8%88%E0%B8%AD-2569-12-20-%E0%B9%80%E0%B8%A7%E0%B8%A5%E0%B8%B2-13.30.36.jpg"
     },
     {
       "title": "Recap 2569 รอยร้าวแห่งความเชื่อมั่น : บทเรียนราคาแพงปี 2569 จากมหาอุทกภัย สู่มหันตภัย \"ขยะพิษข้ามชาติ\" ซ้ำเติมไทย",
@@ -1672,7 +1718,7 @@
       "title": "ภัยแล้งฉุดรายได้ 5.8 หมื่นล้าน \"ศุภจี” หนุน “ข้าวประณีต” สร้างมูลค่าเพิ่ม",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBKM1JJei11VWQ4RnhXUHM3MzJLOWtPQnc3MlA5T19oTWNRYU15aTR6R3dJd242UVlJS3dnYktJdER3R0RqdlFNdDhXZ3pfSTZsWDdETTFNTG1IdnN4WF84WnRYUEZTczlzRmJwNWJ6cURGSHM?oc=5",
-      "source": "Thairath",
+      "source": "Thairath.co.th",
       "sourceUrl": "https://www.thairath.co.th/",
       "category": "ภัยแล้ง",
       "image": "https://www.bing.com/th?id=ONUT.Do6EZVzR51QG1UiXCGdF-g&pid=News",
@@ -2413,55 +2459,6 @@
       "relatedTried": true,
       "id": "92ee1e203445",
       "imageVerified": "https://ichef.bbci.co.uk/news/1200/branded_thai/5f80/live/e9dba720-1231-11f1-8a75-7b501e33d8b5.jpg"
-    },
-    {
-      "title": "ฝ่ายปกครองตำบลแม่สะเรียง ลุยวางระบบท่อประปาเหล็กบ้านทุ่งพร้าว เตรียมพร้อมรับมือภัยแล้ง",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE93V29FaEdoVXlhS21CeGFVd2w4R3Q0U0NmaEJoYkM4RW0wQzhOQXkzdUlMc1BDbmlyZnI4U1JaM2ZJa2pHOUdvUms4eDVyZm5KSF81MQ?oc=5",
-      "source": "ทอล์คนิวส์ ออนไลน์",
-      "sourceUrl": "https://www.talknewsonline.com/",
-      "category": "ภัยแล้ง",
-      "image": "https://www.prachachat.net/wp-content/uploads/2026/12/%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%9D%E0%B8%A513.jpg",
-      "publishedAt": "2026-12-20T06:09:09.000Z",
-      "firstSeenAt": "2026-12-20T13:25:40.524Z",
-      "imageChecked": true,
-      "relatedTried": true,
-      "imageFromCategory": true,
-      "id": "0b70f646f396",
-      "imageVerified": "https://www.prachachat.net/wp-content/uploads/2026/12/%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%9D%E0%B8%A513.jpg"
-    },
-    {
-      "title": "ชาวกระบุรี ‘ไม่ไหวแล้ว’ จี้รัฐบาลชงปมมลพิษแม่น้ำกับเพื่อนบ้าน",
-      "summary": "“ดวงฤทัย” สะท้อนเสียงชาวกระบุรี “ไม่ไหวแล้ว” จี้ รัฐบาลชงปมมลพิษแม่น้ำกระบุรี ถกเมียนมาเวทีแม่โขง-ล้านช้าง ปลาย ธ.ค. นี้",
-      "url": "https://www.thaipost.net/politics-news/1131788/",
-      "source": "ไทยโพสต์",
-      "sourceUrl": "https://www.thaipost.net",
-      "category": "แหล่งน้ำ",
-      "image": "https://storage-wp.thaipost.net/2026/12/475323.jpg",
-      "publishedAt": "2026-12-20T05:48:08.000Z",
-      "firstSeenAt": "2026-12-20T06:26:44.542Z",
-      "alsoReportedBy": [
-        "มติชน",
-        "ข่าวสด"
-      ],
-      "imageVerified": "https://storage-wp.thaipost.net/2026/12/475323.jpg",
-      "id": "6bf2b290c058"
-    },
-    {
-      "title": "เม็กซิโกน้ำเน่าเสียหนัก โรงบำบัดน้ำเสีย ทำกากอุตสาหกรรมเตกีลารั่วไหล",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE02aVp2U0hhSUlHVzNBSkJMUWM3dVRsODdLOS1zaUJveTZ2aERDUTQybFpueDdWT2ZqajFXaGZ6RzBQdXd3QkxhVWdraw?oc=5",
-      "source": "ช่อง 7",
-      "sourceUrl": "https://www.ch7.com/",
-      "category": "มลพิษทางน้ำ",
-      "image": "https://www.khaosod.co.th/wpapp/uploads/2026/12/Fears-of-dangerous-toxic-substances.jpg",
-      "publishedAt": "2026-12-20T05:43:23.000Z",
-      "firstSeenAt": "2026-12-20T06:26:44.542Z",
-      "imageChecked": true,
-      "relatedTried": true,
-      "imageFromCategory": true,
-      "id": "945655643721",
-      "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/Fears-of-dangerous-toxic-substances.jpg"
     }
   ],
   "videos": [
