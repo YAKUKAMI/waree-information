@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T23:02:42.986Z",
+  "updatedAt": "2026-12-24T03:21:28.014Z",
   "sources": [
     "มติชน",
     "ประชาชาติธุรกิจ",
@@ -23,6 +23,35 @@
   ],
   "items": [
     {
+      "title": "“สุชาติ” สั่งคพ. ตรวจตู้สินค้า 114 ตู้ หวั่นขนขยะอิเล็กทรอนิกส์ จากสหรัฐฯ",
+      "summary": "“สุชาติ” สั่งกรมควบคุมมลพิษ ประสานศุลกากรเร่ง ตรวจสอบตู้สินค้าต้องสงสัย 114 ตู้ ขนขยะอิเล็กทรอนิกส์ จากสหรัฐฯ ย้ำต้องผลักดันกลับประเทศต้นทาง วันที่ 24 ธ.ค. นายสุชาติ ชมกลิ่น รมว.ทรัพยากรธรรมชาติและสิ่งแวดล้อม (ทส.)…",
+      "url": "https://www.khaosod.co.th/around-thailand/news_10511598",
+      "source": "ข่าวสด",
+      "sourceUrl": "https://www.khaosod.co.th",
+      "category": "มลพิษทางน้ำ",
+      "image": "https://www.khaosod.co.th/wpapp/uploads/2026/12/warehouse.jpg",
+      "publishedAt": "2026-12-24T01:05:11.000Z",
+      "firstSeenAt": "2026-12-24T03:21:01.373Z",
+      "alsoReportedBy": [
+        "มติชน"
+      ],
+      "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/warehouse.jpg",
+      "id": "31ec5a4a94dd"
+    },
+    {
+      "title": "วิกฤตปราจีนฯ แฉพบสารหนู ในข้าว-ประปา จี้เร่งแก้ปัญหา",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5aREQ2R0V6MEdxMk9NTWNXMFNEMkw0Q0owWG9NcXRueWg4M3FUX1hxdVVKN1BLc1pUam9NZy1YOFlfNEE5NmlCazdhUEUzeXVheUhPZ2dLUjVCdw?oc=5",
+      "source": "แนวหน้า",
+      "sourceUrl": "https://www.naewna.com/",
+      "category": "มลพิษทางน้ำ",
+      "image": "https://storage-wp.naewna.com/2026/12/S__47341746_0.jpg",
+      "publishedAt": "2026-12-23T23:09:02.000Z",
+      "firstSeenAt": "2026-12-24T03:21:01.374Z",
+      "imageChecked": true,
+      "id": "38981c1d4a10"
+    },
+    {
       "title": "กมธ.พัฒนาการเมืองฯ เผย ผลติดตามปัญหาสารพิษในปราจีน พบสารหนูในตัวอย่างข้าวเกินมาตรฐาน",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE92dkZYdjdMYVNNV3ZJbzlrNWJQM09hSjNwS05ZMExnaUlrMHc1dUphWHFvTklOeUpyYzh1M3VjT0FlckJzanRPU2ZNSjRZQlppaXFxWDl3?oc=5",
@@ -35,7 +64,8 @@
       "alsoReportedBy": [
         "ข่าวสด",
         "pptvhd36",
-        "ช่อง3"
+        "ช่อง3",
+        "มติชนออนไลน์"
       ],
       "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/pj.jpg",
       "id": "029a82d50baa"
@@ -132,6 +162,21 @@
       "id": "40a921252fcd"
     },
     {
+      "title": "เขมรอย่ามาเหลี่ยม \"อนุทิน\" ลุยชายแดนดูหลักเขต 73-เขื่อนดักตะกอน",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE92VkY0SlNnNzYzZE9wQnZBTndiU1ZnY3RsbURLcDJlNW05Uy0xd09yTWZ3LUVBdDFJa3dXeTA5WFFtU2FkUkhXOVI4RGRwWk0wNTlodEV3?oc=5",
+      "source": "www.topnews.co.th",
+      "sourceUrl": "https://www.topnews.co.th/",
+      "category": "แหล่งน้ำ",
+      "image": "https://www.khaosod.co.th/wpapp/uploads/2026/12/anutinkmare1.jpg",
+      "publishedAt": "2026-12-23T13:39:35.000Z",
+      "firstSeenAt": "2026-12-24T03:21:01.376Z",
+      "imageChecked": true,
+      "relatedTried": true,
+      "imageFromCategory": true,
+      "id": "00a74cf5fb39"
+    },
+    {
       "title": "ณัฐพงษ์นำฝ่ายค้านลงพื้นที่แม่สาย ดันแผนเฝ้าระวังสารพิษ ‘3 ระยะ 4 มิติ’",
       "summary": "ณัฐพงษ์ เรืองปัญญาวุฒิ สส. แบบบัญชีรายชื่อ หัวหน้าพรรคป…",
       "url": "https://thestandard.co/natthaphong-peoples-party-maesai-toxic-monitoring/",
@@ -145,7 +190,8 @@
       "imageFromCategory": false,
       "relatedTried": true,
       "imageChecked": true,
-      "id": "9e14b57731e3"
+      "id": "9e14b57731e3",
+      "imageVerified": "https://www.bing.com/th?id=ONUT.QxpUrdgsBlXlJ6QyLXaUSg&pid=News"
     },
     {
       "title": "คพ. เดินหน้ากำหนดเขตควบคุมมลพิษแม่น้ำกก ย้ำชัดไม่ใช่การปิดพื้นที่ ด้านผลตรวจสารหนูภาคสนามต่ำกว่าเกณฑ์",
@@ -162,7 +208,8 @@
       "imageFromCategory": true,
       "relatedTried": true,
       "imageChecked": true,
-      "id": "5ebd7c2e4d10"
+      "id": "5ebd7c2e4d10",
+      "imageVerified": "https://theisaanrecord.co/wp-content/uploads/2026/12/image-35.jpeg"
     },
     {
       "title": "“อนุทิน” ย้ำเกาะกูดเป็นของไทย! เขื่อนดักตะกอนเขมรต้องรอเจรจา รื้อเองพลการไม่ได้ ยันไทยมีสิทธิไม่รับเส้นเขตแดนที่เห็นไม่ตรงกัน",
@@ -307,7 +354,8 @@
       "firstSeenAt": "2026-12-23T10:12:48.166Z",
       "alsoReportedBy": [
         "มติชน",
-        "Matichon Online"
+        "Matichon Online",
+        "มติชนออนไลน์"
       ],
       "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/co.jpg",
       "id": "412c59ef36ae"
@@ -441,7 +489,8 @@
       "imageChecked": true,
       "relatedTried": true,
       "imageFromCategory": true,
-      "id": "b22df44cbf1f"
+      "id": "b22df44cbf1f",
+      "imageVerified": "https://mpics2.mgronline.com/pics/Images/569000011810401.JPEG"
     },
     {
       "title": "'กมธ.น้ำ' ชง 'รัฐบาล' รับซื้อสินค้าเกษตร พื้นที่ปนเปื้อนสารพิษ",
@@ -543,7 +592,10 @@
       "imageRelated": true,
       "relatedTried": true,
       "id": "1bce312ed3ba",
-      "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/trad.jpg"
+      "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/trad.jpg",
+      "alsoReportedBy": [
+        "มติชนออนไลน์"
+      ]
     },
     {
       "title": "จุดบริการน้ำดื่มใช้ไม่ได้",
@@ -756,7 +808,8 @@
       "imageChecked": true,
       "imageRelated": true,
       "relatedTried": true,
-      "id": "5bffa82517f9"
+      "id": "5bffa82517f9",
+      "imageVerified": "https://www.banmuang.co.th/uploads/news/img/l/498159_th.jpg"
     },
     {
       "title": "เขื่อนอุบลรัตน์มีน้ำในอ่าง 52.77% ทำไมน้ำใช้การอยู่ที่ 37.91% เปิดตัวเลข กฟผ. วันที่ 21 ธ.ค. 2569",
@@ -2375,76 +2428,19 @@
       "id": "0e0d92747cbf"
     },
     {
-      "title": "เขื่อนรัชชประภา จัดงบ1.49 ล้านบาท สร้างโรงอาหารให้โรงเรียนรอบชุมชน",
+      "title": "ดินถล่มแนววางท่อเขื่อน เสียชีวิต 2 ราย บาดเจ็บสาหัส 1 ราย เจ้าหน้าที่เร่งเข้าช่วยเหลือ",
       "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE00S0swbDFFT1pvQ29GTDduMEV5cUZtWE9ZbVpFNHRjcVJ6NUlEU0xCNjZIV3RZXzlLZUxFWmUwZC1zNmtRY1hnZHdMbFotbmxSMXRV?oc=5",
-      "source": "เดลินิวส์",
-      "sourceUrl": "https://www.dailynews.co.th/",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA3UU1tOENJc0J6Z0cxVXBYb2FGUmRUMzZYRDRDYkNEZHVWZVJwM1pJNFBpcWFFdF9JcXhvcUhTa1FlOEU2Z3JhZEVnQU9sOVNWTWppSWdB?oc=5",
+      "source": "LINE TODAY",
+      "sourceUrl": "https://today.line.me/",
       "category": "แหล่งน้ำ",
-      "image": "https://www.bing.com/th?id=ONUT.b95JImj0YEvZhzj89NX-Qg&pid=News",
-      "publishedAt": "2026-12-19T09:18:00.000Z",
-      "firstSeenAt": "2026-12-19T13:17:02.976Z",
-      "alsoReportedBy": [
-        "กรมประชาสัมพันธ์",
-        "สยามรัฐ"
-      ],
-      "imageRelated": true,
-      "imageChecked": true,
-      "relatedTried": true,
-      "id": "a65ca77ea909",
-      "imageVerified": "https://www.bing.com/th?id=ONUT.b95JImj0YEvZhzj89NX-Qg&pid=News"
-    },
-    {
-      "title": "สลด ดินถล่ม ทับคนงานวางท่อประตูน้ำเขื่อน พยุหะคีรี ดับ 2 สาหัส 1",
-      "summary": "สลด เกิดเหตุดินถล่มทับ คนงานวางท่อประตูน้ำเขื่อนหมู่บ้า…",
-      "url": "https://www.matichon.co.th/local/news_6019632",
-      "source": "มติชน",
-      "sourceUrl": "https://www.matichon.co.th",
-      "category": "แหล่งน้ำ",
-      "image": "https://www.matichon.co.th/wp-content/uploads/2026/12/1685465.jpg",
-      "publishedAt": "2026-12-19T09:12:50.000Z",
-      "firstSeenAt": "2026-12-19T13:17:02.974Z",
-      "alsoReportedBy": [
-        "มติชนออนไลน์",
-        "Matichon Online"
-      ],
-      "imageVerified": "https://www.matichon.co.th/wp-content/uploads/2026/12/1685465.jpg",
-      "id": "92f0111631be"
-    },
-    {
-      "title": "ฟิจิขยายสถานการณ์ภัยพิบัติอีก 30 วัน รับมือภัยแล้งรุนแรงจากเอลนีโญ",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9BYkN4V3Rpd01uNk0xTUdZMExBd0V2ckFLYm5hd3J1OHZYNmRoanpNYU9OSXllZVRvSm16Mi1vTWIwb1E5dzYzdVdXallHMEJMc01j?oc=5",
-      "source": "เดลินิวส์",
-      "sourceUrl": "https://www.dailynews.co.th/",
-      "category": "ภัยแล้ง",
-      "image": "https://www.bing.com/th?id=ONUT.9vJAuIIOQGPWYmF5w5D32Q&pid=News",
-      "publishedAt": "2026-12-19T09:01:00.000Z",
-      "firstSeenAt": "2026-12-19T13:17:02.975Z",
-      "imageChecked": true,
-      "imageRelated": true,
-      "relatedTried": true,
-      "id": "1331a1b9ef3d",
-      "imageVerified": "https://www.bing.com/th?id=ONUT.9vJAuIIOQGPWYmF5w5D32Q&pid=News"
-    },
-    {
-      "title": "วิกฤตขาดแคลนน้ำ ขยายตัวทั่วโลก ซ้ำเติมความเหลื่อมล้ำในสังคม",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9ESHpyRHNMNjBmeGphQmVYVE0yOVFOVTgyNjdwRGNuSHRJcTMyMFU2anR5N0hjMG1FVTM2M2o4Q016N0VsSjZBSl9IVkVHVkttcmhR?oc=5",
-      "source": "TNN Thailand",
-      "sourceUrl": "https://www.tnnthailand.com/",
-      "category": "ภัยแล้ง",
-      "image": "https://www.prachachat.net/wp-content/uploads/2026/12/%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%9D%E0%B8%A513.jpg",
-      "publishedAt": "2026-12-19T08:30:00.000Z",
-      "firstSeenAt": "2026-12-19T13:17:02.975Z",
+      "image": "https://www.khaosod.co.th/wpapp/uploads/2026/12/anutinkmare1.jpg",
+      "publishedAt": "2026-12-19T09:31:32.000Z",
+      "firstSeenAt": "2026-12-24T03:21:01.376Z",
       "imageChecked": true,
       "relatedTried": true,
       "imageFromCategory": true,
-      "id": "e3b096d4e0b2",
-      "imageVerified": "https://www.prachachat.net/wp-content/uploads/2026/12/%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%9D%E0%B8%A513.jpg",
-      "alsoReportedBy": [
-        "TrueID"
-      ]
+      "id": "528a2f17d6c1"
     }
   ],
   "videos": [
