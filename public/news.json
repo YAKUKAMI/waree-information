@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T13:14:27.704Z",
+  "updatedAt": "2026-12-26T18:11:13.807Z",
   "sources": [
     "มติชน",
     "ประชาชาติธุรกิจ",
@@ -22,6 +22,39 @@
     "Google News: แหล่งน้ำ"
   ],
   "items": [
+    {
+      "title": "สแกนอ่างเก็บน้ำหาถัง 200 ลิตร เร่งพิสูจน์โยง \"ตาตุ๊\" ล่องหน",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOMGlIVVlzWkZWRVZVTXVJakNPVUgzV29JRWh3Nm03YTFEQkd5QjRqWVpCNktmbU91aWVsN21aMGVlSUFWclVnaGdURWNQc0xpdktrN2RxcWZuZTJ1cVVDODBHS1F2QnRxUzlBbk1LeXlsQU9RN2w1YXVzR2luamxhNjFveEU4b1lESWdmYTBILXVfbDU1MGtNc2EzeXYwYUZnQ0RhbHVfM1FJUW5HeVc4aWlaQk9RMHk3aldKV21ob3hTY0t6c1czdUFiMmVFbTR0dkdJbU1LOGttdw?oc=5",
+      "source": "อมรินทร์ทีวี ช่อง 34",
+      "sourceUrl": "https://www.amarintv.com/",
+      "category": "แหล่งน้ำ",
+      "image": "https://www.khaosod.co.th/wpapp/uploads/2026/12/korat-2.jpg",
+      "publishedAt": "2026-12-26T14:42:00.000Z",
+      "firstSeenAt": "2026-12-26T18:10:50.028Z",
+      "imageChecked": true,
+      "relatedTried": true,
+      "imageFromCategory": true,
+      "id": "cb53b224901c"
+    },
+    {
+      "title": "สารหนูประปาชุมชนเชียงรายพุ่งเกินมาตรฐาน 25 เท่า แหล่งน้ำในโรงเรียนพบปนเปื้อนแล้ว 7 แห่ง",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1uZWRtM25NMi14YWwwMjJLTC13azF6eU5QTUNBNHNxcnA0dTZ1WjhqbHVSc2dBbnZNa2Jsb1RTYjJLLWEwN0VIdkRVbW5KNG9QY0xQT19aajVTSjg?oc=5",
+      "source": "Thaipost.net",
+      "sourceUrl": "https://www.thaipost.net/",
+      "category": "มลพิษทางน้ำ",
+      "image": "https://www.matichon.co.th/wp-content/uploads/2026/12/ljkljk9-wed.jpg",
+      "publishedAt": "2026-12-26T13:42:34.000Z",
+      "firstSeenAt": "2026-12-26T18:10:50.026Z",
+      "alsoReportedBy": [
+        "มติชน ภูมิภาค",
+        "มติชนออนไลน์",
+        "Thai PBS"
+      ],
+      "imageVerified": "https://www.matichon.co.th/wp-content/uploads/2026/12/ljkljk9-wed.jpg",
+      "id": "c1e021326bdd"
+    },
     {
       "title": "\"เชียงราย\" พบสารหนู-โลหะหนักในแหล่งน้ำ 7 สถานศึกษา",
       "summary": "",
@@ -51,7 +84,8 @@
       "imageChecked": true,
       "relatedTried": true,
       "imageFromCategory": true,
-      "id": "c53911d9eb94"
+      "id": "c53911d9eb94",
+      "imageVerified": "https://content-images.thaipbs.or.th/imgpx1/unsafe/rt:fill/el:1/s:1200:630/q:90/aHR0cHM6Ly9vbmVjbXMudGhhaXBicy5vci50aC9tZWRpYS9xdHloSlJqQ0p1RXE5ZDBNcG9lOUdwZVRpMlVFQWNFVWRIUTlKQVBFdFdadGV2Ukh4T2l4cVJmLmpwZw==.jpg"
     },
     {
       "title": "อช.แก่งกระจาน สำรวจแม่น้ำเพชรบุรี พบจระเข้น้ำจืดกลาง ‘สุชาติ’ สั่งติดกล้องเก็บข้อมูล-วางแผนอนุรักษ์",
@@ -65,6 +99,38 @@
       "firstSeenAt": "2026-12-26T13:14:04.632Z",
       "imageVerified": "https://www.matichon.co.th/wp-content/uploads/2026/12/ljkljk10-wed.jpg",
       "id": "cd3096535732"
+    },
+    {
+      "title": "จิตอาสา เผย ไม่มีกันจอมพลัง ก็มีอีกหลายคนที่อาสาช่วยผู้ประสบภัยน้ำท่วม | TOJO NEWS",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBsVTc1NGFXNlRYNjZZVUI2cm9yQkRpOUlIc1ZveWZENWNFZmNVeFhmWm9XZ0ttS2tudTE1RkxzbnpoNnJoeDRyR3p3ek9MNGE5cUlsak9n?oc=5",
+      "source": "LINE TODAY",
+      "sourceUrl": "https://today.line.me/",
+      "category": "น้ำท่วม",
+      "image": "https://www.khaosod.co.th/wpapp/uploads/2026/12/PHA_0234_0-scaled.jpg",
+      "publishedAt": "2026-12-26T10:31:21.000Z",
+      "firstSeenAt": "2026-12-26T18:10:50.027Z",
+      "imageChecked": true,
+      "relatedTried": true,
+      "imageFromCategory": true,
+      "id": "286a221c60d3"
+    },
+    {
+      "title": "น้ำท่วมใหญ่ถล่มคองโก! ดับอย่างน้อย 115 ราย สูญหาย 12 คน บ้านเรือนกว่า 5,600 หลังคาเรือนได้รับผลกระทบ",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE92a01jdWZIUlpzbWdidU84d25Pb1R3Uld0T2FuTU55UWNReHRxRnVLQ3NHaXFHd2tRaGpFZE5TUElMVm1pcFlUR0w4c0VwUGJCcFNjZWN3?oc=5",
+      "source": "LINE TODAY",
+      "sourceUrl": "https://today.line.me/",
+      "category": "น้ำท่วม",
+      "image": "https://ichef.bbci.co.uk/news/1200/branded_thai/c227/live/7f55f310-a179-11f1-87d4-e91caee13898.jpg",
+      "publishedAt": "2026-12-26T10:15:09.000Z",
+      "firstSeenAt": "2026-12-26T18:10:50.027Z",
+      "alsoReportedBy": [
+        "Thairath.co.th"
+      ],
+      "imageRelated": true,
+      "imageVerified": "https://ichef.bbci.co.uk/news/1200/branded_thai/c227/live/7f55f310-a179-11f1-87d4-e91caee13898.jpg",
+      "id": "ea11a5c731a4"
     },
     {
       "title": "ถนนพระราม 2 น้ำทะเลหนุนสูง พบน้ำท่วมขังไหล่ทาง รถเล็กยังสัญจรได้ตามปกติ",
@@ -82,7 +148,8 @@
       "imageChecked": true,
       "imageRelated": true,
       "relatedTried": true,
-      "id": "fbdbecd63ae9"
+      "id": "fbdbecd63ae9",
+      "imageVerified": "https://www.bing.com/th?id=ONUT.js8DaJvKXLBMQBS22u87bA&pid=News"
     },
     {
       "title": "ปักธงแดง เตือนชาวนาแว้ง จ.นราธิวาส ระดับน้ำวิกฤต เฝ้าระวังน้ำล้นตลิ่ง",
@@ -113,7 +180,8 @@
       "imageChecked": true,
       "imageRelated": true,
       "relatedTried": true,
-      "id": "005f59f98f21"
+      "id": "005f59f98f21",
+      "imageVerified": "https://www.bing.com/th?id=ONUT.2Pm3X01cKmRlT1W8j286rg&pid=News"
     },
     {
       "title": "เอลนีโญถล่มเอกวาดอร์! ดินสไลด์ดับ 17 ศพ น้ำท่วมหนักตัดขาดเมือง เร่งเปิดศูนย์พักพิง",
@@ -128,7 +196,8 @@
       "imageChecked": true,
       "relatedTried": true,
       "imageFromCategory": true,
-      "id": "800128fa7d30"
+      "id": "800128fa7d30",
+      "imageVerified": "https://resource.nationtv.tv/uploads/images/md/2026/12/Y3jb2qMVKPVP9kxUqhN8.webp"
     },
     {
       "title": "ธ.ก.ส. อุ้มน้ำท่วมช่วยลูกค้าเกษตรกร อัดสินเชื่อเยียวยา 5 แสน ดอกเบี้ย 0% 6 เดือนแรก-พักหนี้สูงสุด 12 เดือน",
@@ -160,7 +229,8 @@
       "imageChecked": true,
       "relatedTried": true,
       "imageFromCategory": true,
-      "id": "bd421998553d"
+      "id": "bd421998553d",
+      "imageVerified": "https://static.thairath.co.th/media/CiHZjUdJ5HPNXJ92O2xYSpPITzexAS9bmn.jpg"
     },
     {
       "title": "แม่สาย เร่งฟื้นท่องเที่ยว สร้างความมั่นใจ รับปีใหม่ ยันใช้น้ำภูเขาไม่เกี่ยวแม่น้ำสาย–รวก–โขง",
@@ -188,7 +258,8 @@
       "imageChecked": true,
       "relatedTried": true,
       "imageFromCategory": true,
-      "id": "a51567c2f6ed"
+      "id": "a51567c2f6ed",
+      "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/Fears-of-dangerous-toxic-substances.jpg"
     },
     {
       "title": "เปิดปัจจัยน้ำท่วมถี่ แถมระบายช้าลง ดร.สนธิชี้ ปัญหาหลักคือโลกร้อน น้ำทะเลสูง-แผ่นดินทรุด",
@@ -206,7 +277,8 @@
       ],
       "imageChecked": true,
       "relatedTried": true,
-      "id": "78ad8b224790"
+      "id": "78ad8b224790",
+      "imageVerified": "https://ichef.bbci.co.uk/news/1200/branded_thai/fd4c/live/c04c2340-bc8a-11f1-a430-4d16ee157c41.jpg"
     },
     {
       "title": "จับ ตร.นอกรีตไล่ยิงชาวบ้านเสียชีวิตคาเขื่อน",
@@ -221,7 +293,8 @@
       "imageChecked": true,
       "relatedTried": true,
       "imageFromCategory": true,
-      "id": "c09f59ffd681"
+      "id": "c09f59ffd681",
+      "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/anutinkmare1.jpg"
     },
     {
       "title": "นายก อบจ.สุพรรณบุรี เร่งแก้ปัญหาภัยแล้งและผักตบชวาขวางทางน้ำ หลังเกษตรกรร้องเรียนสูบน้ำเข้าคลองไม่ได้",
@@ -236,7 +309,8 @@
       "imageChecked": true,
       "relatedTried": true,
       "imageFromCategory": true,
-      "id": "31687dbdc878"
+      "id": "31687dbdc878",
+      "imageVerified": "https://mpics2.mgronline.com/pics/Images/569000011810401.JPEG"
     },
     {
       "title": "ปี 2027 ภัยแล้งส่อรุนแรง กชน.เร่งสำรองน้ำทั่วประเทศเตรียม 8 มาตรการรับมือ",
@@ -305,7 +379,8 @@
       "imageFromCategory": true,
       "relatedTried": true,
       "imageChecked": true,
-      "id": "4ebd051aaf74"
+      "id": "4ebd051aaf74",
+      "imageVerified": "https://content-images.thaipbs.or.th/imgpx1/unsafe/rt:fill/el:1/s:1200:630/q:90/aHR0cHM6Ly9vbmVjbXMudGhhaXBicy5vci50aC9tZWRpYS9xdHloSlJqQ0p1RXE5ZDBNcG9lOUdwZVRpMlVFQWNFVWRIUTlKQVBFdFdadGV2Ukh4T2l4cVJmLmpwZw==.jpg"
     },
     {
       "title": "ดีอาร์คองโกยังอ่วม “น้ำท่วมต่อเนื่อง” สังเวยพุ่ง 115 ราย-กระทบกว่า 5 พันครัวเรือน | Khaosod",
@@ -343,24 +418,6 @@
       "imageFromCategory": true,
       "imageVerified": "https://www.matichon.co.th/wp-content/uploads/2026/12/1200.1-139.jpg",
       "id": "caa5a2c8dcc6"
-    },
-    {
-      "title": "เมืองหลวงคองโกเจอฝนถล่มหนัก 4 วัน ทำน้ำท่วม-ดินถล่ม คร่าชีวิตอย่างน้อย 115 ศพ สูญหายอีก 12 คน",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBtSWJpOFV3dE1RbkltOHZ5eGNMX1NWbnVEWDFWVlhZbGdnS04zVEhleFFTa25Id0NaSEE1TGRfWnYzckwwaW5zeElJY2hEZFZXV1UyWVdnZnJtbTg?oc=5",
-      "source": "Thairath.co.th",
-      "sourceUrl": "https://www.thairath.co.th/",
-      "category": "น้ำท่วม",
-      "image": "https://ichef.bbci.co.uk/news/1200/branded_thai/c227/live/7f55f310-a179-11f1-87d4-e91caee13898.jpg",
-      "publishedAt": "2026-12-25T17:29:05.000Z",
-      "firstSeenAt": "2026-12-25T19:53:27.634Z",
-      "alsoReportedBy": [
-        "LINE TODAY",
-        "The Bangkok Insight"
-      ],
-      "imageRelated": true,
-      "imageVerified": "https://ichef.bbci.co.uk/news/1200/branded_thai/c227/live/7f55f310-a179-11f1-87d4-e91caee13898.jpg",
-      "id": "a6e3d7e60d57"
     },
     {
       "title": "การแจ้งเตือนคุณภาพอากาศภายในอาคาร: เหตุอุทกภัยในกินชาซา สาธารณรัฐประชาธิปไตยคองโก",
@@ -1375,6 +1432,21 @@
       ],
       "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/co.jpg",
       "id": "412c59ef36ae"
+    },
+    {
+      "title": "สารหนูในข้าวปราจีนฯเกินเกณฑ์! สว. จี้รัฐเร่งตรวจข้าว-น้ำประปาด่วน หวั่นกระทบผู้บริโภค",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1POVlhLXQwMktjTnVnNmxsVVFfTlpwaUFHQ0xFb1RUc0k5T2g2TzM2SHB5NGNxbEZvM042R0UwaVVaS0FHcFdUYWVWOGdSUlVyS0l2ZTJaa1VwUQ?oc=5",
+      "source": "thaipost.net",
+      "sourceUrl": "https://www.thaipost.net/",
+      "category": "มลพิษทางน้ำ",
+      "image": "https://storage-wp.naewna.com/2026/12/S__47341746_0.jpg",
+      "publishedAt": "2026-12-23T09:40:57.000Z",
+      "firstSeenAt": "2026-12-26T18:10:50.028Z",
+      "imageChecked": true,
+      "imageRelated": true,
+      "relatedTried": true,
+      "id": "992c6c347262"
     },
     {
       "title": "เสียงเปลี่ยนเมือง - จากสารหนูในน้ำ สู่การเฝ้าระวังประปาชุมชนเชียงของ",
@@ -2418,74 +2490,33 @@
       "relatedTried": true,
       "id": "5e94974d8161",
       "imageVerified": "https://assets.sbs.com.au/dims4/default/c0f6399/2147483647/strip/true/crop/3264x1836+0+1112/resize/1280x720!/quality/90/?url=https%3A%2F%2Fsbs-au-brightspot.s3.ap-southeast-2.amazonaws.com%2F45%2F89%2F4434427d4b879cf4687ce12a2087%2Fthaton-river-edited.jpg"
-    },
-    {
-      "title": "อัปเดต น้ำในเขื่อน ภาพรวมแตะ 78% เช็กปริมาณน้ำปีนี้รอดหรือร่วง?",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE52YkFtdDQ0REVVcTBXa3RUcUs4cDl5aGRKZmdBX2ViLU95ZERWTXlyZm5ZcUlZNXZBcXlqZndydHNEMXhJY3MzY19FZ0lRbEpJQTBRRk52N0RxX1lXRjNnbGdKVkNHZw?oc=5",
-      "source": "bangkokbiznews",
-      "sourceUrl": "https://www.bangkokbiznews.com/",
-      "category": "แหล่งน้ำ",
-      "image": "https://www.bing.com/th?id=ONUT.vbjghxBb32MUdlqxzU6Ilw&pid=News",
-      "publishedAt": "2026-12-21T15:10:00.000Z",
-      "firstSeenAt": "2026-12-21T19:03:31.336Z",
-      "imageChecked": true,
-      "imageRelated": true,
-      "relatedTried": true,
-      "id": "267648567818",
-      "imageVerified": "https://www.bing.com/th?id=ONUT.vbjghxBb32MUdlqxzU6Ilw&pid=News"
-    },
-    {
-      "title": "ดินโคลนถล่ม-น้ำท่วมในเอกวาดอร์ เสียชีวิตกว่า 20 คน",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBPdUZWeXBaTjFCTmRjWFpBVVZqTURuQThDU0FRSnA2OXp4Z3BmNHFJaVFYNFRsZHNTdXhiWmE4OEtGcURGeDNKMkFoSQ?oc=5",
-      "source": "ช่อง 7",
-      "sourceUrl": "https://www.ch7.com/",
-      "category": "น้ำท่วม",
-      "image": "https://resource.nationtv.tv/uploads/images/md/2026/12/Y3jb2qMVKPVP9kxUqhN8.webp",
-      "publishedAt": "2026-12-21T14:47:54.000Z",
-      "firstSeenAt": "2026-12-21T19:03:31.335Z",
-      "alsoReportedBy": [
-        "www.ch7.com",
-        "Thairath.co.th",
-        "springnews"
-      ],
-      "imageFromCategory": true,
-      "imageVerified": "https://resource.nationtv.tv/uploads/images/md/2026/12/Y3jb2qMVKPVP9kxUqhN8.webp",
-      "id": "35ab77fc3dfc"
-    },
-    {
-      "title": "ทูตพิศาล ชง 5 ข้อเสนอ ‘อนุทิน’ ดึงจีน-เมียนมา ถกแก้ ‘น้ำปนเปื้อนสารพิษ’ ในประชุม MLC",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9rTU5pTFVoZFdjMEcxTWswMUIyektrdTJQUU9maXY3aXd0MVZUdEgxWmR4UllJWkRmdmVjYlB0UG03b1ZQbmkyeEtScVpHNzVKS3ZmMWNVVFFDTlRHLVNCTDBR?oc=5",
-      "source": "เนชั่นทีวี สถานีข่าว 24 ชั่วโมง",
-      "sourceUrl": "https://www.nationtv.tv/",
-      "category": "มลพิษทางน้ำ",
-      "image": "https://resource.nationtv.tv/uploads/images/md/2026/12/kG3g3qeDYITCZIE05Q0w.webp",
-      "publishedAt": "2026-12-21T14:33:00.000Z",
-      "firstSeenAt": "2026-12-23T17:24:17.347Z",
-      "imageChecked": true,
-      "id": "26c3bc318874",
-      "imageVerified": "https://resource.nationtv.tv/uploads/images/md/2026/12/kG3g3qeDYITCZIE05Q0w.webp"
-    },
-    {
-      "title": "ปภ.เตรียมรับมือ น้ำท่วม-พายุเข้า หลังฝนตกหนักต่อเนื่อง",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5PNVhOVXpMVE9LOHppOGFYeEZ1MjdDSUw0MUJZVnlFWk5reWJxb2l1aU95MVEtNmZhZEFhdWN3SnRZcFkwX3c1TXZzYU8xZmZXNU1nZmhiaw?oc=5",
-      "source": "Thai PBS",
-      "sourceUrl": "https://www.thaipbs.or.th/",
-      "category": "น้ำท่วม",
-      "image": "https://www.matichon.co.th/wp-content/uploads/2026/12/1200.1-91.jpg",
-      "publishedAt": "2026-12-21T13:12:22.000Z",
-      "firstSeenAt": "2026-12-22T01:29:36.972Z",
-      "imageChecked": true,
-      "relatedTried": true,
-      "imageFromCategory": true,
-      "id": "a4d5da85dff0",
-      "imageVerified": "https://www.matichon.co.th/wp-content/uploads/2026/12/1200.1-91.jpg"
     }
   ],
   "videos": [
+    {
+      "id": "xmqYtnpd_Gg",
+      "title": "อนุทิน เตรียมหารือแก้ปัญหา สารปนเปื้อน แม่น้ำชายแดน | ข่าวภาคค่ำ",
+      "url": "https://www.youtube.com/watch?v=xmqYtnpd_Gg",
+      "channel": "Ch7HD News",
+      "thumbnail": "https://i.ytimg.com/vi/xmqYtnpd_Gg/hqdefault.jpg",
+      "publishedAt": "2026-12-26T15:00:16.000Z"
+    },
+    {
+      "id": "zQtPGUtVGpA",
+      "title": "สแกนอ่างเก็บน้ำหาถัง 200 ลิตร เร่งพิสูจน์โยง \"ตาตุ๊\" ล่องหน | ทุบโต๊ะข่าว | 26/12/69",
+      "url": "https://www.youtube.com/watch?v=zQtPGUtVGpA",
+      "channel": "อมรินทร์ทีวี",
+      "thumbnail": "https://i.ytimg.com/vi/zQtPGUtVGpA/hqdefault.jpg",
+      "publishedAt": "2026-12-26T14:41:14.000Z"
+    },
+    {
+      "id": "O3UzE6xMjSI",
+      "title": "เขตควบคุมมลพิษ เชียงราย-เชียงใหม่ รับมือสารพิษข้ามแดน",
+      "url": "https://www.youtube.com/watch?v=O3UzE6xMjSI",
+      "channel": "สำนักข่าวไทย TNAMCOT",
+      "thumbnail": "https://i.ytimg.com/vi/O3UzE6xMjSI/hqdefault.jpg",
+      "publishedAt": "2026-12-26T13:17:17.000Z"
+    },
     {
       "id": "C7lsLK5PJks",
       "title": "นายกฯ ถกแน่สารพิษข้ามแดน ดันเข้าวงหารือแม่โขง-ล้านช้าง",
@@ -2493,6 +2524,14 @@
       "channel": "สำนักข่าวไทย TNAMCOT",
       "thumbnail": "https://i.ytimg.com/vi/C7lsLK5PJks/hqdefault.jpg",
       "publishedAt": "2026-12-26T13:12:15.000Z"
+    },
+    {
+      "id": "1XRVZ8857wc",
+      "title": "“อนุทิน” ดันสารพิษข้ามแดนเข้าวงหารือแม่โขง–ล้านช้าง | เข้มข่าวค่ำ | 26 ธ.ค. 69",
+      "url": "https://www.youtube.com/watch?v=1XRVZ8857wc",
+      "channel": "PPTV HD 36",
+      "thumbnail": "https://i.ytimg.com/vi/1XRVZ8857wc/hqdefault.jpg",
+      "publishedAt": "2026-12-26T13:00:13.000Z"
     },
     {
       "id": "6SdHkfodWek",
@@ -2549,38 +2588,6 @@
       "channel": "ข่าวช่องวัน",
       "thumbnail": "https://i.ytimg.com/vi/se9qba53bx8/hqdefault.jpg",
       "publishedAt": "2026-12-24T11:19:37.000Z"
-    },
-    {
-      "id": "Sl6YY2T3QyA",
-      "title": "ยายจุดธูปบนบานขอน้ำประปาใช้ | ข่าวเย็นประเด็นร้อน",
-      "url": "https://www.youtube.com/watch?v=Sl6YY2T3QyA",
-      "channel": "Ch7HD News",
-      "thumbnail": "https://i.ytimg.com/vi/Sl6YY2T3QyA/hqdefault.jpg",
-      "publishedAt": "2026-12-24T10:53:24.000Z"
-    },
-    {
-      "id": "ngXlWdlLkJ8",
-      "title": "จี้ เร่งหาสาเหตุปลากระชังตาย-น้ำปนเปื้อน-เยียวยาเกษตรกร ปราจีนบุรี I ตรงประเด็น | Thai PBS News",
-      "url": "https://www.youtube.com/watch?v=ngXlWdlLkJ8",
-      "channel": "Thai PBS News",
-      "thumbnail": "https://i.ytimg.com/vi/ngXlWdlLkJ8/hqdefault.jpg",
-      "publishedAt": "2026-12-24T07:25:53.000Z"
-    },
-    {
-      "id": "74l7JZDQ1Uk",
-      "title": "ท่องเที่ยวนำ รายได้ตาม! ฟื้นชุมชน \"บ้านคลองกำ\" กระบีให้เติมโตอย่างยั่งยืน",
-      "url": "https://www.youtube.com/watch?v=74l7JZDQ1Uk",
-      "channel": "Matichon TV",
-      "thumbnail": "https://i.ytimg.com/vi/74l7JZDQ1Uk/hqdefault.jpg",
-      "publishedAt": "2026-12-23T15:30:12.000Z"
-    },
-    {
-      "id": "tCQorgXuaek",
-      "title": "\"สว.สุนทร\" ขอ \"นายกฯ\" แบ่งเวลาเป่าขลุ่ย เร่งแก้ปัญหาสารพิษ | PPTV News",
-      "url": "https://www.youtube.com/watch?v=tCQorgXuaek",
-      "channel": "PPTV HD 36",
-      "thumbnail": "https://i.ytimg.com/vi/tCQorgXuaek/hqdefault.jpg",
-      "publishedAt": "2026-12-23T15:23:49.000Z"
     }
   ],
   "podcasts": [
