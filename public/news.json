@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T21:55:58.539Z",
+  "updatedAt": "2026-12-27T01:35:13.670Z",
   "sources": [
     "มติชน",
     "ประชาชาติธุรกิจ",
@@ -23,6 +23,56 @@
   ],
   "items": [
     {
+      "title": "(คลิป)ผงะ!พบน้ำโรงเรียนเชียงรายปนเปื้อนสารหนูแล้ว 7 แห่ง น้ำบาดาลชุมชนลึก 100 เมตร ยังเจอ",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBzNlVCQkRiQlgybVA4OERjYUdwYUhZRXEzVmR1V0sySlo4dzRaamlQQVZkYWIzeGdHRGp6OFVndE15VlpWU0FndklBNE5BTnk0WmI5aHowRm5LaElM?oc=5",
+      "source": "ผู้จัดการออนไลน์",
+      "sourceUrl": "https://mgronline.com/",
+      "category": "มลพิษทางน้ำ",
+      "image": "https://www.matichon.co.th/wp-content/uploads/2026/12/ljkljk9-wed.jpg",
+      "publishedAt": "2026-12-27T00:49:00.000Z",
+      "firstSeenAt": "2026-12-27T01:34:54.157Z",
+      "alsoReportedBy": [
+        "Thaipost.net",
+        "มติชน ภูมิภาค",
+        "Thai PBS"
+      ],
+      "imageVerified": "https://www.matichon.co.th/wp-content/uploads/2026/12/ljkljk9-wed.jpg",
+      "id": "7a5436ca9f5b"
+    },
+    {
+      "title": "นายกฯ ถกโขง-ล้านช้าง ชูแก้มลพิษข้ามพรมแดน ลุ้นผลทวิภาคี ‘จีน-เมียนมา’ พบ 7รร.เชียงรายน้ำมีสารหนู",
+      "summary": "",
+      "url": "https://www.matichon.co.th/politics/news_6027983",
+      "source": "มติชน",
+      "sourceUrl": "https://www.matichon.co.th",
+      "category": "มลพิษทางน้ำ",
+      "image": "https://www.matichon.co.th/wp-content/uploads/2026/12/%E0%B8%AD1-1.jpg",
+      "publishedAt": "2026-12-26T23:05:46.000Z",
+      "firstSeenAt": "2026-12-27T01:34:54.156Z",
+      "imageVerified": "https://www.matichon.co.th/wp-content/uploads/2026/12/%E0%B8%AD1-1.jpg",
+      "id": "7238d82a1bcf"
+    },
+    {
+      "title": "พายุ “นอร์อีสเตอร์” ถล่มสหรัฐฯ หลังคริสต์มาส เสี่ยงน้ำท่วม 62 ล้านคน",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBLc0FSUE1BX2JlSll3ZDJ3MnFfWk5xaWhuX0hOZ2xpWVdJMzh2OHAtNE80Q053M2FJTVhVLXJNSjg4WDdqTEYyM042M25YeFV4ZFhsUUYtYVFJTWc?oc=5",
+      "source": "Thairath.co.th",
+      "sourceUrl": "https://www.thairath.co.th/",
+      "category": "น้ำท่วม",
+      "image": "https://www.bing.com/th?id=ONUT.Mtfo5sU0fi3si9MHvOlGcg&pid=News",
+      "publishedAt": "2026-12-26T22:15:51.000Z",
+      "firstSeenAt": "2026-12-27T01:34:54.157Z",
+      "alsoReportedBy": [
+        "Thai PBS",
+        "อมรินทร์ทีวี ช่อง 34"
+      ],
+      "imageChecked": true,
+      "imageRelated": true,
+      "relatedTried": true,
+      "id": "50557786d097"
+    },
+    {
       "title": "สแกนอ่างเก็บน้ำหาถัง 200 ลิตร เร่งพิสูจน์โยง \"ตาตุ๊\" ล่องหน",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOMGlIVVlzWkZWRVZVTXVJakNPVUgzV29JRWh3Nm03YTFEQkd5QjRqWVpCNktmbU91aWVsN21aMGVlSUFWclVnaGdURWNQc0xpdktrN2RxcWZuZTJ1cVVDODBHS1F2QnRxUzlBbk1LeXlsQU9RN2w1YXVzR2luamxhNjFveEU4b1lESWdmYTBILXVfbDU1MGtNc2EzeXYwYUZnQ0RhbHVfM1FJUW5HeVc4aWlaQk9RMHk3aldKV21ob3hTY0t6c1czdUFiMmVFbTR0dkdJbU1LOGttdw?oc=5",
@@ -37,24 +87,6 @@
       "imageFromCategory": true,
       "id": "cb53b224901c",
       "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/korat-2.jpg"
-    },
-    {
-      "title": "สารหนูประปาชุมชนเชียงรายพุ่งเกินมาตรฐาน 25 เท่า แหล่งน้ำในโรงเรียนพบปนเปื้อนแล้ว 7 แห่ง",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1uZWRtM25NMi14YWwwMjJLTC13azF6eU5QTUNBNHNxcnA0dTZ1WjhqbHVSc2dBbnZNa2Jsb1RTYjJLLWEwN0VIdkRVbW5KNG9QY0xQT19aajVTSjg?oc=5",
-      "source": "Thaipost.net",
-      "sourceUrl": "https://www.thaipost.net/",
-      "category": "มลพิษทางน้ำ",
-      "image": "https://www.matichon.co.th/wp-content/uploads/2026/12/ljkljk9-wed.jpg",
-      "publishedAt": "2026-12-26T13:42:34.000Z",
-      "firstSeenAt": "2026-12-26T18:10:50.026Z",
-      "alsoReportedBy": [
-        "มติชน ภูมิภาค",
-        "มติชนออนไลน์",
-        "Thai PBS"
-      ],
-      "imageVerified": "https://www.matichon.co.th/wp-content/uploads/2026/12/ljkljk9-wed.jpg",
-      "id": "c1e021326bdd"
     },
     {
       "title": "\"เชียงราย\" พบสารหนู-โลหะหนักในแหล่งน้ำ 7 สถานศึกษา",
@@ -1039,7 +1071,7 @@
       "title": "บอร์ด กยท.เคาะ 2 นวัตกรรมยางพารา รับมือน้ำท่วม-กัดเซาะชายฝั่ง",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1RcjlCakJKcmhRdHI2MU1BcFNwSGhwZEI4M0hDTFhmVFZOZFhRbU93Y0lmeFVYN21LOGtaVUQtS2g0WFRueWo1WUpOdlNTSGUwTXEtOGl6S1J0Zw?oc=5",
-      "source": "thaipost.net",
+      "source": "Thaipost.net",
       "sourceUrl": "https://www.thaipost.net/",
       "category": "น้ำท่วม",
       "image": "https://resource.nationtv.tv/uploads/images/md/2026/12/Y3jb2qMVKPVP9kxUqhN8.webp",
@@ -1612,7 +1644,8 @@
       "firstSeenAt": "2026-12-23T17:24:17.347Z",
       "alsoReportedBy": [
         "thansettakij",
-        "กรมประชาสัมพันธ์"
+        "กรมประชาสัมพันธ์",
+        "Thansettakij"
       ],
       "imageRelated": false,
       "imageFromCategory": true,
@@ -1653,6 +1686,21 @@
       ],
       "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/anutinkmare1.jpg",
       "id": "3a66f14eccda"
+    },
+    {
+      "title": "กมธ.พัฒนาการเมืองฯ ดัน “ปราจีนบุรีโมเดล” ต้นแบบแก้ปัญหามลพิษ จี้รัฐเร่งตรวจสารพิษปนเปื้อนข้าว-น้ำประปา",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1WRzBTcDlBdmhNUGhOckhoUkowRzhJLVJrVGdteG9kWmIxbUFuUnU0QWVuSnRhRS1LMUpNa3VpaVdFTldoaDRTZkhGNXljVG1DdjBTUjYydl9PZ3FNUmc?oc=5",
+      "source": "ช่อง3",
+      "sourceUrl": "https://ch3plus.com/",
+      "category": "มลพิษทางน้ำ",
+      "image": "https://storage-wp.naewna.com/2026/12/S__47341746_0.jpg",
+      "publishedAt": "2026-12-23T08:30:40.000Z",
+      "firstSeenAt": "2026-12-27T01:34:54.158Z",
+      "imageChecked": true,
+      "relatedTried": true,
+      "imageFromCategory": true,
+      "id": "5aa8decea1e6"
     },
     {
       "title": "“สุชาติ” รมว.ทส. ลงพื้นที่ตราดพร้อมนายกฯ ตรวจเขื่อนดักตะกอนหลักเขต 73 เร่งแก้ปัญหาชายฝั่ง-ฟื้นฟูทรัพยากร ย้ำ ทส. พร้อมหนุนภารกิจความมั่นคงชายแดน",
@@ -2277,22 +2325,6 @@
       "imageVerified": "https://assets.sbs.com.au/dims4/default/34145ed/2147483647/strip/true/crop/8256x4644+0+7/resize/1280x720!/quality/90/?url=https%3A%2F%2Fsbs-au-brightspot.s3.ap-southeast-2.amazonaws.com%2Fd7%2F9d%2F8ac89c4a4b35a568dcccc3f9db69%2Fgettyimages-974664126.jpg"
     },
     {
-      "title": "อินโดนีเซียอ่วม ฝนถล่ม น้ำท่วมหนัก ประชาชนหลายพันชีวิตเดือดร้อน",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5hOXdyOHdzb1EtZ1ozeE1ub205bUMyRmNNSDVhSm5tMlMwbG11YUlkTmY2ZHk4eGE4bWpid1BaTElIbTR1ajdvNFY0Y1Z2cXdwdU5F?oc=5",
-      "source": "TNN Thailand",
-      "sourceUrl": "https://www.tnnthailand.com/",
-      "category": "น้ำท่วม",
-      "image": "https://www.matichon.co.th/wp-content/uploads/2026/12/1200.1-91.jpg",
-      "publishedAt": "2026-12-22T05:00:00.000Z",
-      "firstSeenAt": "2026-12-23T02:26:51.983Z",
-      "imageChecked": true,
-      "relatedTried": true,
-      "imageFromCategory": true,
-      "id": "2c9c4b09d50b",
-      "imageVerified": "https://www.matichon.co.th/wp-content/uploads/2026/12/1200.1-91.jpg"
-    },
-    {
       "title": "เกษตรกรเชียงรายหวั่นถูกเหมารวม ผักปนเปื้อน จี้รัฐตรวจรายแปลงออกใบรับรอง",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1KM0FLUmZxNUV4U2tLZ2VwOW1zczBNYnc0cm4wdDhuaU0zVE9CeDJxTVZ4SThOODVGNUczWFF6dDVzZEE5UkczVlRHSmJSNTdHN2NZYUZMSFc?oc=5",
@@ -2460,39 +2492,6 @@
       "relatedTried": true,
       "id": "1b4ba0af0d6d",
       "imageVerified": "https://img.siamrath.co.th/assets/441eda36-fdbc-4674-bdc4-cc24461fac78?width=1200&quality=85&format=webp"
-    },
-    {
-      "title": "กรมชลประทาน จัดประชุมรับฟังความคิดเห็นฯ ครั้งที่ 1 เดินหน้าศึกษาแก้ปัญหาน้ำเค็มรุก น้ำท่วม น้ำแล้ง ลุ่มน้ำเจ้าพระยา",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1hd3JWc2dDdWItaTRkRDJGQXNxTzdSV25ta1VIbEtRM212V05pRGxka0hobVFSQWFDNU5xWkJJT2NUeTdaR2VLWV9rUnFOWDFHNjgyVS0wZ1JQTlkzdVBfTEhyVklGMlhyRnI2Yw?oc=5",
-      "source": "NBT CONNEXT",
-      "sourceUrl": "https://thainews.prd.go.th/",
-      "category": "น้ำท่วม",
-      "image": "https://resource.nationtv.tv/uploads/images/md/2026/12/Y3jb2qMVKPVP9kxUqhN8.webp",
-      "publishedAt": "2026-12-21T17:55:22.000Z",
-      "firstSeenAt": "2026-12-22T01:29:36.972Z",
-      "imageFromCategory": true,
-      "alsoReportedBy": [
-        "กรมประชาสัมพันธ์"
-      ],
-      "imageVerified": "https://resource.nationtv.tv/uploads/images/md/2026/12/Y3jb2qMVKPVP9kxUqhN8.webp",
-      "id": "62d9128f6ea4"
-    },
-    {
-      "title": "สารหนูปนเปื้อนน้ำประปาหมู่บ้าน",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMitgNBVV95cUxNSnhNNFFkejB2ZWY4QjdybnJHS2pYVHRqRUFVOGZqQXYtZHB3WVRSNm9yZDNlNktyWXBUN2tFNmNSQVNWUWU2THpQcFZjUDZJVl9CQ1Q4Ui1abFN2Z2FPN3lFd2FkNDQ4ZTc0UEZFMnhRYzFZSi1QemhOZC01djdQWEs1UnBmU1l2VGNPNmdsalQzNjJHTDZ2LXFDbkp2TzB4djE4OThlQ3pNMUFoSjdNcEN6VHAzR2ZSc3RjWkh1eWZPR2RFeE5RZHl6NHNvaFZnNFhGOG1OeTVQV05zcmpDenVIR1BBQnBmMWdRVk1kU0djQUsxQUpXRXFlRklRcWppVlYzZVlydkZtOVlpcGxtbHJFdW04LVJmV1pObFBGWWRwVHZvMGRob1M5S2hWaVppSnVWbzQ1Um9UazlTbjY5VG43R0NfWjVVeVhENEJnQjZoYU50Ynhwb2RlUVNlQVdMU19DdEt2eG5ucmNmX25BZUtEaVRKbGcwcWk0RFJMWk5Wby1aMV9xcS1wVHplRThHakM2RnJ0OWRXZlpIRGRvN3dsTVRFZEE2MzBJU3JXQVh3eFpHeXc?oc=5",
-      "source": "Workpoint TV",
-      "sourceUrl": "https://www.workpointtv.com/",
-      "category": "มลพิษทางน้ำ",
-      "image": "https://assets.sbs.com.au/dims4/default/c0f6399/2147483647/strip/true/crop/3264x1836+0+1112/resize/1280x720!/quality/90/?url=https%3A%2F%2Fsbs-au-brightspot.s3.ap-southeast-2.amazonaws.com%2F45%2F89%2F4434427d4b879cf4687ce12a2087%2Fthaton-river-edited.jpg",
-      "publishedAt": "2026-12-21T16:21:12.000Z",
-      "firstSeenAt": "2026-12-21T19:03:31.336Z",
-      "imageChecked": true,
-      "imageRelated": true,
-      "relatedTried": true,
-      "id": "5e94974d8161",
-      "imageVerified": "https://assets.sbs.com.au/dims4/default/c0f6399/2147483647/strip/true/crop/3264x1836+0+1112/resize/1280x720!/quality/90/?url=https%3A%2F%2Fsbs-au-brightspot.s3.ap-southeast-2.amazonaws.com%2F45%2F89%2F4434427d4b879cf4687ce12a2087%2Fthaton-river-edited.jpg"
     }
   ],
   "videos": [
