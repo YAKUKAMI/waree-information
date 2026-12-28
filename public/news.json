@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T20:47:59.989Z",
+  "updatedAt": "2026-12-28T01:14:11.747Z",
   "sources": [
     "มติชน",
     "ประชาชาติธุรกิจ",
@@ -23,6 +23,19 @@
   ],
   "items": [
     {
+      "title": "ด่วน! นครศรีธรรมราชเตือนน้ำท่วมฉับพลัน เฝ้าระวังลุ่มน้ำคลองท่าดี",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9IaE1weUpXaElFQXE4U3BBQnVRb0hqU1k5OXNaXzk1TGRjUVl3Z0poX3lHaXZRTVN2WnRPc3lyVXBtbzNEclpac005bFZPRzhzQi1ZeS1KTWs?oc=5",
+      "source": "banmuang.co.th",
+      "sourceUrl": "https://www.banmuang.co.th/",
+      "category": "น้ำท่วม",
+      "image": "https://www.banmuang.co.th/uploads/news/img/l/502804_th.jpg",
+      "publishedAt": "2026-12-27T22:28:00.000Z",
+      "firstSeenAt": "2026-12-28T01:13:41.841Z",
+      "imageChecked": true,
+      "id": "90e618d94c89"
+    },
+    {
       "title": "การประปานครหลวง ประกาศหยุดจ่ายน้ำและลดแรงดันน้ำชั่วคราว",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5hSXR6VXFMMmxNV3p4RGhiVUJsUUlDXzJfellvUEhJUU5lcDJ5azlWT1ZPZVo3Skg3SEV4YV96bjB6UXNKZDRHZW9tMzZJUG5BOW9kQWtDbEdSdTVRbUN3Y1NIaFpRMVdLbVBrbGpR?oc=5",
@@ -35,7 +48,8 @@
       "imageChecked": true,
       "relatedTried": true,
       "imageFromCategory": true,
-      "id": "4b808a4e5bae"
+      "id": "4b808a4e5bae",
+      "imageVerified": "https://assets.sbs.com.au/dims4/default/34145ed/2147483647/strip/true/crop/8256x4644+0+7/resize/1280x720!/quality/90/?url=https%3A%2F%2Fsbs-au-brightspot.s3.ap-southeast-2.amazonaws.com%2Fd7%2F9d%2F8ac89c4a4b35a568dcccc3f9db69%2Fgettyimages-974664126.jpg"
     },
     {
       "title": "กปน. เตือน 28–29 ธ.ค. 69 กทม.-นนท์-สมุทรปราการ 'น้ำประปาไม่ไหล'",
@@ -52,6 +66,21 @@
       ],
       "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/Rising-sea-tide.jpg",
       "id": "41cfd2828202"
+    },
+    {
+      "title": "สารพิษ-ขยะพิษ ปนเปื้อนเต็มตัว อนุทิน สลัดไม่หลุด !!",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9QRVR1MUtwa0hfWE92SmZUUmJQOVFfdHZySGFGNUFQc2x3ZmlWQ3ZVZTl6b2MzOVVXZDd4am5keFFIRF9yc0hBZWl4U2pCMEoyeDlDN0Z6VTRZRXlnYUFiTg?oc=5",
+      "source": "ผู้จัดการออนไลน์",
+      "sourceUrl": "https://mgronline.com/",
+      "category": "มลพิษทางน้ำ",
+      "image": "https://ichef.bbci.co.uk/news/1200/branded_thai/2c6f/live/5aa5e310-5c77-11f0-960d-e9f1088a89fe.jpg",
+      "publishedAt": "2026-12-27T18:01:00.000Z",
+      "firstSeenAt": "2026-12-28T01:13:41.841Z",
+      "imageChecked": true,
+      "imageRelated": true,
+      "relatedTried": true,
+      "id": "bcf842bc40ba"
     },
     {
       "title": "กปน. จับมือ เคาน์เตอร์เซอร์วิส ลดค่าบริการจ่ายบิลค่าน้ำประปา เหลือเพียง 5 บาท ต่อรายการ (ผ่านแอปฯ และเว็บไซต์) ตั้งแต่ บัดนี้ - 31 มี.ค. 70",
@@ -83,7 +112,8 @@
       "imageChecked": true,
       "imageRelated": true,
       "relatedTried": true,
-      "id": "700b923f0d29"
+      "id": "700b923f0d29",
+      "imageVerified": "https://www.bing.com/th?id=ONUT.bVZvsx4CYpympPLWGXkmaA&pid=News"
     },
     {
       "title": "น้ำท่วมใหญ่ถล่มคองโก! ดับอย่างน้อย 115 ราย สูญหาย 12 คน บ้านเรือนกว่า 5,600 หลังคาเรือนได้รับผลกระทบ",
@@ -114,6 +144,24 @@
       "firstSeenAt": "2026-12-27T16:16:30.791Z",
       "imageVerified": "https://www.matichon.co.th/wp-content/uploads/2026/12/fhkfhk16-wed.jpg",
       "id": "a92631460670"
+    },
+    {
+      "title": "ธ.ก.ส. ช่วยน้ำท่วม 67 จังหวัด ปล่อยกู้สูงสุด 5 แสนบาท – พักหนี้ 1 ปี | การเงินธนาคาร",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5JRy1Fcy1XWUhsLWY1Z1piSTNGVlc1SjJSUTRBVWpvZ051RUVvWkNtSjNIa3B6ZUU4S1JuMUNYTFhsUDNkN0R3U0hkbzJ1bGpqT1NCRmVR?oc=5",
+      "source": "LINE TODAY",
+      "sourceUrl": "https://today.line.me/",
+      "category": "น้ำท่วม",
+      "image": "https://www.bing.com/th?id=ONUT.XbgHU1pG0Jc4epfpDELO8A&pid=News",
+      "publishedAt": "2026-12-27T13:14:59.000Z",
+      "firstSeenAt": "2026-12-28T01:13:41.840Z",
+      "alsoReportedBy": [
+        "ข่าวสด"
+      ],
+      "imageChecked": true,
+      "imageRelated": true,
+      "relatedTried": true,
+      "id": "b82fcf23ebac"
     },
     {
       "title": "จุดบริการน้ำดื่มใช้ไม่ได้",
@@ -323,6 +371,21 @@
       "imageChecked": true,
       "id": "9b0aaced3d39",
       "imageVerified": "https://resource.nationtv.tv/uploads/images/md/2026/12/Y3jb2qMVKPVP9kxUqhN8.webp"
+    },
+    {
+      "title": "“แม่มานเฟส” ครั้งที่ 3 คึกคัก! ชุมชนหัวฝายแพร่ ปลุกเศรษฐกิจท่องเที่ยวริมอ่างเก็บน้ำ",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9VdnR2djl3ZUM1ZUhIVk1IQW0tejMyNmRaa0JFYlpuM0toVGFtTHNlVDlla1ZRdmllLWhPWUdPNUNhSG9QSHp4OUI4UlNlRkRYbUNZa1ZKeENfcW9GRjU1UXFtWTNUWHZtMmVZRHM1VkZBdFdIY1hlTjE1TQ?oc=5",
+      "source": "77 ข่าวเด็ด",
+      "sourceUrl": "https://77kaoded.news/",
+      "category": "แหล่งน้ำ",
+      "image": "https://www.khaosod.co.th/wpapp/uploads/2026/12/korat-2.jpg",
+      "publishedAt": "2026-12-27T07:27:33.000Z",
+      "firstSeenAt": "2026-12-28T01:13:41.842Z",
+      "imageChecked": true,
+      "relatedTried": true,
+      "imageFromCategory": true,
+      "id": "2ef32d6eaac9"
     },
     {
       "title": "กทม.เปิดสัญญา เร่ง 3 ไซต์ก่อสร้าง ‘ระบบบำบัดน้ำเสียธนบุรี’ ย้ำแก้ปัญหาขยะ-สิ่งกีดขวาง กระทบปชช.",
@@ -1147,6 +1210,19 @@
       "relatedTried": true,
       "id": "0c620b081e7e",
       "imageVerified": "https://assets.sbs.com.au/dims4/default/69d6039/2147483647/strip/true/crop/1612x907+0+0/resize/1280x720!/quality/90/?url=https%3A%2F%2Fsbs-au-brightspot.s3.ap-southeast-2.amazonaws.com%2Fdrupal%2Fyourlanguage%2Fpublic%2Fpodcast_images%2F20220304001630947886-original.jpg"
+    },
+    {
+      "title": "ผู้ว่าฯ ร้อยเอ็ดเร่งแก้วิกฤตน้ำชีลดต่ำ เพิ่มระบายน้ำเขื่อนร้อยเอ็ดเป็นวันละ 1 ล้าน ลบ.ม.",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFB2MlZRVXg1a3RKYzRyRERsQ01QZjIzZkU3VWU5RW1KUng2YnVXLWFrMk1ObUZ6ZE9rVWxGc3paaWhxTmJNeWx3N05KMlUtRnM?oc=5",
+      "source": "สยามรัฐ",
+      "sourceUrl": "https://siamrath.co.th/",
+      "category": "แหล่งน้ำ",
+      "image": "https://img.siamrath.co.th/assets/e83cdce9-f839-402e-ba55-65c9d7d5933d?width=1200&quality=85&format=webp",
+      "publishedAt": "2026-12-25T03:56:53.000Z",
+      "firstSeenAt": "2026-12-28T01:13:41.842Z",
+      "imageChecked": true,
+      "id": "ed5fbccc4b70"
     },
     {
       "title": "AIS ผนึก การประปาส่วนภูมิภาค ขยายจุดรับทิ้ง E-Waste 245 แห่ง ครอบคลุม 74 จังหวัด พร้อมยกระดับทักษะ AI และความปลอดภัยทางไซเบอร์ให้บุคลากร ผ่านหลักสูตรอุ่นใจไซเบอร์",
@@ -2133,7 +2209,8 @@
       "imageChecked": true,
       "relatedTried": true,
       "imageFromCategory": true,
-      "id": "2dfa5149b0f5"
+      "id": "2dfa5149b0f5",
+      "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/pj.jpg"
     },
     {
       "title": "สอท.เผย 11 เดือน ยอดผลิตรถยนต์ลดลง 2.33% โรงงานเร่งเครื่องเดือนธ.ค.ชดเชยน้ำท่วม",
@@ -2399,91 +2476,17 @@
       "imageFromCategory": true,
       "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/korat-2.jpg",
       "id": "3788ae28d9a4"
-    },
-    {
-      "title": "ผกก.ภูสิงห์ สั่งล่าคนร้าย หลังชายวัย 69 ดับปริศนาใต้เขื่อนห้วยตึ๊กชู",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1TVGtmdGZMNmRZWk5VUmgyOVVseDFhY0FyZFVjMzNzdU1tQmJuRlZ6QldMWEI5aDdPODVEb1dKTl9TMEw1ckFGZHFWWUM5YzBDMFVUMQ?oc=5",
-      "source": "อมรินทร์ทีวี ช่อง 34",
-      "sourceUrl": "https://www.amarintv.com/",
-      "category": "แหล่งน้ำ",
-      "image": "https://www.bing.com/th?id=ONUT.y06NGADK65_h-xZzeb026g&pid=News",
-      "publishedAt": "2026-12-23T01:15:00.000Z",
-      "firstSeenAt": "2026-12-23T02:26:51.984Z",
-      "imageChecked": true,
-      "imageRelated": true,
-      "relatedTried": true,
-      "id": "e2ec871df30e",
-      "imageVerified": "https://www.bing.com/th?id=ONUT.y06NGADK65_h-xZzeb026g&pid=News"
-    },
-    {
-      "title": "Recap 2569 รอยร้าวแห่งความเชื่อมั่น : บทเรียนราคาแพงปี 2569 จากมหาอุทกภัย สู่มหันตภัย \"ขยะพิษข้ามชาติ\" ซ้ำเติมไทย",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBnb2NKX2VUNUNZNkMwRlBGc0lLYnpkVU9pVlhyVnh3WHlzTHRCM3VwZktzYk9QY2tVTF9BdzlSMGVMMWZTbmFzQnFzNDN0TEhsalpZRmUtODFJS3RVSUxhYjVR?oc=5",
-      "source": "เนชั่นทีวี สถานีข่าว 24 ชั่วโมง",
-      "sourceUrl": "https://www.nationtv.tv/",
-      "category": "น้ำท่วม",
-      "image": "https://resource.nationtv.tv/images/default.jpg",
-      "publishedAt": "2026-12-22T23:00:00.000Z",
-      "firstSeenAt": "2026-12-23T02:26:51.983Z",
-      "imageChecked": true,
-      "id": "60237a154a23",
-      "imageVerified": "https://resource.nationtv.tv/images/default.jpg"
-    },
-    {
-      "title": "ชป.1 กาง 8 มาตรการรับมือภัยแล้งจากปรากฎการณ์ เอลนีโญ",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFB3cFZqY2tjWVh3NkVzbzk2aVUwT2xJSlJPeW1lSk1JWEpPN3d3NV9jQlhGWEM5YnNwMHNGY25ObWJRV0ExM3ozbEhIa08xTTJ5TzlrcW81eF9BajhEeVNoZlZFVG0wVjB3cDhLREhqLW5VQ3pqejdIUTYtZw?oc=5",
-      "source": "สำนักงานประชาสัมพันธ์ที่ 3",
-      "sourceUrl": "https://region3.prd.go.th/",
-      "category": "ภัยแล้ง",
-      "image": "https://mpics2.mgronline.com/pics/Images/569000011810401.JPEG",
-      "publishedAt": "2026-12-22T16:21:47.000Z",
-      "firstSeenAt": "2026-12-22T22:02:03.186Z",
-      "imageChecked": true,
-      "relatedTried": true,
-      "imageFromCategory": true,
-      "id": "bbd6ed32bdcc",
-      "imageVerified": "https://mpics2.mgronline.com/pics/Images/569000011810401.JPEG",
-      "alsoReportedBy": [
-        "ข่าวสด"
-      ]
-    },
-    {
-      "title": "พะเยาใช้เทคโนโลยีโซน่าวัดความลึกกว๊าน วางแผนรับมือภัยแล้ง-น้ำท่วมอย่างยั่งยืน",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1YYkxCTTIzLUVWbVAwUXl4aXB3dFowU3JkUlRZMmJKVnRicl9ZSHhNSnEzNFZqWFdvZ25xQWtwdGdRVkhPMGJLa2pkN0ZSY1VTMnl5TWl3ekwzalVYZXNDaHNyZml5WVFMSUR4TQ?oc=5",
-      "source": "77 ข่าวเด็ด",
-      "sourceUrl": "https://77kaoded.news/",
-      "category": "น้ำท่วม",
-      "image": "https://www.banmuang.co.th/uploads/news/img/l/502190_th.jpg",
-      "publishedAt": "2026-12-22T14:50:23.000Z",
-      "firstSeenAt": "2026-12-22T16:51:35.825Z",
-      "alsoReportedBy": [
-        "banmuang.co.th"
-      ],
-      "imageVerified": "https://www.banmuang.co.th/uploads/news/img/l/502190_th.jpg",
-      "id": "d069d428a5a2"
-    },
-    {
-      "title": "ทรงศักดิ์ สั่งเข้มรับมือภัยพิบัติอีสาน จับตาฝุ่น ภัยแล้ง สารปนเปื้อน-อุบัติเหตุปีใหม่ 2570",
-      "summary": "",
-      "url": "https://www.matichon.co.th/politics/news_6023360",
-      "source": "มติชน",
-      "sourceUrl": "https://www.matichon.co.th",
-      "category": "มลพิษทางน้ำ",
-      "image": "https://www.matichon.co.th/wp-content/uploads/2026/12/paipi1.jpg",
-      "publishedAt": "2026-12-22T13:28:38.000Z",
-      "firstSeenAt": "2026-12-22T16:51:35.823Z",
-      "alsoReportedBy": [
-        "Matichon Online",
-        "มติชนออนไลน์"
-      ],
-      "imageVerified": "https://www.matichon.co.th/wp-content/uploads/2026/12/paipi1.jpg",
-      "id": "ebeb22573b02"
     }
   ],
   "videos": [
+    {
+      "id": "LZ-7ykRC1p0",
+      "title": "🔴Live #ข่าวค่ำช่องวัน | ถึงเวลาแก้วิกฤต! ไทย-เมียนมาสางปมสารพิษข้ามแดน |27 ธ.ค.69|ข่าวช่องวัน|One31",
+      "url": "https://www.youtube.com/watch?v=LZ-7ykRC1p0",
+      "channel": "ข่าวช่องวัน",
+      "thumbnail": "https://i.ytimg.com/vi/LZ-7ykRC1p0/hqdefault.jpg",
+      "publishedAt": "2026-12-28T01:05:48.000Z"
+    },
     {
       "id": "7SLmW0uFmEs",
       "title": "สารพิษ - กัมพูชา 2โจทย์ไทย ในการประชุมแม่โขง-ล้านช้าง | เข้มข่าวค่ำ | 27 ธ.ค.69",
@@ -2491,14 +2494,6 @@
       "channel": "PPTV HD 36",
       "thumbnail": "https://i.ytimg.com/vi/7SLmW0uFmEs/hqdefault.jpg",
       "publishedAt": "2026-12-27T14:05:56.000Z"
-    },
-    {
-      "id": "LZ-7ykRC1p0",
-      "title": "🔴Live #ข่าวค่ำช่องวัน | ถึงเวลาแก้วิกฤต! ไทย-เมียนมาสางปมสารพิษข้ามแดน |27 ธ.ค.69|ข่าวช่องวัน|One31",
-      "url": "https://www.youtube.com/watch?v=LZ-7ykRC1p0",
-      "channel": "ข่าวช่องวัน",
-      "thumbnail": "https://i.ytimg.com/vi/LZ-7ykRC1p0/hqdefault.jpg",
-      "publishedAt": "2026-12-27T12:32:14.000Z"
     },
     {
       "id": "RzZpzU0Ted8",
