@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T22:11:03.500Z",
+  "updatedAt": "2026-12-31T02:47:58.786Z",
   "sources": [
     "มติชน",
     "ประชาชาติธุรกิจ",
@@ -22,6 +22,39 @@
     "Google News: แหล่งน้ำ"
   ],
   "items": [
+    {
+      "title": "“ยศชนัน” ตรวจโมเดลบ่อดักตะกอนลดสารหนู จ.เชียงราย",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBubkxFTEdYYmZ5RTJ4eU5UUUYtd1ByV2h4dVlyYjU2ZjNvVVJmMWZCbHlUcDI0QlZ6VG5TdldaMWtERmtTWTVR?oc=5",
+      "source": "ช่อง 7",
+      "sourceUrl": "https://www.ch7.com/",
+      "category": "มลพิษทางน้ำ",
+      "image": "https://www.matichon.co.th/wp-content/uploads/2026/12/cats-295.jpg",
+      "publishedAt": "2026-12-31T01:05:15.000Z",
+      "firstSeenAt": "2026-12-31T02:47:39.620Z",
+      "alsoReportedBy": [
+        "www.ch7.com",
+        "Workpoint TV",
+        "ข่าวสด"
+      ],
+      "imageVerified": "https://www.matichon.co.th/wp-content/uploads/2026/12/cats-295.jpg",
+      "id": "803bcfdf9add"
+    },
+    {
+      "title": "ยายจุดธูปบนบานขอน้ำประปาใช้",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE02alRUT0lwdHRIQk83T0ZmR1NqdXdaclRiYVhGSGlaN21zcGNrUHR5TUxaX2Yzd3pxY0lVYVd0TGc0ZXA5YjR4Y0dobw?oc=5",
+      "source": "ช่อง 7",
+      "sourceUrl": "https://www.ch7.com/",
+      "category": "น้ำประปา-น้ำดื่ม",
+      "image": "https://img.siamrath.co.th/assets/6c72cdbd-7848-4785-920c-3294a20c830e?width=1200&quality=85&format=webp",
+      "publishedAt": "2026-12-31T00:33:19.000Z",
+      "firstSeenAt": "2026-12-31T02:47:39.621Z",
+      "imageChecked": true,
+      "relatedTried": true,
+      "imageFromCategory": true,
+      "id": "61d8e61562be"
+    },
     {
       "title": "กปภ. เตรียมพร้อมดูแลประชาชนช่วงเทศกาลปีใหม่ มั่นใจมีน้ำประปาสะอาดใช้อย่างเพียงพอและต่อเนื่อง",
       "summary": "",
@@ -61,6 +94,22 @@
       "id": "7a056f29466c"
     },
     {
+      "title": "ไอแบงก์ปล่อยสินเชื่อวงเงินรวม 3 หมื่นล้าน ช่วยผู้ประกอบการประสบภัยน้ำท่วมปี 69 ยื่นขอได้ถึง 30 มิ.ย. 70",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5mTGFaazNUVktINk5mU01aaXlHMUd4LXRaZDcxYkNaOURQRmhwdmdGV1NlRGhaTl81TVFMSUlpS0VIQXpweU9DY0l3bGg1ZjZVODdicjFn?oc=5",
+      "source": "LINE TODAY",
+      "sourceUrl": "https://today.line.me/",
+      "category": "น้ำท่วม",
+      "image": "https://ichef.bbci.co.uk/news/1200/branded_thai/02ac/live/c8d96050-cced-11f0-ac83-171a3670db03.jpg",
+      "publishedAt": "2026-12-30T15:17:36.000Z",
+      "firstSeenAt": "2026-12-29T11:07:44.668Z",
+      "imageChecked": true,
+      "imageRelated": true,
+      "relatedTried": true,
+      "id": "4bb3310164fd",
+      "imageVerified": "https://ichef.bbci.co.uk/news/1200/branded_thai/02ac/live/c8d96050-cced-11f0-ac83-171a3670db03.jpg"
+    },
+    {
       "title": "น้ำในเขื่อน ล่าสุด 67% จับตา 21 อ่างฯ น้ำน้อย ยันพอใช้ตลอดฤดูแล้ง",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBwR1JmRlNyQVRONXhjY1k0YlI2S0N3UDY5ZnUtTmZWWU1aWFloZ1BXdFlSVGcwUmtxXzNwc3doYlE2Ykd2R3ozZEp4SFkxMW5mbWxzVUxSZTNndEZXYmJRX3lEekFwUQ?oc=5",
@@ -75,23 +124,6 @@
       "relatedTried": true,
       "id": "7efee5bdb1b2",
       "imageVerified": "https://www.bing.com/th?id=ONUT.yqed0jXNVJd3Jh3uAxRAzg&pid=News"
-    },
-    {
-      "title": "ยศชนัน ตรวจบ่อดักตะกอนอัจฉริยะ ลดสารหนู จ.เชียงราย",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTFByVHIyMWRjSlFsclhSSFJlNHR6b0pocldPN1phRXAtbTZzcFd0dkktWHpRQjAzZi1pOTl1elNRSmw4VVk4VVE?oc=5",
-      "source": "www.ch7.com",
-      "sourceUrl": "https://www.ch7.com/",
-      "category": "มลพิษทางน้ำ",
-      "image": "https://www.matichon.co.th/wp-content/uploads/2026/12/cats-295.jpg",
-      "publishedAt": "2026-12-30T13:41:07.000Z",
-      "firstSeenAt": "2026-12-30T16:11:59.592Z",
-      "alsoReportedBy": [
-        "Workpoint TV",
-        "มติชน"
-      ],
-      "imageVerified": "https://www.matichon.co.th/wp-content/uploads/2026/12/cats-295.jpg",
-      "id": "2e8e9c2663d1"
     },
     {
       "title": "ราชกิจจา Digest ฉบับย่อย ฟังบ่อย เข้าใจรัฐ ตอนที่ 142 : รู้ทันสารปนเปื้อนในหอยสองฝา",
@@ -173,6 +205,22 @@
       ],
       "imageVerified": "https://www.matichon.co.th/wp-content/uploads/2026/12/1200.1-194.jpg",
       "id": "f298a2fcd442"
+    },
+    {
+      "title": "โรงไฟฟ้าพลังน้ำซวงเจียงโข่ว เขื่อนสูงที่สุดในโลก เดินเครื่องครบทุกหน่วยแล้ว (คลิป)",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1lM1FOMmVMQzNtN0F6TUFCUWhSbmtScEotR0hJLTgzMHFuc1RqVWdRWTRuV0d2TzB5QjNSbkVuMTZRTElqdV9aX0NnY21wY1ZsUlVN?oc=5",
+      "source": "เดลินิวส์",
+      "sourceUrl": "https://www.dailynews.co.th/",
+      "category": "แหล่งน้ำ",
+      "image": "https://www.bing.com/th?id=ONUT.n4YpdD7yAHlMgb92mgi4Lw&pid=News",
+      "publishedAt": "2026-12-30T10:45:29.000Z",
+      "firstSeenAt": "2026-12-29T02:31:06.622Z",
+      "imageChecked": true,
+      "imageRelated": true,
+      "relatedTried": true,
+      "id": "19b871beb131",
+      "imageVerified": "https://www.bing.com/th?id=ONUT.n4YpdD7yAHlMgb92mgi4Lw&pid=News"
     },
     {
       "title": "บกปภ.ช. คงระดับ ‘เฝ้าระวัง’ แม่น้ำเชียงราย-เชียงใหม่ สารหนูเกินเกณฑ์ 6 จาก 19 จุด",
@@ -337,22 +385,6 @@
       "firstSeenAt": "2026-12-30T07:57:57.798Z",
       "imageVerified": "https://storage-wp.thaipost.net/2026/12/sss7423727.jpg",
       "id": "7099c131eded"
-    },
-    {
-      "title": "โรงไฟฟ้าพลังน้ำซวงเจียงโข่ว เขื่อนสูงที่สุดในโลก เดินเครื่องครบทุกหน่วยแล้ว (คลิป)",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1lM1FOMmVMQzNtN0F6TUFCUWhSbmtScEotR0hJLTgzMHFuc1RqVWdRWTRuV0d2TzB5QjNSbkVuMTZRTElqdV9aX0NnY21wY1ZsUlVN?oc=5",
-      "source": "เดลินิวส์",
-      "sourceUrl": "https://www.dailynews.co.th/",
-      "category": "แหล่งน้ำ",
-      "image": "https://www.bing.com/th?id=ONUT.n4YpdD7yAHlMgb92mgi4Lw&pid=News",
-      "publishedAt": "2026-12-30T07:06:53.000Z",
-      "firstSeenAt": "2026-12-29T02:31:06.622Z",
-      "imageChecked": true,
-      "imageRelated": true,
-      "relatedTried": true,
-      "id": "19b871beb131",
-      "imageVerified": "https://www.bing.com/th?id=ONUT.n4YpdD7yAHlMgb92mgi4Lw&pid=News"
     },
     {
       "title": "ชาวแม่สายขอบคุณ “อ.เชน” และทีม SAI-CLEAR เร่งแก้สารหนูปนเปื้อน ย้ำฟังเสียงชุมชนก่อนติดตั้ง",
@@ -656,22 +688,6 @@
       "relatedTried": true,
       "id": "ce57f84322b1",
       "imageVerified": "https://www.bing.com/th?id=ONUT.lSnWLvGwf_Jfmm7NHx7FYQ&pid=News"
-    },
-    {
-      "title": "ผู้ประกอบการประสบภัยน้ำท่วมปี 69 ไอแบงก์ปล่อยสินเชื่อวงเงินรวม 3 หมื่นล้าน ยื่นขอได้ถึง 30 มิ.ย. 70",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5mTGFaazNUVktINk5mU01aaXlHMUd4LXRaZDcxYkNaOURQRmhwdmdGV1NlRGhaTl81TVFMSUlpS0VIQXpweU9DY0l3bGg1ZjZVODdicjFn?oc=5",
-      "source": "LINE TODAY",
-      "sourceUrl": "https://today.line.me/",
-      "category": "น้ำท่วม",
-      "image": "https://ichef.bbci.co.uk/news/1200/branded_thai/02ac/live/c8d96050-cced-11f0-ac83-171a3670db03.jpg",
-      "publishedAt": "2026-12-29T10:15:02.000Z",
-      "firstSeenAt": "2026-12-29T11:07:44.668Z",
-      "imageChecked": true,
-      "imageRelated": true,
-      "relatedTried": true,
-      "id": "4bb3310164fd",
-      "imageVerified": "https://ichef.bbci.co.uk/news/1200/branded_thai/02ac/live/c8d96050-cced-11f0-ac83-171a3670db03.jpg"
     },
     {
       "title": "หารือ 3 ประเทศแก้ปัญหาสารพิษข้ามพรมแดนคืบ ‘ยศชนัน’เตรียมบินไปสหรัฐฯ ม.ค. ผลักดันเหมืองถูกกฎหมาย เป็นวาระระดับโลก",
@@ -1050,21 +1066,6 @@
       "imageFromCategory": true,
       "id": "20d13cfa3306",
       "imageVerified": "https://mpics2.mgronline.com/pics/Images/569000011810401.JPEG"
-    },
-    {
-      "title": "\"กสทช.\" พร้อม รับมือระบบสื่อสารช่วงน้ำท่วมได้แน่นอน",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE8zX05Xb0dUeUZsTTI2TUlLWmNjNXp6cnEtR1VrMEtLUlVRTzVPT2h1SGI0aHdxRGE5cFc0UWZjVFUyRDBzOTNvMHg5aVByYjN0WGttd3V1WQ?oc=5",
-      "source": "Thai PBS",
-      "sourceUrl": "https://www.thaipbs.or.th/",
-      "category": "น้ำท่วม",
-      "image": "https://www.matichon.co.th/wp-content/uploads/2026/12/01-40.jpg",
-      "publishedAt": "2026-12-28T12:40:40.000Z",
-      "firstSeenAt": "2026-12-30T22:10:37.634Z",
-      "imageChecked": true,
-      "relatedTried": true,
-      "imageFromCategory": true,
-      "id": "1b11968ca21b"
     },
     {
       "title": "เครือข่ายอนุรักษ์ตรัง ล่องเรือค้านเขื่อน 90 ล้าน หวั่นกระทบหิ่งห้อย-นากใหญ่",
@@ -1941,7 +1942,7 @@
       "title": "พายุ “นอร์อีสเตอร์” ถล่มสหรัฐฯ หลังคริสต์มาส เสี่ยงน้ำท่วม 62 ล้านคน",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBLc0FSUE1BX2JlSll3ZDJ3MnFfWk5xaWhuX0hOZ2xpWVdJMzh2OHAtNE80Q053M2FJTVhVLXJNSjg4WDdqTEYyM042M25YeFV4ZFhsUUYtYVFJTWc?oc=5",
-      "source": "thairath.co.th",
+      "source": "Thairath.co.th",
       "sourceUrl": "https://www.thairath.co.th/",
       "category": "น้ำท่วม",
       "image": "https://www.bing.com/th?id=ONUT.Mtfo5sU0fi3si9MHvOlGcg&pid=News",
@@ -1949,8 +1950,7 @@
       "firstSeenAt": "2026-12-27T01:34:54.157Z",
       "alsoReportedBy": [
         "Thai PBS",
-        "อมรินทร์ทีวี ช่อง 34",
-        "Thairath.co.th"
+        "อมรินทร์ทีวี ช่อง 34"
       ],
       "imageChecked": true,
       "imageRelated": true,
