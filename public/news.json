@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T18:50:45.180Z",
+  "updatedAt": "2027-01-01T00:44:22.848Z",
   "sources": [
     "มติชน",
     "ประชาชาติธุรกิจ",
@@ -23,6 +23,19 @@
   ],
   "items": [
     {
+      "title": "การประปานครหลวง แจ้งเตือน กทม.-นนทบุรี สำรองน้ำ 5–6 ม.ค. 70",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1vdFVwZWsyb3RfRDRDRWMxZlNyQjBnMkxseGZXbkhYdU5GQzNGczdNVG5EMEpPYUFOM2k0UjFmMWRUbU1VYXc4RjVUUFJpQllncG1uaThsYTdudXhR?oc=5",
+      "source": "thansettakij",
+      "sourceUrl": "https://www.thansettakij.com/",
+      "category": "น้ำประปา-น้ำดื่ม",
+      "image": "https://medias.thansettakij.com/uploads/images/md/2026/12/HFPwImmcsgN5AyGH1klP.webp",
+      "publishedAt": "2026-12-31T22:00:00.000Z",
+      "firstSeenAt": "2027-01-01T00:44:00.488Z",
+      "imageChecked": true,
+      "id": "70ef137c57a5"
+    },
+    {
       "title": "สทนช. เผย น้ำในเขื่อน แตะ 77% เตือน ภาคใต้รับมือฝนหนักต้นปี 70",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5SbmtSSThOMEVRY0hKNS1kMl9qRVNMZkM3ajBVUU9yNDdYNmp0bU1lcTFpcU9WdXJRNDg3b083ZXE0ZHJRTW85cUNKUFhkdTlIcTk1VmFFLUpFbU5BOVZHTkhLbl8xQQ?oc=5",
@@ -35,7 +48,8 @@
       "imageChecked": true,
       "imageRelated": true,
       "relatedTried": true,
-      "id": "5a31a8555c14"
+      "id": "5a31a8555c14",
+      "imageVerified": "https://www.bing.com/th?id=ONUT.0KdYNls4iubLUf02EBBM1g&pid=News"
     },
     {
       "title": "สทนช. ชี้เป้าพื้นที่เสี่ยงแล้ง 69/70 งัด 8 มาตรการสู้ภัยแล้ง",
@@ -50,7 +64,8 @@
       "imageChecked": true,
       "imageRelated": true,
       "relatedTried": true,
-      "id": "48abdf62f41b"
+      "id": "48abdf62f41b",
+      "imageVerified": "https://www.bing.com/th?id=ONUT.1h-LhGL3M-qmLW83eg2e9A&pid=News"
     },
     {
       "title": "สลด เด็กชาย 2 พี่น้อง จมสระน้ำเสียชีวิตคู่ หลังเดินทางมาจากกรุงเทพ ฉลองปีใหม่กับญาติ",
@@ -122,6 +137,7 @@
       "firstSeenAt": "2026-12-30T22:10:37.634Z",
       "alsoReportedBy": [
         "กรมประชาสัมพันธ์",
+        "เดลินิวส์",
         "Thaipost.net",
         "thansettakij",
         "Thairath.co.th",
@@ -167,7 +183,7 @@
       "sourceUrl": "https://www.infoquest.co.th/",
       "category": "ข่าวน้ำ",
       "image": "https://www.khaosod.co.th/wpapp/uploads/2026/12/%E0%B8%8A%E0%B8%A2%E0%B8%B1%E0%B8%99%E0%B8%95%E0%B9%8C-%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87%E0%B8%AA%E0%B8%87-%E0%B9%80%E0%B8%A5%E0%B8%82%E0%B8%B2%E0%B8%98%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%97%E0%B8%99%E0%B8%8A.jpg",
-      "publishedAt": "2026-12-31T07:44:23.000Z",
+      "publishedAt": "2026-12-31T07:42:00.000Z",
       "firstSeenAt": "2026-12-31T11:04:58.807Z",
       "alsoReportedBy": [
         "ข่าวสด"
@@ -356,7 +372,9 @@
       "imageFromCategory": true,
       "id": "61d8e61562be",
       "imageVerified": "https://img.siamrath.co.th/assets/6c72cdbd-7848-4785-920c-3294a20c830e?width=1200&quality=85&format=webp",
-      "alsoReportedBy": []
+      "alsoReportedBy": [
+        "www.ch7.com"
+      ]
     },
     {
       "title": "กปภ. เตรียมพร้อมดูแลประชาชนช่วงเทศกาลปีใหม่ มั่นใจมีน้ำประปาสะอาดใช้อย่างเพียงพอและต่อเนื่อง",
@@ -489,6 +507,21 @@
       ],
       "imageVerified": "https://www.matichon.co.th/wp-content/uploads/2026/12/1200.1-194.jpg",
       "id": "f298a2fcd442"
+    },
+    {
+      "title": "“ดร.เชน”พาพิสูจน์นวัตกรรม SAI-CLEAR ดังสารหนูน้ำสายก่อนเข้าไทย พบลดขุ่นได้เกิน 99%",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE92TjY4dDhPSEpydUpaV1ZaUW5VVzVmbFpaQTBtUU9IbjdYSHhEN2F1LXBZSm9VZHRCa3NQQWVWUTJUcjBzWjhyRnRFWjFvZ0VtbHZjZXlIN09Ecjd4?oc=5",
+      "source": "ผู้จัดการออนไลน์",
+      "sourceUrl": "https://mgronline.com/",
+      "category": "มลพิษทางน้ำ",
+      "image": "https://www.newswit.com/environment/sai-clear-arsenic-mae-sai-river-9951/card.png",
+      "publishedAt": "2026-12-30T10:09:00.000Z",
+      "firstSeenAt": "2027-01-01T00:44:00.488Z",
+      "imageChecked": true,
+      "imageRelated": true,
+      "relatedTried": true,
+      "id": "c9a6d296cc77"
     },
     {
       "title": "บกปภ.ช. คงระดับ ‘เฝ้าระวัง’ แม่น้ำเชียงราย-เชียงใหม่ สารหนูเกินเกณฑ์ 6 จาก 19 จุด",
@@ -650,6 +683,25 @@
       "id": "b87e8597a2ba"
     },
     {
+      "title": "ปชช.ตอบรับดี! \"เจเศรษฐ์\" ลุยจุดชาร์จ EV ฉุกเฉิน6จังหวัด แจกน้ำดื่มฟรี",
+      "summary": "",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFB4M2F3dWxhRFVmU2lzc2t6SVJfLUx3R0w3V05wSmdSd3dwWDg0UzlqazNVcXF1Q1NLclB0Rzc3NjFCZFVUMklkMVJaUGdQUWVNak44cURTbw?oc=5",
+      "source": "อมรินทร์ทีวี ช่อง 34",
+      "sourceUrl": "https://www.amarintv.com/",
+      "category": "น้ำประปา-น้ำดื่ม",
+      "image": "https://www.bing.com/th?id=ONUT.CrpcRqPaCCMY9B9ZGnuDAw&pid=News",
+      "publishedAt": "2026-12-30T05:21:00.000Z",
+      "firstSeenAt": "2026-12-30T07:57:57.800Z",
+      "alsoReportedBy": [
+        "Head Topics"
+      ],
+      "imageRelated": true,
+      "imageChecked": true,
+      "relatedTried": true,
+      "id": "43996f117241",
+      "imageVerified": "https://www.bing.com/th?id=ONUT.CrpcRqPaCCMY9B9ZGnuDAw&pid=News"
+    },
+    {
       "title": "ปี’70 มีความหวังอากาศสะอาด แต่แผ่นดินสะอื้น ”ปนเปื้อนมลพิษ“",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4zbG9udHkzZDQyWVBvazlVMVpLU3lWd3JjUDlfWFp0Rk15bW5qQzliS1gwVWZ2TmxIRTRkMllIQldhX1I2ZVZ0aWdDMXQySkxfazZOM0hCQndUWjBvc0ktUmZGcFNFVWV5?oc=5",
@@ -693,25 +745,6 @@
       "relatedTried": true,
       "id": "ac487842ab27",
       "imageVerified": "https://ichef.bbci.co.uk/news/1200/branded_thai/2c6f/live/5aa5e310-5c77-11f0-960d-e9f1088a89fe.jpg"
-    },
-    {
-      "title": "ปชช.ตอบรับดี! \"เจเศรษฐ์\" ลุยจุดชาร์จ EV ฉุกเฉิน6จังหวัด แจกน้ำดื่มฟรี",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFB4M2F3dWxhRFVmU2lzc2t6SVJfLUx3R0w3V05wSmdSd3dwWDg0UzlqazNVcXF1Q1NLclB0Rzc3NjFCZFVUMklkMVJaUGdQUWVNak44cURTbw?oc=5",
-      "source": "อมรินทร์ทีวี ช่อง 34",
-      "sourceUrl": "https://www.amarintv.com/",
-      "category": "น้ำประปา-น้ำดื่ม",
-      "image": "https://www.bing.com/th?id=ONUT.CrpcRqPaCCMY9B9ZGnuDAw&pid=News",
-      "publishedAt": "2026-12-30T05:21:00.000Z",
-      "firstSeenAt": "2026-12-30T07:57:57.800Z",
-      "alsoReportedBy": [
-        "Head Topics"
-      ],
-      "imageRelated": true,
-      "imageChecked": true,
-      "relatedTried": true,
-      "id": "43996f117241",
-      "imageVerified": "https://www.bing.com/th?id=ONUT.CrpcRqPaCCMY9B9ZGnuDAw&pid=News"
     },
     {
       "title": "เปิดระบบ “สายเคลียร์” ใช้ AI ดักตะกอนสารหนูในน้ำจากแม่น้ำสายภายในโครงการชลประทานแม่สาย",
@@ -973,7 +1006,7 @@
       "imageVerified": "https://image.springnews.co.th/uploads/images/md/2026/12/aesEIzEIWizQmIQi6FUn.webp"
     },
     {
-      "title": "ข่าวปลอม ! โพสต์อ้าง “น้ำสารเคมีจากมวกเหล็กไหลถึงหน้าเขื่อนป่าสักฯ” ชี้จุดบรรจบอยู่ท้ายเขื่อนไหลย้อนขึ้นไม่ได้ - Thai PBS Verify",
+      "title": "ข่าวปลอม ! โพสต์อ้าง “น้ำสารเคมีจากมวกเหล็กไหลถึงหน้าเขื่อนป่าสักฯ” ชี้จุดบรรจบอยู่ท้ายเขื่อนไหลย้อนขึ้นไม่ได้",
       "summary": "",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE04ck1nRmZWYktrR0xzT1JOOHFodFVObFRSZ19kVnBRSUFadTBBU0JsTWwwTEp5V3pabmNqeXJfS2NGaHdhWVB4NlZnZDFnOTA4UkpxRFlzc0FyQQ?oc=5",
       "source": "Thai PBS",
@@ -1392,7 +1425,7 @@
       "sourceUrl": "https://www.ch7.com/",
       "category": "มลพิษทางน้ำ",
       "image": "https://www.matichon.co.th/wp-content/uploads/2026/12/298521-1.jpg",
-      "publishedAt": "2026-12-28T10:51:26.000Z",
+      "publishedAt": "2026-12-28T10:49:13.000Z",
       "firstSeenAt": "2026-12-28T19:14:40.517Z",
       "alsoReportedBy": [
         "มติชน ภูมิภาค",
@@ -2435,41 +2468,6 @@
       "imageFromCategory": true,
       "id": "c09f59ffd681",
       "imageVerified": "https://www.khaosod.co.th/wpapp/uploads/2026/12/anutinkmare1.jpg"
-    },
-    {
-      "title": "นายก อบจ.สุพรรณบุรี เร่งแก้ปัญหาภัยแล้งและผักตบชวาขวางทางน้ำ หลังเกษตรกรร้องเรียนสูบน้ำเข้าคลองไม่ได้",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE15QXk1V0IxQ0NfcGR3SlpRdWpTRXFFa0xIZFN6ZFB0VGxJYk5yY0VZU2NDUU4xdjd2cmJhNjVDNzFMN3lscDhOS3h1Vi1SaU0?oc=5",
-      "source": "สยามรัฐ",
-      "sourceUrl": "https://siamrath.co.th/",
-      "category": "ภัยแล้ง",
-      "image": "https://mpics2.mgronline.com/pics/Images/569000011810401.JPEG",
-      "publishedAt": "2026-12-26T05:57:26.000Z",
-      "firstSeenAt": "2026-12-26T13:14:04.633Z",
-      "imageChecked": true,
-      "relatedTried": true,
-      "imageFromCategory": true,
-      "id": "31687dbdc878",
-      "imageVerified": "https://mpics2.mgronline.com/pics/Images/569000011810401.JPEG"
-    },
-    {
-      "title": "ปี 2027 ภัยแล้งส่อรุนแรง กชน.เร่งสำรองน้ำทั่วประเทศเตรียม 8 มาตรการรับมือ",
-      "summary": "",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9GbEpoWjNyTFM1eVNCYmVjRzc4Q1VCUFFJS2h4bHdQV1FHRnpHT3NxZzBBS1BiQ0Q5bmhLYXJZSGJ6LV9Xc19JQ0tzbGRnSjltU3c?oc=5",
-      "source": "TNN Thailand",
-      "sourceUrl": "https://www.tnnthailand.com/",
-      "category": "ภัยแล้ง",
-      "image": "https://mpics2.mgronline.com/pics/Images/569000011810401.JPEG",
-      "publishedAt": "2026-12-26T05:30:00.000Z",
-      "firstSeenAt": "2026-12-26T05:59:32.405Z",
-      "imageChecked": true,
-      "relatedTried": true,
-      "imageFromCategory": true,
-      "id": "e62738f10740",
-      "alsoReportedBy": [
-        "TrueID"
-      ],
-      "imageVerified": "https://mpics2.mgronline.com/pics/Images/569000011810401.JPEG"
     }
   ],
   "videos": [
